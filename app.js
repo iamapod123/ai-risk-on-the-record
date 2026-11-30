@@ -341,13 +341,12 @@ addEventListener("hashchange", () => {
   $("#sources").append(...[...seen.entries()].sort((a, b) => a[1].localeCompare(b[1])).map(([url, label]) => el("a", { href: url, text: label })));
 })();
 
-/* ---------- The sponsor joke ---------- */
+/* ---------- Subscribe pitch: nothing is collected or started ---------- */
 (function pitch() {
   const btn = $("#pitchBtn"), out = $("#pitchOut");
   if (!btn) return;
   btn.addEventListener("click", () => {
-    out.textContent = "Relax. There is nothing to subscribe to, and nothing will renew. Probably.";
-    btn.textContent = "You’re in (you’re not)";
+    out.textContent = "Subscriptions aren’t open yet. Nothing was started, and nothing will renew.";
   });
 })();
 
