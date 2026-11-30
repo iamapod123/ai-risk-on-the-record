@@ -25,34 +25,29 @@ const lower = s => s.charAt(0).toLowerCase() + s.slice(1);
 
 /* ---------- Hero: the live spectrum ---------- */
 (function stage() {
-  const campsEl = $("#camps"), spec = $("#spec"), focus = $("#focus"), toggle = $("#tourToggle");
+  const spec = $("#spec"), focus = $("#focus"), toggle = $("#tourToggle");
+  /* Three lanes, left to right from least to most alarmed. Chip order matches SPECTRUM. */
+  const pts = [];
   ["skeptic", "other", "warn"].forEach(s => {
-    const n = byCamp(s).length;
-    const b = el("b", { text: reduceMotion ? String(n) : "0", "data-n": String(n) });
-    campsEl.append(stanceVar(el("span", { class: "camp" }, [el("span", { class: "dot " + s }), b, lower(STANCE[s])]), s));
+    const list = byCamp(s).slice().reverse();
+    const names = el("div", { class: "names" });
+    list.forEach(p => {
+      const b = stanceVar(el("button", { class: "pt", type: "button", "aria-pressed": "false", "aria-label": p.n + ". " + p.one }, [el("span", { class: "dot " + p.s }), lastName(p)]), p.s);
+      names.append(b); pts.push(b);
+    });
+    const num = el("b", { text: reduceMotion ? String(list.length) : "0", "data-n": String(list.length) });
+    const lane = stanceVar(el("div", { class: "lane" }, [el("div", { class: "lane-h" }, [num, el("span", { text: lower(STANCE[s]) })]), names]), s);
+    lane.style.setProperty("--n", list.length);
+    spec.append(lane);
   });
   if (!reduceMotion) {
     const t0 = performance.now();
     (function tick(t) {
       const k = Math.min(1, (t - t0 - 500) / 900);
-      campsEl.querySelectorAll("b").forEach(b => b.textContent = String(Math.round(+b.dataset.n * Math.max(0, 1 - Math.pow(1 - k, 3)))));
+      spec.querySelectorAll("b[data-n]").forEach(b => b.textContent = String(Math.round(+b.dataset.n * Math.max(0, 1 - Math.pow(1 - k, 3)))));
       if (k < 1) requestAnimationFrame(tick);
     })(t0);
   }
-
-  const pts = SPECTRUM.map((p, i) => {
-    const b = stanceVar(el("button", { class: "pt", type: "button", "aria-pressed": "false", "aria-label": p.n + ". " + p.one, title: p.n }, el("span", { text: p.i })), p.s);
-    b.style.left = (3 + (i / (SPECTRUM.length - 1)) * 94) + "%";
-    b.style.setProperty("--d", (-i * 0.37) + "s");
-    spec.append(b);
-    return b;
-  });
-  function layout() {
-    const small = spec.clientWidth < 620;
-    pts.forEach((b, i) => b.style.setProperty("--dy", (small ? (i % 2 ? 28 : -28) : Math.sin(i * 0.85) * 36).toFixed(1) + "px"));
-  }
-  layout();
-  addEventListener("resize", layout);
 
   let current = -1, timer = null, touring = !reduceMotion, visible = true;
   const DUR = 4200;
