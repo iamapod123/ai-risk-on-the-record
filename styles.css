@@ -323,9 +323,27 @@ section, .card { scroll-margin-top: 84px; }
 .pitch h2 { margin-top: 10px; font-size: clamp(1.8rem, 3.6vw, 2.6rem); line-height: 1.06; letter-spacing: -0.04em; font-weight: 650; }
 .pitch .big { margin-top: 16px; font-size: clamp(1.1rem, 1.6vw, 1.32rem); line-height: 1.4; }
 .pitch .more { margin-top: 12px; color: var(--ink2); }
-.pitch-row { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; }
-.fine { margin-top: 14px; color: var(--muted); font-size: 0.86rem; }
-.gotcha { font-weight: 600; color: var(--ink); }
+.pricing-head { margin-top: 96px; }
+.plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 20px; max-width: 980px; margin: 0 auto; }
+.plan { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 14px; padding: clamp(24px, 3.4vw, 40px); border-radius: 28px; background: var(--surface); box-shadow: var(--sh1); }
+.plan.featured { box-shadow: var(--sh2); }
+.plan.featured::after { content: ""; position: absolute; right: -20%; bottom: -30%; width: 80%; height: 70%; border-radius: 50%; pointer-events: none; background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 26%, transparent), transparent); filter: blur(20px); }
+.plan > * { position: relative; z-index: 1; }
+.plan-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.plan h3 { font-size: 1.3rem; font-weight: 650; letter-spacing: -0.02em; }
+.plan-badge { padding: 6px 12px; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: 0.78rem; font-weight: 650; white-space: nowrap; }
+.price { display: flex; align-items: baseline; gap: 10px; }
+.price b { font-size: clamp(3.4rem, 7vw, 4.6rem); font-weight: 700; letter-spacing: -0.055em; line-height: 1; font-variant-numeric: tabular-nums; }
+.price span { color: var(--muted); font-size: 1.05rem; }
+.price-sub { color: var(--muted); font-size: 0.86rem; margin-top: -6px; }
+.plan-line { font-size: 1.08rem; line-height: 1.4; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+.ticks { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+.ticks li { display: flex; gap: 12px; align-items: flex-start; color: var(--ink2); line-height: 1.4; }
+.ticks svg { flex: none; width: 18px; height: 18px; margin-top: 3px; color: var(--accent); }
+.plan .btn { align-self: flex-start; margin-top: 14px; font-size: 1.05rem; padding: 15px 26px; }
+.textbtn { align-self: flex-start; margin-top: 14px; padding: 6px 0; border: 0; background: none; cursor: pointer; color: var(--accent); font-weight: 600; font-size: 1.05rem; }
+.textbtn:hover { text-decoration: underline; }
+.buy-out { min-height: 1.5em; margin: 22px auto 0; text-align: center; font-weight: 600; }
 
 footer { padding: 36px 0 64px; color: var(--muted); font-size: 0.86rem; }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }

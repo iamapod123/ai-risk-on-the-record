@@ -343,11 +343,10 @@ addEventListener("hashchange", () => {
 
 /* ---------- Subscribe pitch: nothing is collected or started ---------- */
 (function pitch() {
-  const btn = $("#pitchBtn"), out = $("#pitchOut");
-  if (!btn) return;
-  btn.addEventListener("click", () => {
-    out.textContent = "Subscriptions aren’t open yet. Nothing was started, and nothing will renew.";
-  });
+  const out = $("#pitchOut");
+  document.querySelectorAll(".buy").forEach(btn => btn.addEventListener("click", () => {
+    out.textContent = "Nothing is for sale. No payment was taken, and nothing will renew.";
+  }));
 })();
 
 /* ---------- Motion: reveal on entry, nav state, progress ---------- */
