@@ -185,12 +185,33 @@ gl_FragColor=vec4(col*a,a);}`;
   p.textContent = "";
   parts.forEach(([text, cls]) => text.split(" ").forEach(w => { const s = el("span", { class: "w " + cls, text: w }); words.push(s); p.append(s, " "); }));
 
+  /* One name card, moved to whichever light is under the cursor or has keyboard focus. */
+  const hz = $(".horizon"), tipName = el("b"), tipRole = el("span"), tipCamp = el("em");
+  const tip = el("div", { class: "orb-tip", "aria-hidden": "true" }, [tipName, tipRole, tipCamp]);
+  hz.append(tip);
+  function tipShow(a, person) {
+    tipName.textContent = person.n; tipRole.textContent = person.sr; tipCamp.textContent = STANCE_ONE[person.s];
+    stanceVar(tip, person.s);
+    tip.style.setProperty("--x", a.style.getPropertyValue("--x")); tip.style.setProperty("--dy", a.style.getPropertyValue("--dy"));
+    tip.style.setProperty("--shift", "0px");
+    const t = tip.getBoundingClientRect(), h = hz.getBoundingClientRect(), pad = 10;
+    const shift = t.left < h.left + pad ? h.left + pad - t.left : t.right > h.right - pad ? h.right - pad - t.right : 0;
+    tip.style.setProperty("--shift", shift.toFixed(1) + "px");
+    tip.classList.add("show");
+  }
+  function tipHide() { tip.classList.remove("show"); }
+  addEventListener("keydown", e => { if (e.key === "Escape") tipHide(); });
+
   /* Lights sit on a circle of radius R (in % of the horizon's width), evenly spaced across it. */
   const R = 110, SPAN = 45, n = SPECTRUM.length;
   const drop = x => R * (1 - Math.cos(Math.asin(x / R)));
   const xAt = i => n === 1 ? 0 : -SPAN + 2 * SPAN * i / (n - 1);
   const orbs = SPECTRUM.map((person, i) => {
-    const a = el("a", { class: "orb", href: "#p-" + person.id, title: person.n, "aria-label": person.n + ". " + STANCE_ONE[person.s] + "." }, el("span", { "aria-hidden": "true", text: person.i }));
+    const a = el("a", { class: "orb", href: "#p-" + person.id, "aria-label": person.n + ", " + person.sr + ". " + STANCE_ONE[person.s] + "." }, el("span", { "aria-hidden": "true", text: person.i }));
+    a.addEventListener("pointerenter", () => tipShow(a, person));
+    a.addEventListener("focus", () => tipShow(a, person));
+    a.addEventListener("pointerleave", tipHide);
+    a.addEventListener("blur", tipHide);
     a.style.setProperty("--x", xAt(i).toFixed(2)); a.style.setProperty("--dy", drop(xAt(i)).toFixed(2));
     orbsEl.append(el("li", null, stanceVar(a, person.s)));
     return a;

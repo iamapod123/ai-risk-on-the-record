@@ -186,6 +186,19 @@ body.night .nav { --bg: #050a14; --ink: #eef3f9; --ink2: #c5d0dd; --muted: #9fb0
 .orb.on { color: #06101f; background: var(--stance); transform: scale(1.06);
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--stance) 55%, #fff), 0 0 16px 2px color-mix(in srgb, var(--stance) 70%, transparent), 0 0 54px 12px color-mix(in srgb, var(--stance) 34%, transparent); }
 .orb:hover, .orb:focus-visible { transform: scale(1.22); z-index: 2; }
+.orb::before { content: ""; position: absolute; inset: -7px; border-radius: 50%; }
+.orb-tip { --d: clamp(11px, 3.3cqw, 38px); --shift: 0px; position: absolute; z-index: 3; left: calc(50% + var(--x, 0) * 1cqw); top: calc(40px + var(--dy, 0) * 1cqw - var(--d) / 2 - 14px);
+  transform: translate(calc(-50% + var(--shift)), calc(-100% + 6px)); width: max-content; max-width: min(260px, 80cqw); padding: 11px 15px 12px; border-radius: 14px; text-align: left; pointer-events: none;
+  background: rgba(13, 24, 46, .92); -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--stance, #7ab0ff) 45%, rgba(255, 255, 255, .16)), 0 18px 44px -14px rgba(0, 0, 0, .8), 0 0 34px -6px color-mix(in srgb, var(--stance, #7ab0ff) 45%, transparent);
+  opacity: 0; visibility: hidden; transition: opacity .16s ease, transform .2s var(--ease), visibility 0s .16s; }
+.orb-tip.show { opacity: 1; visibility: visible; transform: translate(calc(-50% + var(--shift)), -100%); transition: opacity .16s ease, transform .2s var(--ease); }
+.orb-tip::after { content: ""; position: absolute; left: calc(50% - var(--shift)); bottom: -5px; width: 10px; height: 10px; margin-left: -5px; transform: rotate(45deg); background: rgba(13, 24, 46, .96); box-shadow: 1px 1px 0 0 color-mix(in srgb, var(--stance, #7ab0ff) 45%, rgba(255, 255, 255, .16)); }
+.orb-tip b { display: block; font-size: 1rem; font-weight: 650; letter-spacing: -0.015em; color: #f3f7fc; }
+.orb-tip span { display: block; margin-top: 1px; font-size: 0.82rem; color: #a9b8cc; }
+.orb-tip em { display: flex; align-items: center; gap: 7px; margin-top: 8px; font-style: normal; font-size: 0.8rem; font-weight: 600; color: var(--stance); }
+.orb-tip em::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--stance); box-shadow: 0 0 8px var(--stance); }
+.orb { cursor: pointer; }
 .camps { position: absolute; inset: 0; pointer-events: none; }
 .camp { position: absolute; left: calc(50% + var(--x) * 1cqw); top: calc(40px + var(--dy) * 1cqw + clamp(22px, 3.6cqw, 46px)); transform: translate(-50%, 10px); width: max-content; max-width: 22cqw; text-align: center; opacity: 0; transition: opacity .6s ease, transform .6s var(--ease); }
 .camp.on { opacity: 1; transform: translate(-50%, 0); }
