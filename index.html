@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20">
+<link rel="stylesheet" href="styles.css?v=21">
 </head>
 <body>
 
@@ -97,11 +97,13 @@
         <span class="n" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7"/><path d="M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
         <h3>Four say the odds can’t be pinned down</h3>
         <p>Hinton calls his own figure a wild guess. Altman says he doesn’t know how to estimate it. Hassabis declines to give a number. LeCun says any number is a guess. <a class="src" href="https://www.techspot.com/community/topics/godfather-of-ai-warns-theres-a-10-to-20-chance-ai-could-seize-control.291968/">TechSpot</a> <a class="src" href="https://www.jpost.com/business-and-innovation/article-908440">Reuters</a> <a class="src" href="https://www.axios.com/2026/09/09/ai-doom-pdoom-kill-all-humans-anthropic">Axios</a></p>
+        <div class="whos" data-who="gh sa dh yl"></div>
       </article>
       <article class="take" data-rv>
         <span class="n" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.2 6-5.2s5.4 1.8 6 5.2"/><path d="M17 8v5"/><path d="M17 16.5h.01"/></svg></span>
         <h3>Four point to misuse by people first</h3>
         <p>Russell, Hassabis, Ng and Li all point to near-term harm from people using AI badly, from cyberattacks to disinformation. <a class="src" href="https://www.nst.com.my/amp/opinion/columnists/2026/09/1531424/could-ai-really-kill-us-all">AFP</a> <a class="src" href="https://www.axios.com/2025/12/05/ai-deepmind-hassabis-gemini">Axios</a> <a class="src" href="https://qz.com/ai-risks-fei-fei-li-bloomberg-technology-summit-1851467054">Quartz</a></p>
+        <div class="whos" data-who="sr dh an fl"></div>
       </article>
     </div>
   </div>
@@ -111,7 +113,8 @@
   <div class="wrap">
     <div class="head" data-rv>
       <h2>Where they split</h2>
-      <p>Three questions divide them. On each, here is who stands where.</p>
+      <p>Three questions divide them. Each circle is one person, coloured by camp. Hover for the name, select to open the record.</p>
+      <p class="legend"><span><span class="dot skeptic"></span>Say the fear is overblown</span><span><span class="dot other"></span>See it differently</span><span><span class="dot warn"></span>Warn of serious risk</span></p>
     </div>
     <div class="panel" data-rv>
       <h3 class="q">How likely is it?</h3>
@@ -124,11 +127,18 @@
       </div>
       <p class="chart-note">These are not the same measurement. Some mean literal extinction, some mean catastrophe or loss of control, and the time windows differ. Two are second-hand reports.</p>
       <h4 class="sub">The other thirteen have not given a number</h4>
-      <div class="nonum" id="noNum"></div>
+      <div class="whos" id="noNumFaces"></div>
+      <details class="record more"><summary>Read what each says instead</summary><div class="nonum" id="noNum"></div></details>
+    </div>
+    <div class="panel gap" data-rv>
+      <h3 class="q">Should AI development slow down?</h3>
+      <p class="q-sub">Answers across the top, camps down the side.</p>
+      <div class="matrix" id="slowMatrix"></div>
+      <p class="chart-note">“No clear position” means nothing turned up in the sources used here.</p>
     </div>
     <div class="pair">
-      <div class="panel" data-rv><h3 class="q">Should AI development slow down?</h3><ul class="tally-list" id="slowTally"></ul></div>
-      <div class="panel" data-rv><h3 class="q">Which way are their views moving?</h3><ul class="tally-list" id="trendTally"></ul></div>
+      <div class="panel" data-rv><h3 class="q">Which way are their views moving?</h3><div class="rows" id="trendRows"></div></div>
+      <div class="panel" data-rv><h3 class="q">Company leaders and scientists</h3><div class="rows" id="groupRows"></div></div>
     </div>
   </div>
 </section>
@@ -150,28 +160,9 @@
       <ul class="rec-list" id="recList"></ul>
       <p class="rec-note">Each dot is one statement collected here, coloured by camp. It is a sample of what these people have said, so quiet years mean nothing was collected, not that nothing was said.</p>
     </div>
-  </div>
-</section>
-
-<section class="band alt" id="glance">
-  <div class="wrap">
-    <div class="head" data-rv>
-      <h2>All twenty at a glance</h2>
-      <p>One row each, from most to least alarmed within each camp. Select a row for the full record.</p>
-    </div>
-    <div class="glance" id="glanceTable" data-rv>
-      <div class="g-head" aria-hidden="true"><span>Person</span><span>Position in one line</span><span>Stated odds</span><span>Over time</span><span>Slow down?</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="this-year">
-  <div class="wrap">
-    <div class="head" data-rv>
-      <h2>2026, month by month</h2>
+    <details class="acc wide" id="this-year"><summary>2026 in brief, month by month</summary>
       <p>A selection of this year’s statements and events from the records below. It is not a full account of the year.</p>
-    </div>
-    <ol class="months" data-rv>
+      <ol class="months">
       <li>
         <h3>January</h3>
         <p>Amodei publishes a long essay on the risks of powerful AI. Bengio says his new research has made him more optimistic.</p>
@@ -205,6 +196,19 @@
         <a class="src" href="https://cybernews.com/ai-news/yann-lecun-apocalypse/">Cybernews</a>
       </li>
     </ol>
+    </details>
+  </div>
+</section>
+
+<section class="band alt" id="glance">
+  <div class="wrap">
+    <div class="head" data-rv>
+      <h2>All twenty at a glance</h2>
+      <p>One row each, from most to least alarmed within each camp. Select a row for the full record.</p>
+    </div>
+    <div class="glance" id="glanceTable" data-rv>
+      <div class="g-head" aria-hidden="true"><span>Person</span><span>Statements over time, earlier to 2026</span><span>Stated odds</span><span>Over time</span><span>Slow down?</span></div>
+    </div>
   </div>
 </section>
 
@@ -234,26 +238,26 @@
   <div class="wrap">
     <div class="head" data-rv><h2>How to read this page</h2></div>
     <div class="method" data-rv>
-      <div><h3>Who is included</h3><p>The ten company leaders run the largest AI labs and the companies that fund and supply them: Anthropic, OpenAI, Google and Google DeepMind, xAI, Meta, Microsoft and Microsoft AI, and Nvidia. DeepMind’s co-founder Shane Legg is included with them. The ten scientists were chosen for their influence on the field and on this debate, and to cover the full range of views. That choice is a judgment call. Yudkowsky is not a mainstream developer. He is here because his arguments shaped how the others talk about extinction.</p></div>
-      <div><h3>The labels and tallies</h3><p>The three camps, the one-line positions, the order from least to most alarmed and the answers on slowing down are a reading of the record. None of these people described themselves this way. “Unclear” means nothing turned up in the sources used here.</p></div>
-      <div><h3>Then and now</h3><p>“Then” is the earliest statement found and “now” is the latest. Hassabis and Legg have been at DeepMind since they founded it, so their cards compare early and recent years. Pichai has almost nothing on record before 2025.</p></div>
-      <div><h3>The sourcing</h3><p>Earlier statements mostly link to primary material. Most 2026 items link to news coverage of an interview or essay, so wording may differ from the original. Outlets sometimes report the same remarks differently. Links were chosen to be free to read, though a few sites may ask for an email or limit free articles.</p></div>
-      <div><h3>A disclosure</h3><p>This page was compiled by Claude, an AI model made by Anthropic. Anthropic’s chief executive is one of the people profiled.</p></div>
+      <details class="acc"><summary>Who is included</summary><p>The ten company leaders run the largest AI labs and the companies that fund and supply them: Anthropic, OpenAI, Google and Google DeepMind, xAI, Meta, Microsoft and Microsoft AI, and Nvidia. DeepMind’s co-founder Shane Legg is included with them. The ten scientists were chosen for their influence on the field and on this debate, and to cover the full range of views. That choice is a judgment call. Yudkowsky is not a mainstream developer. He is here because his arguments shaped how the others talk about extinction.</p></details>
+      <details class="acc"><summary>The labels and tallies</summary><p>The three camps, the one-line positions, the order from least to most alarmed and the answers on slowing down are a reading of the record. None of these people described themselves this way. “Unclear” means nothing turned up in the sources used here.</p></details>
+      <details class="acc"><summary>Then and now</summary><p>“Then” is the earliest statement found and “now” is the latest. Hassabis and Legg have been at DeepMind since they founded it, so their cards compare early and recent years. Pichai has almost nothing on record before 2025.</p></details>
+      <details class="acc"><summary>The sourcing</summary><p>Earlier statements mostly link to primary material. Most 2026 items link to news coverage of an interview or essay, so wording may differ from the original. Outlets sometimes report the same remarks differently. Links were chosen to be free to read, though a few sites may ask for an email or limit free articles.</p></details>
+      <details class="acc"><summary>A disclosure</summary><p>This page was compiled by Claude, an AI model made by Anthropic. Anthropic’s chief executive is one of the people profiled.</p></details>
     </div>
-    <nav class="sources" id="sources" aria-label="All sources"></nav>
+    <details class="acc wide"><summary id="srcSummary">All sources</summary><nav class="sources" id="sources" aria-label="All sources"></nav></details>
   </div>
 </section>
 
 </main>
 
-<footer><div class="wrap"><span>Compiled 30 November 2026 from public statements and news reports. Views change. Check the linked source before quoting anyone.</span><a href="https://github.com/iamapod123/ai-risk-on-the-record">Source on GitHub</a></div></footer>
+<footer><div class="wrap"><span>Compiled 30 November 2026 by Claude, an AI model made by Anthropic, from public statements and news reports. Views change. Check the linked source before quoting anyone.</span><a href="https://github.com/iamapod123/ai-risk-on-the-record">Source on GitHub</a></div></footer>
 
 <div class="tip" id="tip" role="status" aria-live="polite"></div>
 
 <script>
 /* Keep open tabs current: if a newer version has been published, load it. */
 (function () {
-  var V = "20";
+  var V = "21";
   if (window.top !== window) return;
   function check() {
     fetch("version.txt?" + Date.now(), { cache: "no-store" })
@@ -269,7 +273,7 @@
   check();
 })();
 </script>
-<script src="data.js?v=20"></script>
-<script src="app.js?v=20"></script>
+<script src="data.js?v=21"></script>
+<script src="app.js?v=21"></script>
 </body>
 </html>
