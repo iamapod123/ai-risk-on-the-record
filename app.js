@@ -341,27 +341,6 @@ addEventListener("hashchange", () => {
   $("#sources").append(...[...seen.entries()].sort((a, b) => a[1].localeCompare(b[1])).map(([url, label]) => el("a", { href: url, text: label })));
 })();
 
-/* ---------- Subscribe pitch: nothing is collected or started ---------- */
-(function pitch() {
-  const out = $("#pitchOut"), modal = $("#payModal");
-  $("#payClose").addEventListener("click", () => modal.close());
-  modal.addEventListener("click", e => { if (e.target === modal) modal.close(); });
-  document.querySelectorAll(".buy").forEach(btn => {
-    const url = (typeof PAY_LINKS === "object" && PAY_LINKS[btn.dataset.plan]) || "";
-    if (url) {
-      /* A real link: swap the button for an anchor so it opens the checkout. */
-      const a = el("a", { class: btn.className, href: url, rel: "noopener" });
-      a.append(...btn.childNodes);
-      btn.replaceWith(a);
-      return;
-    }
-    btn.addEventListener("click", () => {
-      if (typeof modal.showModal === "function") modal.showModal();
-      else out.textContent = "Checkout isn’t connected yet. No payment was taken, and nothing will renew.";
-    });
-  });
-})();
-
 /* ---------- Motion: reveal on entry, nav state, progress ---------- */
 (function motion() {
   if ("IntersectionObserver" in window && !reduceMotion) {

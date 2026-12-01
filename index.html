@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=14">
+<link rel="stylesheet" href="styles.css?v=15">
 </head>
 <body>
 
@@ -230,71 +230,13 @@
   </div>
 </section>
 
-<section class="band alt" id="sponsor">
-  <div class="wrap">
-    <div class="pitch" data-rv>
-      <div class="portrait"><img src="assets/michael.jpg" alt="Michael Braden" width="396" height="396" loading="lazy"></div>
-      <div>
-        <span class="eyebrow">Who’s behind this page</span>
-        <h2>Want more of this? Subscribe.</h2>
-        <p class="big">Hi, I’m Michael Braden. For a monthly fee, I’ll generate videos, songs, websites and books for you that you will never actually like or use.</p>
-        <p class="more">Your first month is free. Auto-renew is switched on when you sign up. Turning it off is not as hard as it usually is. That’s a promise.</p>
-      </div>
-    </div>
-
-    <div class="head pricing-head" data-rv>
-      <span class="eyebrow">Pricing</span>
-      <h2>Two simple ways to pay.</h2>
-      <p>Same output either way. You pay before you find out whether you wanted it. Prices in CAD.</p>
-    </div>
-    <div class="plans">
-      <article class="plan featured" data-rv>
-        <div class="plan-top"><h3>Pay monthly</h3><span class="plan-badge">First month free · auto-renew on</span></div>
-        <p class="price"><b>$29</b><span>/ month</span></p>
-        <p class="price-sub">after a free month that ends sooner than you think</p>
-        <p class="plan-line">$0 to start. $29 is your rate for as long as you forget to cancel.</p>
-        <ul class="ticks">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Unlimited videos, songs, websites and books</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>None of which you will actually like or use</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Up to 2 regenerations a month, each slightly worse</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Auto-renew, switched on for you</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Turning it off is not as hard as it usually is</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Cancel any time, in theory</span></li>
-          </ul>
-        <button class="btn primary buy" type="button" data-plan="monthly">Start my free month</button>
-      </article>
-      <article class="plan" data-rv>
-        <div class="plan-top"><h3>Pay once</h3></div>
-        <p class="price"><b>$999</b><span>one time</span></p>
-        <p class="price-sub">for all of it, forever</p>
-        <p class="plan-line">Own it outright. You still won’t use it.</p>
-        <ul class="ticks">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Everything in monthly, delivered all at once</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>No renewal to forget about</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Later changes: $49 each, though you won’t want any</span></li>
-          </ul>
-        <button class="textbtn buy" type="button" data-plan="once">Buy all of it, once <span aria-hidden="true">›</span></button>
-      </article>
-    </div>
-    <p class="buy-out" id="pitchOut" aria-live="polite"></p>
-    <p class="test-note">Checkout is in Stripe’s test mode. No real card is charged, and nothing is delivered yet.</p>
-  </div>
-</section>
-
 </main>
 
 <footer><div class="wrap"><span>Compiled 30 November 2026 from public statements and news reports. Views change. Check the linked source before quoting anyone.</span><a href="https://github.com/iamapod123/ai-risk-on-the-record">Source on GitHub</a></div></footer>
 
-<dialog class="modal" id="payModal" aria-labelledby="payTitle">
-  <h2 id="payTitle">Checkout isn’t connected yet</h2>
-  <p>No payment was taken, and nothing will renew.</p>
-  <p class="modal-sub">This button will open a secure Stripe checkout once payments are switched on.</p>
-  <button class="btn primary" id="payClose" type="button">Got it</button>
-</dialog>
-
 <div class="tip" id="tip" role="status" aria-live="polite"></div>
 
-<script src="data.js?v=14"></script>
-<script src="app.js?v=14"></script>
+<script src="data.js?v=15"></script>
+<script src="app.js?v=15"></script>
 </body>
 </html>
