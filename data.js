@@ -43,7 +43,7 @@ const PEOPLE = [
     o: "No number. Says a 10% risk would be unacceptable.", ob: "", tr: "swing", sd: "yes", sdn: "Yes in September 2026. Prefers lighter regulation than Anthropic.",
     t: [
       ["2015", "Writes that superhuman machine intelligence is probably the greatest threat to humanity’s continued existence.", "Sam Altman’s blog", "https://blog.samaltman.com/machine-intelligence-part-1"],
-      ["2015", "Says on stage at a conference that AI will most likely lead to the end of the world, but that great companies will be built first.", "WebProNews", U.webpro],
+      ["Jun 2015", "Says on stage at Airbnb’s Open Air conference that AI will most likely lead to the end of the world, but that there will be great companies in the meantime.", "Future of Life Institute", "https://futureoflife.org/recent-news/sam-altman-investing-in-ai-safety-research/"],
       ["2023", "Signs the extinction-risk statement.", "WebProNews", U.webpro],
       ["Jun 2025", "Publishes an essay describing a “gentle singularity”.", "StartupHub", "https://www.startuphub.ai/news/figure-sam-altman-public-position-evolution-2026-06-13"],
       ["Sep 2026", "Tells Fortune a 10% extinction risk this decade would be “unacceptable”. Backs Amodei’s call to pace the frontier.", "Reuters", U.jpost],
