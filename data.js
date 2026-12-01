@@ -250,3 +250,6 @@ const NONUM = [
   ["Richard Sutton", "Says the fear is exaggerated"],
   ["Andrej Karpathy", "Nothing on record"]
 ];
+
+/* Stripe payment links. While a link is empty, its button opens a notice instead of a checkout. */
+const PAY_LINKS = { monthly: "", once: "" };
