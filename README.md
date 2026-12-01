@@ -1,12 +1,12 @@
 # AI Risk on the Record
 
-What sixteen influential people in AI have said about the risk to humanity, over time, with a source for every line.
+What twenty influential people in AI have said about the risk to humanity, over time, with a source for every line.
 
 The site is static and needs no build step: `index.html`, `styles.css`, `app.js`, and `data.js`, which holds every person, statement and source.
 
 ## What is on the page
 
-- A live spectrum of the sixteen, from least to most alarmed, in three camps
+- A live spectrum of the twenty, from least to most alarmed, in three camps
 - The record year by year, with a slider and playback
 - Common ground found in the sources, and the questions that split them
 - One row per person: position in one line, stated odds, direction over time, stance on slowing down
