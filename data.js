@@ -251,5 +251,9 @@ const NONUM = [
   ["Andrej Karpathy", "Nothing on record"]
 ];
 
-/* Stripe payment links. While a link is empty, its button opens a notice instead of a checkout. */
-const PAY_LINKS = { monthly: "", once: "" };
+/* Stripe payment links. These are sandbox (test mode) links: no real card is charged.
+   While a link is empty, its button opens a notice instead of a checkout. */
+const PAY_LINKS = {
+  monthly: "https://buy.stripe.com/test_aFafZggHedyU8hw9df2Nq00",
+  once: "https://buy.stripe.com/test_cNifZgfDa3Yk41g6132Nq01"
+};

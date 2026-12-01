@@ -347,7 +347,8 @@ section, .card { scroll-margin-top: 84px; }
 .plan .btn { align-self: flex-start; margin-top: 14px; font-size: 1.05rem; padding: 15px 26px; }
 .textbtn { align-self: flex-start; margin-top: 14px; padding: 6px 0; border: 0; background: none; cursor: pointer; color: var(--accent); font-weight: 600; font-size: 1.05rem; }
 .textbtn:hover { text-decoration: underline; }
-.buy-out { min-height: 1.5em; margin: 22px auto 0; text-align: center; font-weight: 600; }
+.buy-out { margin: 14px auto 0; text-align: center; font-weight: 600; }
+.test-note { margin: 8px auto 0; text-align: center; color: var(--muted); font-size: 0.88rem; }
 
 .modal { border: 0; border-radius: 28px; padding: 34px; max-width: min(92vw, 460px); background: var(--surface); color: var(--ink); box-shadow: var(--sh2); text-align: center; }
 .modal::backdrop { background: rgba(8, 14, 26, .5); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
