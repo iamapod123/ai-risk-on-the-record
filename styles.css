@@ -14,7 +14,6 @@
   --skeptic: #0d9488;
   --other: #6d28d9;
   --sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --serif: "Instrument Serif", "Iowan Old Style", "Times New Roman", serif;
   --ease: cubic-bezier(.2, .7, .2, 1);
   --sh1: 0 0 0 1px rgba(11, 22, 38, .06), 0 1px 2px rgba(11, 22, 38, .05), 0 14px 30px -16px rgba(20, 60, 140, .24);
   --sh2: 0 0 0 1px rgba(11, 22, 38, .06), 0 2px 4px rgba(11, 22, 38, .05), 0 30px 64px -28px rgba(20, 60, 140, .38), 0 70px 120px -60px rgba(20, 60, 140, .3);
@@ -119,7 +118,7 @@ section, .card { scroll-margin-top: 84px; }
 .focus-who .avatar { width: 46px; height: 46px; font-size: 0.9rem; }
 .focus-name { font-weight: 650; font-size: 1.1rem; letter-spacing: -0.015em; line-height: 1.2; }
 .focus-role { color: var(--muted); font-size: 0.86rem; }
-.focus-one { margin-top: 12px; font-family: var(--serif); font-size: clamp(1.5rem, 2.6vw, 2.05rem); line-height: 1.12; letter-spacing: -0.01em; text-wrap: balance; }
+.focus-one { margin-top: 14px; font-weight: 650; font-size: clamp(1.3rem, 2.2vw, 1.75rem); line-height: 1.15; letter-spacing: -0.035em; text-wrap: balance; }
 .focus-side { display: flex; flex-direction: column; gap: 10px; }
 .kv { display: flex; justify-content: space-between; gap: 14px; font-size: 0.92rem; padding-bottom: 9px; border-bottom: 1px solid var(--line); }
 .kv dt { color: var(--muted); } .kv dd { margin: 0; font-weight: 600; text-align: right; }
@@ -292,7 +291,7 @@ section, .card { scroll-margin-top: 84px; }
 .card-head { display: flex; gap: 14px; align-items: center; }
 .card h4 { font-size: 1.3rem; letter-spacing: -0.025em; line-height: 1.15; font-weight: 650; }
 .role { color: var(--muted); font-size: 0.9rem; line-height: 1.35; margin-top: 3px; }
-.one { font-family: var(--serif); font-size: 1.72rem; line-height: 1.12; letter-spacing: -0.01em; text-wrap: balance; }
+.one { font-weight: 650; font-size: 1.38rem; line-height: 1.2; letter-spacing: -0.03em; text-wrap: balance; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .facts { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .facts div { padding: 11px 14px; border-radius: 14px; background: var(--bg); }
