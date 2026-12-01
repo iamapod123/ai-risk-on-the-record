@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=18">
+<link rel="stylesheet" href="styles.css?v=19">
 </head>
 <body>
 
@@ -33,7 +33,7 @@
 <main id="top">
 
 <section class="hero">
-  <div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="sky" aria-hidden="true"><i></i><i></i><i></i><canvas id="light"></canvas></div>
   <div class="wrap">
     <a class="badge" href="#method"><b>20 people</b>Every statement linked to its source</a>
     <h1><span class="a">Will AI end us?</span><span>Ask the people building it.</span></h1>
@@ -69,8 +69,16 @@
   </div>
 </section>
 
-<section class="statement band alt" aria-label="The short version">
-  <div class="wrap"><p id="statementText">Twelve of the twenty warn of serious risk. They split on how likely it is and whether to slow down.</p></div>
+<section class="statement" aria-label="The short version">
+  <div class="pin">
+    <div class="wrap"><p id="statementText">Twelve of the twenty warn of serious risk. They split on how likely it is and whether to slow down.</p></div>
+    <div class="horizon">
+      <div class="dawn" aria-hidden="true"></div>
+      <div class="planet" aria-hidden="true"></div>
+      <ul class="orbs" id="orbs" aria-label="The twenty, from least to most alarmed. Select one to open their record."></ul>
+      <div class="camps" id="camps" aria-hidden="true"></div>
+    </div>
+  </div>
 </section>
 
 <section class="band" id="consensus">
@@ -245,7 +253,7 @@
 <script>
 /* Keep open tabs current: if a newer version has been published, load it. */
 (function () {
-  var V = "18";
+  var V = "19";
   if (window.top !== window) return;
   function check() {
     fetch("version.txt?" + Date.now(), { cache: "no-store" })
@@ -261,7 +269,7 @@
   check();
 })();
 </script>
-<script src="data.js?v=18"></script>
-<script src="app.js?v=18"></script>
+<script src="data.js?v=19"></script>
+<script src="app.js?v=19"></script>
 </body>
 </html>

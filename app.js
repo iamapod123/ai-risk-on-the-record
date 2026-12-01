@@ -97,21 +97,134 @@ const lower = s => s.charAt(0).toLowerCase() + s.slice(1);
   if (touring) setTour(true); else { show(SPECTRUM.length - 4); setTour(false); }
 })();
 
-/* ---------- Statement that lights up as you scroll ---------- */
+/* ---------- Hero light: slow ribbons in the three camp colours, teal on the left to orange on the right ---------- */
+(function light() {
+  const c = $("#light"), hero = $(".hero");
+  if (!c || !hero) return;
+  let gl;
+  try { gl = c.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: "low-power" }); } catch (e) {}
+  if (!gl) return;
+  const VS = "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}";
+  const FS = `precision mediump float;
+uniform vec2 r;uniform float t;uniform vec2 m;uniform float dk;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}
+float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<3;i++){s+=a*n(p);p=p*2.03+vec2(7.3,1.7);a*=.5;}return s;}
+vec3 pal(float x){vec3 a=vec3(.10,.80,.72),d=vec3(.24,.55,.98),b=vec3(.52,.38,.97),c=vec3(1.,.50,.24);
+vec3 k=mix(a,d,smoothstep(.0,.3,x));k=mix(k,b,smoothstep(.26,.56,x));return mix(k,c,smoothstep(.56,.96,x));}
+void main(){vec2 uv=gl_FragCoord.xy/r;float x=uv.x*r.x/r.y;float tt=t*.06;vec3 acc=vec3(0.);float al=0.;
+for(int i=0;i<4;i++){float fi=float(i);float ph=fi*1.9;
+float y=.56+(fi-1.5)*.075+(uv.x-.5)*.26+.15*sin(x*.55+tt*(1.+.25*fi)+ph)+.30*(fbm(vec2(x*.45+fi*4.1,tt*.8+fi*2.3))-.5)+m.y*.03;
+float w=.045+.12*fbm(vec2(x*.7-tt*.6+fi*9.,fi*3.));
+float d=(uv.y-y)/w;float I=exp(-d*d)*(.7+.3*sin(d*4.+x*1.5+tt*2.+ph));
+vec3 k=pal(clamp(uv.x+.10*sin(ph+tt)+(fi-1.5)*.05+m.x*.04,0.,1.));acc+=k*I;al+=I;}
+vec3 col=acc/max(al,.001);float a=1.-exp(-al*1.15);a*=smoothstep(.03,.42,uv.y)*mix(.6,.8,dk);
+gl_FragColor=vec4(col*a,a);}`;
+  function shader(type, src) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; }
+  const vs = shader(gl.VERTEX_SHADER, VS), fs = shader(gl.FRAGMENT_SHADER, FS);
+  if (!vs || !fs) return;
+  const prog = gl.createProgram();
+  gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+  gl.useProgram(prog);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, "a");
+  gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const uR = gl.getUniformLocation(prog, "r"), uT = gl.getUniformLocation(prog, "t"), uM = gl.getUniformLocation(prog, "m"), uD = gl.getUniformLocation(prog, "dk");
+  const root = document.documentElement, mql = matchMedia("(prefers-color-scheme: dark)");
+  const isDark = () => root.dataset.theme === "dark" || (root.dataset.theme !== "light" && mql.matches);
+  function resize() {
+    const k = 0.5 * Math.min(2, devicePixelRatio || 1);
+    const w = Math.max(2, Math.round(c.clientWidth * k)), h = Math.max(2, Math.round(c.clientHeight * k));
+    if (c.width !== w || c.height !== h) { c.width = w; c.height = h; gl.viewport(0, 0, w, h); }
+  }
+  let mx = 0, my = 0, tx = 0, ty = 0, visible = true, raf = 0;
+  const t0 = performance.now();
+  function draw(now) {
+    raf = 0;
+    resize();
+    mx += (tx - mx) * 0.04; my += (ty - my) * 0.04;
+    gl.uniform2f(uR, c.width, c.height);
+    gl.uniform1f(uT, reduceMotion ? 20 : 20 + (now - t0) / 1000);
+    gl.uniform2f(uM, mx, my);
+    gl.uniform1f(uD, isDark() ? 1 : 0);
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (!reduceMotion && visible && !document.hidden) raf = requestAnimationFrame(draw);
+  }
+  const kick = () => { if (!raf) raf = requestAnimationFrame(draw); };
+  c.parentNode.classList.add("live");
+  kick();
+  if ("IntersectionObserver" in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) kick(); }).observe(c);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) kick(); });
+  addEventListener("resize", kick);
+  mql.addEventListener && mql.addEventListener("change", kick);
+  if (!reduceMotion) hero.addEventListener("pointermove", e => { if (e.pointerType === "touch") return; tx = e.clientX / innerWidth * 2 - 1; ty = 1 - e.clientY / innerHeight * 2; }, { passive: true });
+})();
+
+/* ---------- Hero quote: the words arrive one at a time, once ---------- */
+(function quote() {
+  const q = $(".hq blockquote");
+  if (!q || reduceMotion || !q.firstChild || q.firstChild.nodeType !== 3) return;
+  const words = q.firstChild.textContent.trim().split(/\s+/);
+  const frag = document.createDocumentFragment();
+  words.forEach((w, i) => { const s = el("span", { class: "qw", text: w }); s.style.animationDelay = (0.5 + i * 0.07).toFixed(2) + "s"; frag.append(s, i < words.length - 1 ? " " : ""); });
+  q.firstChild.remove();
+  q.prepend(frag);
+})();
+
+/* ---------- Twenty lights: pinned while the sentence and then each person's light come on ---------- */
 (function statement() {
-  const p = $("#statementText");
-  const parts = [["Twelve of the twenty", ""], ["warn of serious risk.", "k-warn"], ["They split on", ""], ["how likely it is", "k-accent"], ["and", ""], ["whether to slow down.", "k-skeptic"]];
+  const sec = $(".statement"), p = $("#statementText"), orbsEl = $("#orbs"), campsEl = $("#camps");
+  const count = PEOPLE.filter(q => q.s === "warn").length;
+  const NUM = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen", "Twenty"];
+  const word = k => NUM[k] || String(k);
+  const parts = [[word(count) + " of the " + lower(word(PEOPLE.length)), ""], ["warn of serious risk.", "k-warn"], ["They split on", ""], ["how likely it is", "k-accent"], ["and", ""], ["whether to slow down.", "k-skeptic"]];
   const words = [];
   p.textContent = "";
   parts.forEach(([text, cls]) => text.split(" ").forEach(w => { const s = el("span", { class: "w " + cls, text: w }); words.push(s); p.append(s, " "); }));
-  if (reduceMotion) { words.forEach(w => w.classList.add("on")); return; }
+
+  /* Lights sit on a circle of radius R (in % of the horizon's width), evenly spaced across it. */
+  const R = 110, SPAN = 45, n = SPECTRUM.length;
+  const drop = x => R * (1 - Math.cos(Math.asin(x / R)));
+  const xAt = i => n === 1 ? 0 : -SPAN + 2 * SPAN * i / (n - 1);
+  const orbs = SPECTRUM.map((person, i) => {
+    const a = el("a", { class: "orb", href: "#p-" + person.id, title: person.n, "aria-label": person.n + ". " + STANCE_ONE[person.s] + "." }, el("span", { "aria-hidden": "true", text: person.i }));
+    a.style.setProperty("--x", xAt(i).toFixed(2)); a.style.setProperty("--dy", drop(xAt(i)).toFixed(2));
+    orbsEl.append(el("li", null, stanceVar(a, person.s)));
+    return a;
+  });
+  const camps = ["skeptic", "other", "warn"].map(s => {
+    const idx = SPECTRUM.map((q, i) => q.s === s ? i : -1).filter(i => i >= 0);
+    if (!idx.length) return null;
+    const mx = idx.reduce((sum, i) => sum + xAt(i), 0) / idx.length;
+    const node = stanceVar(el("div", { class: "camp" }, [el("b", { text: String(idx.length) }), el("span", { text: lower(STANCE[s]) })]), s);
+    node.style.setProperty("--x", mx.toFixed(2)); node.style.setProperty("--dy", drop(mx).toFixed(2));
+    campsEl.append(node);
+    return { node, last: Math.max(...idx) };
+  }).filter(Boolean);
+
+  const clamp01 = v => Math.max(0, Math.min(1, v));
+  function paint(kw, ko) {
+    const lit = Math.round(kw * words.length), on = Math.round(ko * n);
+    words.forEach((w, i) => w.classList.toggle("on", i < lit));
+    orbs.forEach((o, i) => o.classList.toggle("on", i < on));
+    camps.forEach(c => c.node.classList.toggle("on", on > c.last));
+    sec.style.setProperty("--dawn", ko.toFixed(3));
+  }
+  /* The nav goes dark while the night scene is under it. */
+  const night = () => { const r = sec.getBoundingClientRect(); document.body.classList.toggle("night", r.top <= 58 && r.bottom > 58); };
+  if (reduceMotion) { paint(1, 1); addEventListener("scroll", night, { passive: true }); night(); return; }
   let ticking = false;
   function update() {
     ticking = false;
-    const r = p.getBoundingClientRect(), vh = innerHeight;
-    const k = Math.max(0, Math.min(1, (vh * 0.86 - r.top) / (vh * 0.52 + r.height * 0.4)));
-    const lit = Math.round(k * words.length);
-    words.forEach((w, i) => w.classList.toggle("on", i < lit));
+    night();
+    const r = sec.getBoundingClientRect(), vh = innerHeight;
+    const pinned = r.height > vh * 1.5;
+    if (!pinned) { const k = clamp01((vh * 0.9 - r.top) / (vh * 0.7)); paint(clamp01(k / 0.6), clamp01((k - 0.3) / 0.7)); return; }
+    const k = clamp01((vh * 0.6 - r.top) / Math.max(1, r.height - vh * 0.4));
+    paint(clamp01(k / 0.4), clamp01((k - 0.3) / 0.5));
   }
   addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
   addEventListener("resize", update);
