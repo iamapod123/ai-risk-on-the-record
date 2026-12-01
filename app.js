@@ -100,7 +100,7 @@ const lower = s => s.charAt(0).toLowerCase() + s.slice(1);
 /* ---------- Statement that lights up as you scroll ---------- */
 (function statement() {
   const p = $("#statementText");
-  const parts = [["Most of them say", ""], ["the danger is real.", "k-warn"], ["They split on", ""], ["how likely it is,", "k-accent"], ["how soon it comes,", "k-other"], ["and", ""], ["whether to slow down.", "k-skeptic"]];
+  const parts = [["Eleven of the sixteen", ""], ["warn of serious risk.", "k-warn"], ["They split on", ""], ["how likely it is", "k-accent"], ["and", ""], ["whether to slow down.", "k-skeptic"]];
   const words = [];
   p.textContent = "";
   parts.forEach(([text, cls]) => text.split(" ").forEach(w => { const s = el("span", { class: "w " + cls, text: w }); words.push(s); p.append(s, " "); }));

@@ -49,7 +49,7 @@ const PEOPLE = [
       ["Sep 2026", "Tells Fortune a 10% extinction risk this decade would be “unacceptable”. Backs Amodei’s call to pace the frontier.", "Reuters", U.jpost],
       ["Oct 2026", "Tells Politico the world should accept some bad things for AI’s benefits, and that OpenAI wants lighter regulation than Anthropic. Sets truly catastrophic risks, such as losing control of AI, apart as needing far more caution.", "TechRepublic", "https://www.techrepublic.com/article/news-sam-altman-ai-risk-benefits/"]
     ],
-    shift: "Starkest before he was CEO. Since then his tone has moved back and forth, most recently in autumn 2026." },
+    shift: "His starkest statements here date from 2015, before he ran OpenAI. His later ones point both ways." },
 
   { id: "dh", n: "Demis Hassabis", i: "DH", g: "leader", s: "warn", rank: 8, sr: "Google DeepMind CEO",
     r: "CEO of Google DeepMind, which he co-founded in 2010.",
@@ -76,7 +76,7 @@ const PEOPLE = [
       ["Sep 2026", "Calls Amodei’s slow-but-don’t-pause proposal “worth considering”.", "AI Weekly", "https://aiweekly.co/alerts/legg-opens-deepmind-institute-calls-agi-claims-premature"],
       ["Nov 2026", "Stands by his forecast of human-level AI by 2028 and points to the risks of misuse and of AI going rogue.", "University of Auckland", "https://www.auckland.ac.nz/en/news/2026/11/11/shane-legg-google-university-auckland-business-school.html"]
     ],
-    shift: "Said the starkest thing first and has barely moved in 15 years." },
+    shift: "Ranked AI the top risk of the century in 2011 and still warns about it in 2026." },
 
   { id: "sp", n: "Sundar Pichai", i: "SP", g: "leader", s: "warn", rank: 11, sr: "Google CEO",
     r: "CEO of Google since 2015.",
@@ -127,7 +127,7 @@ const PEOPLE = [
       ["Jan 2026", "Says his new research has made him more optimistic “by a big margin”.", "Fortune, via AOL", "https://www.aol.com/finance/ai-godfather-yoshua-bengio-says-050100886.html"],
       ["2026", "Warns again that machines with their own preservation goals could threaten humanity within a decade.", "The Next Web", U.tnwBengio]
     ],
-    shift: "Converted in 2023. By 2026 he thinks he sees a technical fix, and still warns." },
+    shift: "Began warning in 2023. In 2026 he says his research has made him more optimistic, and he still warns." },
 
   { id: "yl", n: "Yann LeCun", i: "YL", g: "scientist", s: "skeptic", rank: 3, sr: "Turing Award, AMI Labs",
     r: "Turing Award winner. Former Meta chief AI scientist, founder of AMI Labs.",
@@ -140,7 +140,7 @@ const PEOPLE = [
       ["Oct 2026", "Calls Amodei deluded and names regulatory capture as a bigger risk than extinction.", "The Next Web", "https://thenextweb.com/news/yann-lecun-dario-amodei-deluded-rogue-agents-fortune"],
       ["Oct 2026", "Says he has “zero concerns” about an AI apocalypse and calls the doom warnings bad marketing.", "Cybernews", "https://cybernews.com/ai-news/yann-lecun-apocalypse/"]
     ],
-    shift: "Has not moved. If anything, more forceful in 2026." },
+    shift: "The same position in every statement here, from 2023 to 2026." },
 
   { id: "sr", n: "Stuart Russell", i: "SR", g: "scientist", s: "warn", rank: 4, sr: "UC Berkeley",
     r: "UC Berkeley professor. Co-author of the standard AI textbook.",
@@ -154,7 +154,7 @@ const PEOPLE = [
       ["Feb 2026", "Says executives racing to build superintelligence are playing Russian roulette with humanity.", "Fortune, via AOL", "https://www.aol.com/finance/big-tech-execs-playing-russian-174928782.html"],
       ["Sep 2026", "Says the bigger danger in the next year or two is human misuse, such as an AI-enabled terror attack.", "AFP", "https://www.nst.com.my/amp/opinion/columnists/2026/09/1531424/could-ai-really-kill-us-all"]
     ],
-    shift: "Consistent since 2019. The language sharpened as the race sped up." },
+    shift: "Consistent from his 2019 book to his 2026 warnings about the race between labs." },
 
   { id: "is", n: "Ilya Sutskever", i: "IS", g: "scientist", s: "warn", rank: 10, sr: "Safe Superintelligence CEO",
     r: "OpenAI co-founder and former chief scientist. CEO of Safe Superintelligence.",
@@ -167,7 +167,7 @@ const PEOPLE = [
       ["Dec 2024", "Says superintelligent AI will be unpredictable.", "TechCrunch", "https://techcrunch.com/2024/12/13/openai-co-founder-ilya-sutskever-believes-superintelligent-ai-will-be-unpredictable"],
       ["Nov 2025", "Changes his mind on secrecy. Now favors releasing AI in steps so society can adjust.", "Analytics India Magazine", "https://analyticsindiamag.com/ai-news-updates/ilya-sutskever-changes-his-mind-about-how-to-build-superintelligence/"]
     ],
-    shift: "No public odds. His career moves are the statement." },
+    shift: "No public odds. Left OpenAI in 2024 and founded a lab built around safe superintelligence." },
 
   { id: "an", n: "Andrew Ng", i: "AN", g: "scientist", s: "skeptic", rank: 2, sr: "Google Brain co-founder",
     r: "Google Brain and Coursera co-founder. Stanford adjunct professor.",
@@ -222,11 +222,11 @@ const PEOPLE = [
     one: "If anyone builds superintelligence with today’s methods, everyone dies.",
     o: "About 99.5%, as told to a New York Times reporter", ob: "99.5%", tr: "steady", sd: "yes", sdn: "Yes. Wants an international halt.",
     t: [
-      ["2000s", "Builds the case, mostly online, that a superintelligence with the wrong goals would be fatal. Few scientists take it seriously at the time.", "The New York Times", U.nyt],
+      ["2000s", "Builds the case, mostly online, that a superintelligence with the wrong goals would be fatal.", "The New York Times", U.nyt],
       ["2022", "Announces a “death with dignity” strategy for his institute.", "The New York Times", U.nyt],
       ["Sep 2025", "Publishes If Anyone Builds It, Everyone Dies with Nate Soares, arguing that building superintelligence would end in human extinction.", "Semafor", "https://www.semafor.com/article/09/12/2025/researchers-give-doomsday-warning-about-building-ai-too-fast"]
     ],
-    shift: "The most extreme position on this page, held for two decades." }
+    shift: "The highest stated odds on this page. He has argued the case since the 2000s." }
 ];
 
 const ODDS = [
