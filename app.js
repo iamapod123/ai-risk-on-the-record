@@ -202,7 +202,7 @@ gl_FragColor=vec4(col*a,a);}`;
   q.prepend(frag);
 })();
 
-/* ---------- Twenty lights: pinned while the sentence and then each person's light come on ---------- */
+/* ---------- A light per person: pinned while the sentence and then each person's light come on ---------- */
 (function statement() {
   const sec = $(".statement"), p = $("#statementText"), orbsEl = $("#orbs"), campsEl = $("#camps");
   const count = PEOPLE.filter(q => q.s === "warn").length;

@@ -128,32 +128,6 @@ const PEOPLE = [
     ],
     shift: "The same framing in 2023 and 2026: keeping control is an engineering job." },
 
-  { id: "mz", n: "Mark Zuckerberg", i: "MZ", g: "leader", s: "other", rank: 3, sr: "Meta CEO",
-    r: "Founder and CEO of Meta.",
-    one: "Doomsday talk is irresponsible. The danger is superintelligence held by a few.",
-    o: "No number. Names concentrated power as the danger.", ob: "", tr: "steady", sd: "no", sdn: "No. Says each lab can set its own pace.",
-    t: [
-      ["Jul 2017", "Says on Facebook Live that people who drum up doomsday scenarios about AI are “pretty irresponsible”.", "CNBC", "https://www.cnbc.com/2017/07/25/elon-musk-mark-zuckerberg-ai-knowledge-limited.html"],
-      ["Apr 2024", "Tells The Verge that nothing being built in the next year is in the range of existential risk.", "Obsolete", "https://www.obsolete.pub/p/a-compilation-of-tech-executives"],
-      ["Jul 2025", "Writes that superintelligence will raise new safety concerns and that Meta will be careful about what it open-sources.", "TechCrunch", "https://techcrunch.com/2025/07/30/zuckerberg-says-meta-likely-wont-open-source-all-of-its-superintelligence-ai-models"],
-      ["Aug 2026", "Publishes an essay arguing that the most dangerous scenario is leading labs training powerful models and keeping them to themselves, and that a balance of power is what keeps AI safe.", "Meta", "https://about.fb.com/news/2026/08/the-future-is-for-everyone/"],
-      ["Sep 2026", "Says every lab has the responsibility and the incentive to train its models safely at its own pace, days after Amodei asked labs to slow down.", "Carrier Management", "https://www.carriermanagement.com/news/2026/09/16/291989.htm"]
-    ],
-    shift: "Dismissed doomsday talk in 2017. Since 2025 he has written about superintelligence safety, and he names concentrated power as the danger." },
-
-  { id: "jh", n: "Jensen Huang", i: "JH", g: "leader", s: "skeptic", rank: 3, sr: "Nvidia CEO",
-    r: "Co-founder and CEO of Nvidia.",
-    one: "Puts the chance of AI ending the world by 2030 at 0%. Calls doom forecasts unscientific.",
-    o: "0% chance AI ends the world by 2030", ob: "0%", tr: "steady", sd: "no", sdn: "No. Says to move fast and apply existing laws.",
-    t: [
-      ["Nov 2023", "Says AI development should speed up, not pause, because safety itself requires better technology.", "Goldman Sachs", "https://www.goldmansachs.com/insights/articles/nvidia-ceo-huang-urges-faster-ai-development-to-make-it-safer"],
-      ["Nov 2023", "Tells The New Yorker that no AI should be able to learn without a human in the loop, while dismissing doomsday scenarios.", "Obsolete", "https://www.obsolete.pub/p/a-compilation-of-tech-executives"],
-      ["Jul 2026", "Warns Washington not to let “science fiction” fears about AI drive policy.", "Axios", "https://axios.com/2026/07/23/nvidia-ceo-kimi-ai-fears-trump-washington"],
-      ["Sep 2026", "Tells CBS News there is a “0% chance” that AI ends the world by 2030.", "Entrepreneur", "https://www.entrepreneur.com/business-news/nvidias-jensen-huang-says-theres-a-0-chance-ai-wipes-out-humanity-by-2030"],
-      ["Sep 2026", "Tells Ezra Klein that labs should not release what they cannot fix, and that labs unable to contain their experiments must be shut down.", "The Hans India", "https://www.thehansindia.com/tech/nvidia-ceo-takes-a-firm-stand-labs-unable-to-control-ai-must-shut-down-1125273"]
-    ],
-    shift: "Has rejected doomsday forecasts in every statement here, from 2023 to 2026." },
-
   { id: "gh", n: "Geoffrey Hinton", i: "GH", g: "scientist", s: "warn", rank: 2, sr: "Nobel laureate",
     r: "Nobel laureate and Turing Award winner. Left Google in 2023.",
     one: "A 10–20% chance of extinction, arriving sooner than he once thought.",
@@ -181,7 +155,7 @@ const PEOPLE = [
     ],
     shift: "Began warning in 2023. In 2026 he says his research has made him more optimistic, and he still warns." },
 
-  { id: "yl", n: "Yann LeCun", i: "YL", g: "scientist", s: "skeptic", rank: 4, sr: "Turing Award, AMI Labs",
+  { id: "yl", n: "Yann LeCun", i: "YL", g: "scientist", s: "skeptic", rank: 3, sr: "Turing Award, AMI Labs",
     r: "Turing Award winner. Former Meta chief AI scientist, founder of AMI Labs.",
     one: "Extinction talk is wrong and harmful. He has zero concerns.",
     o: "Reported under 0.01%", ob: "<0.01%", tr: "steady", sd: "no", sdn: "No.",
@@ -245,7 +219,7 @@ const PEOPLE = [
     ],
     shift: "Still rejects doom talk. In 2026 she also backs more independent oversight." },
 
-  { id: "rs", n: "Richard Sutton", i: "RS", g: "scientist", s: "other", rank: 4, sr: "Turing Award, Oak Lab",
+  { id: "rs", n: "Richard Sutton", i: "RS", g: "scientist", s: "other", rank: 2, sr: "Turing Award, Oak Lab",
     r: "Turing Award winner, pioneer of reinforcement learning. Founder of Oak Lab.",
     one: "AI will succeed humanity. Prepare for it instead of fearing it.",
     o: "None. Expects AI to succeed humans.", ob: "", tr: "steady", sd: "no", sdn: "No. Says the bigger risk is clamping down.",
@@ -282,7 +256,6 @@ const PEOPLE = [
 ];
 
 const ODDS = [
-  { n: "Jensen Huang", lo: 0, hi: 0, v: "0%", m: "AI ending the world by 2030", src: "Entrepreneur", url: "https://www.entrepreneur.com/business-news/nvidias-jensen-huang-says-theres-a-0-chance-ai-wipes-out-humanity-by-2030" },
   { n: "Yann LeCun", lo: 0, hi: 0, v: "<0.01%", m: "Existential risk, as reported", src: "Futura", url: U.futura },
   { n: "Geoffrey Hinton", lo: 10, hi: 20, v: "10–20%", m: "Human extinction within about 30 years", src: "Common Dreams", url: "https://commondreams.org/news/ai-regulations" },
   { n: "Elon Musk", lo: 10, hi: 20, v: "10–20%", m: "AI going bad, up to annihilation", src: "Business Insider", url: "https://www.aol.com/elon-musk-says-theres-only-001804145.html" },
@@ -298,7 +271,6 @@ const NONUM = [
   ["Shane Legg", "Has called AI the top risk of the century"],
   ["Mustafa Suleyman", "Says superintelligence carries great risk"],
   ["Satya Nadella", "Calls runaway AI a real problem if it happens"],
-  ["Mark Zuckerberg", "Names concentrated power as the danger"],
   ["Stuart Russell", "Wants it cut to background levels"],
   ["Ilya Sutskever", "Nothing on record"],
   ["Andrew Ng", "Sees no plausible path to extinction"],
