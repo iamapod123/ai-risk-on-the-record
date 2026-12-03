@@ -77,7 +77,7 @@ const yearOf = when => {
     })(t0);
   }
 
-  let current = -1, timer = null, touring = !reduceMotion, visible = true;
+  let current = -1, timer = null, touring = false, visible = true;
   const DUR = 4200;
   function show(i, fromTour) {
     current = i;
@@ -202,82 +202,14 @@ gl_FragColor=vec4(col*a,a);}`;
   q.prepend(frag);
 })();
 
-/* ---------- A light per person: pinned while the sentence and then each person's light come on ---------- */
+/* ---------- The short version, built from the counts ---------- */
 (function statement() {
-  const sec = $(".statement"), p = $("#statementText"), orbsEl = $("#orbs"), campsEl = $("#camps");
-  const count = PEOPLE.filter(q => q.s === "warn").length;
+  const p = $("#statementText");
   const NUM = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen", "Twenty"];
   const word = k => NUM[k] || String(k);
-  const parts = [[word(count) + " of the " + lower(word(PEOPLE.length)), ""], ["warn of serious risk.", "k-warn"], ["They split on", ""], ["how likely it is", "k-accent"], ["and", ""], ["whether to slow down.", "k-skeptic"]];
-  const words = [];
-  p.textContent = "";
-  parts.forEach(([text, cls]) => text.split(" ").forEach(w => { const s = el("span", { class: "w " + cls, text: w }); words.push(s); p.append(s, " "); }));
-
-  /* One name card, moved to whichever light is under the cursor or has keyboard focus. */
-  const hz = $(".horizon"), tipName = el("b"), tipRole = el("span"), tipCamp = el("em");
-  const tip = el("div", { class: "orb-tip", "aria-hidden": "true" }, [tipName, tipRole, tipCamp]);
-  hz.append(tip);
-  function tipShow(a, person) {
-    tipName.textContent = person.n; tipRole.textContent = person.sr; tipCamp.textContent = STANCE_ONE[person.s];
-    stanceVar(tip, person.s);
-    tip.style.setProperty("--x", a.style.getPropertyValue("--x")); tip.style.setProperty("--dy", a.style.getPropertyValue("--dy"));
-    tip.style.setProperty("--shift", "0px");
-    const t = tip.getBoundingClientRect(), h = hz.getBoundingClientRect(), pad = 10;
-    const shift = t.left < h.left + pad ? h.left + pad - t.left : t.right > h.right - pad ? h.right - pad - t.right : 0;
-    tip.style.setProperty("--shift", shift.toFixed(1) + "px");
-    tip.classList.add("show");
-  }
-  function tipHide() { tip.classList.remove("show"); }
-  addEventListener("keydown", e => { if (e.key === "Escape") tipHide(); });
-
-  /* Lights sit on a circle of radius R (in % of the horizon's width), evenly spaced across it. */
-  const R = 110, SPAN = 45, n = SPECTRUM.length;
-  const drop = x => R * (1 - Math.cos(Math.asin(x / R)));
-  const xAt = i => n === 1 ? 0 : -SPAN + 2 * SPAN * i / (n - 1);
-  const orbs = SPECTRUM.map((person, i) => {
-    const a = el("a", { class: "orb", href: "#p-" + person.id, "aria-label": person.n + ", " + person.sr + ". " + STANCE_ONE[person.s] + "." }, el("span", { "aria-hidden": "true", text: person.i }));
-    a.addEventListener("pointerenter", () => tipShow(a, person));
-    a.addEventListener("focus", () => tipShow(a, person));
-    a.addEventListener("pointerleave", tipHide);
-    a.addEventListener("blur", tipHide);
-    a.style.setProperty("--x", xAt(i).toFixed(2)); a.style.setProperty("--dy", drop(xAt(i)).toFixed(2));
-    orbsEl.append(el("li", null, stanceVar(a, person.s)));
-    return a;
-  });
-  const camps = ["skeptic", "other", "warn"].map(s => {
-    const idx = SPECTRUM.map((q, i) => q.s === s ? i : -1).filter(i => i >= 0);
-    if (!idx.length) return null;
-    const mx = idx.reduce((sum, i) => sum + xAt(i), 0) / idx.length;
-    const node = stanceVar(el("div", { class: "camp" }, [el("b", { text: String(idx.length) }), el("span", { text: lower(STANCE[s]) })]), s);
-    node.style.setProperty("--x", mx.toFixed(2)); node.style.setProperty("--dy", drop(mx).toFixed(2));
-    campsEl.append(node);
-    return { node, last: Math.max(...idx) };
-  }).filter(Boolean);
-
-  const clamp01 = v => Math.max(0, Math.min(1, v));
-  function paint(kw, ko) {
-    const lit = Math.round(kw * words.length), on = Math.round(ko * n);
-    words.forEach((w, i) => w.classList.toggle("on", i < lit));
-    orbs.forEach((o, i) => o.classList.toggle("on", i < on));
-    camps.forEach(c => c.node.classList.toggle("on", on > c.last));
-    sec.style.setProperty("--dawn", ko.toFixed(3));
-  }
-  /* The nav goes dark while the night scene is under it. */
-  const night = () => { const r = sec.getBoundingClientRect(); document.body.classList.toggle("night", r.top <= 58 && r.bottom > 58); };
-  if (reduceMotion) { paint(1, 1); addEventListener("scroll", night, { passive: true }); night(); return; }
-  let ticking = false;
-  function update() {
-    ticking = false;
-    night();
-    const r = sec.getBoundingClientRect(), vh = innerHeight;
-    const pinned = r.height > vh * 1.5;
-    if (!pinned) { const k = clamp01((vh * 0.9 - r.top) / (vh * 0.7)); paint(clamp01(k / 0.6), clamp01((k - 0.3) / 0.7)); return; }
-    const k = clamp01((vh * 0.6 - r.top) / Math.max(1, r.height - vh * 0.4));
-    paint(clamp01(k / 0.4), clamp01((k - 0.3) / 0.5));
-  }
-  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-  addEventListener("resize", update);
-  update();
+  const count = PEOPLE.filter(q => q.s === "warn").length;
+  const parts = [[word(count) + " of the " + lower(word(PEOPLE.length)) + " ", ""], ["warn of serious risk.", "k-warn"], [" They split on ", ""], ["how likely it is", "k-accent"], [" and ", ""], ["whether to slow down.", "k-skeptic"]];
+  p.replaceChildren(...parts.map(([text, cls]) => cls ? el("span", { class: cls, text }) : text));
 })();
 
 /* ---------- Odds chart ---------- */

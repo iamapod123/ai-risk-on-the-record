@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=22">
+<link rel="stylesheet" href="styles.css?v=23">
 </head>
 <body>
 
@@ -69,16 +69,8 @@
   </div>
 </section>
 
-<section class="statement" aria-label="The short version">
-  <div class="pin">
-    <div class="wrap"><p id="statementText">Twelve of the eighteen warn of serious risk. They split on how likely it is and whether to slow down.</p></div>
-    <div class="horizon">
-      <div class="dawn" aria-hidden="true"></div>
-      <div class="planet" aria-hidden="true"></div>
-      <ul class="orbs" id="orbs" aria-label="The eighteen, from least to most alarmed. Select one to open their record."></ul>
-      <div class="camps" id="camps" aria-hidden="true"></div>
-    </div>
-  </div>
+<section class="statement band alt" aria-label="The short version">
+  <div class="wrap"><p id="statementText">Twelve of the eighteen warn of serious risk. They split on how likely it is and whether to slow down.</p></div>
 </section>
 
 <section class="band" id="consensus">
@@ -251,7 +243,7 @@
 <script>
 /* Keep open tabs current: if a newer version has been published, load it. */
 (function () {
-  var V = "22";
+  var V = "23";
   if (window.top !== window) return;
   function check() {
     fetch("version.txt?" + Date.now(), { cache: "no-store" })
@@ -267,7 +259,7 @@
   check();
 })();
 </script>
-<script src="data.js?v=22"></script>
-<script src="app.js?v=22"></script>
+<script src="data.js?v=23"></script>
+<script src="app.js?v=23"></script>
 </body>
 </html>
