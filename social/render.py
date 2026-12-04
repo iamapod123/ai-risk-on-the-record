@@ -11,7 +11,8 @@ with sync_playwright() as p:
     browser = p.chromium.launch(args=["--allow-file-access-from-files"])
     page = browser.new_page(viewport={"width": 1080, "height": 1350})
     page.goto((here / "slides.html").as_uri())
-    page.wait_for_timeout(1000)
+    page.evaluate("async () => { await document.fonts.ready }")
+    page.wait_for_timeout(200)
     for i in range(1, 8):
         page.locator(f"#s{i}").screenshot(path=str(here / f"AI-risk-thread-{i}.png"))
         print("wrote", f"AI-risk-thread-{i}.png")
