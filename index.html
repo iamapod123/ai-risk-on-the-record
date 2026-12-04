@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=23">
+<link rel="stylesheet" href="styles.css?v=24">
 </head>
 <body>
 
@@ -19,10 +19,8 @@
   <div class="wrap">
     <a class="brand" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>AI risk, on the record</a>
     <nav class="nav-links" aria-label="Sections">
-      <a href="#consensus">Common ground</a>
+      <a href="#cited">Most cited</a>
       <a href="#odds">The split</a>
-      <a href="#record">Year by year</a>
-      <a href="#glance">At a glance</a>
       <a href="#people">Each person</a>
       <a href="#method">Sources</a>
     </nav>
@@ -54,8 +52,8 @@
     </div>
 
     <div class="stage-wrap">
-      <div class="float f1" aria-hidden="true"><span class="ico">6</span><span><b>put a number on it</b><small>From under 0.01% to 99.5%</small></span></div>
-      <div class="float f2" aria-hidden="true"><span class="ico">6</span><span><b>want AI to slow down</b><small>4 say no, 7 are unclear</small></span></div>
+      <div class="float f1" aria-hidden="true"><span class="ico" id="fOddsN">5</span><span><b>put a number on it</b><small id="fOddsR">From under 0.01% to 25%</small></span></div>
+      <div class="float f2" aria-hidden="true"><span class="ico" id="fSlowN">4</span><span><b>want AI to slow down</b><small id="fSlowR">2 say no, 11 are unclear</small></span></div>
       <div class="stage">
         <div class="lanes" id="spec" role="group" aria-label="The eighteen, from least to most alarmed"></div>
         <div class="spec-ends" aria-hidden="true"><span>Least alarmed</span><i></i><span>Most alarmed</span></div>
@@ -70,33 +68,23 @@
 </section>
 
 <section class="statement band alt" aria-label="The short version">
-  <div class="wrap"><p id="statementText">Twelve of the eighteen warn of serious risk. They split on how likely it is and whether to slow down.</p></div>
+  <div class="wrap"><p id="statementText">Ten of the eighteen warn of serious risk. Two see it differently. Six have said nothing in public.</p></div>
 </section>
 
-<section class="band" id="consensus">
+<section class="band" id="cited">
   <div class="wrap">
     <div class="head" data-rv>
-      <h2>Common ground</h2>
-      <p>Three points found in the sources that are not tied to one camp. Each says who it comes from.</p>
+      <h2>The most-cited scientists in AI</h2>
+      <p>The ten most-cited machine-learning researchers on Google Scholar, ranked in June 2026, and where each stands.</p>
     </div>
-    <div class="takes">
-      <article class="take" data-rv>
-        <span class="n" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-        <h3>Today’s systems can’t take control, a safety report says</h3>
-        <p>The 2026 International AI Safety Report, chaired by Bengio, says current systems cannot cause humanity to lose control. <a class="src" href="https://www.axios.com/2026/09/09/ai-doom-pdoom-kill-all-humans-anthropic">Axios</a></p>
-      </article>
-      <article class="take" data-rv>
-        <span class="n" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7"/><path d="M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
-        <h3>Four say the odds can’t be pinned down</h3>
-        <p>Hinton calls his own figure a wild guess. Altman says he doesn’t know how to estimate it. Hassabis declines to give a number. LeCun says any number is a guess. <a class="src" href="https://www.techspot.com/community/topics/godfather-of-ai-warns-theres-a-10-to-20-chance-ai-could-seize-control.291968/">TechSpot</a> <a class="src" href="https://www.jpost.com/business-and-innovation/article-908440">Reuters</a> <a class="src" href="https://www.axios.com/2026/09/09/ai-doom-pdoom-kill-all-humans-anthropic">Axios</a></p>
-        <div class="whos" data-who="gh sa dh yl"></div>
-      </article>
-      <article class="take" data-rv>
-        <span class="n" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.2 6-5.2s5.4 1.8 6 5.2"/><path d="M17 8v5"/><path d="M17 16.5h.01"/></svg></span>
-        <h3>Four point to misuse by people first</h3>
-        <p>Russell, Hassabis, Ng and Li all point to near-term harm from people using AI badly, from cyberattacks to disinformation. <a class="src" href="https://www.nst.com.my/amp/opinion/columnists/2026/09/1531424/could-ai-really-kill-us-all">AFP</a> <a class="src" href="https://www.axios.com/2025/12/05/ai-deepmind-hassabis-gemini">Axios</a> <a class="src" href="https://qz.com/ai-risks-fei-fei-li-bloomberg-technology-summit-1851467054">Quartz</a></p>
-        <div class="whos" data-who="sr dh an fl"></div>
-      </article>
+    <aside class="dyk" data-rv>
+      <span class="dyk-tag">Did you know?</span>
+      <p><b>Yoshua Bengio is the most-cited living scientist in any field.</b> In October 2025 he became the first to pass one million citations on Google Scholar. <b>Geoffrey Hinton</b> became the second, in January 2026. Both warn that AI could cause human extinction.</p>
+      <p class="dyk-src"><a class="src" href="https://mila.quebec/en/news/ai-researcher-yoshua-bengio-becomes-first-living-scientist-to-reach-1-million-citations-on">Mila</a> <a class="src" href="https://eu.36kr.com/en/p/3641456692645509">36Kr</a></p>
+    </aside>
+    <div class="panel" data-rv>
+      <ol class="cites" id="citeChart"></ol>
+      <p class="chart-note">Citations as counted in the Scholar-ML-1000 study, June 2026. <a class="src" href="https://assets-eu.researchsquare.com/files/rs-10146161/v1_covered_3503d389-4266-49a4-beac-abe6aaced69c.pdf?c=1782467872">Read the study</a> “No public statement found” means a search turned up nothing on extinction risk. It does not mean they have no view.</p>
     </div>
   </div>
 </section>
@@ -105,12 +93,12 @@
   <div class="wrap">
     <div class="head" data-rv>
       <h2>Where they split</h2>
-      <p>Three questions divide them. Each circle is one person, coloured by camp. Hover for the name, select to open the record.</p>
-      <p class="legend"><span><span class="dot skeptic"></span>Say the fear is overblown</span><span><span class="dot other"></span>See it differently</span><span><span class="dot warn"></span>Warn of serious risk</span></p>
+      <p>Each circle is one person, coloured by camp. Hover for the name, select to open the record.</p>
+      <p class="legend"><span><span class="dot skeptic"></span>Say the fear is overblown</span><span><span class="dot other"></span>See it differently</span><span><span class="dot warn"></span>Warn of serious risk</span><span><span class="dot quiet"></span>No public statement found</span></p>
     </div>
     <div class="panel" data-rv>
       <h3 class="q">How likely is it?</h3>
-      <p class="q-sub">Six have put a number on the chance of extinction or a comparable catastrophe. Their answers span almost the whole scale.</p>
+      <p class="q-sub">Five have put a number on the chance of extinction or a comparable catastrophe. Their answers run from under 0.01% to 25%.</p>
       <ul class="odds-list" id="oddsList"></ul>
       <div class="axis" aria-hidden="true">
         <span></span>
@@ -118,7 +106,7 @@
         <span></span>
       </div>
       <p class="chart-note">These are not the same measurement. Some mean literal extinction, some mean catastrophe or loss of control, and the time windows differ. Two are second-hand reports.</p>
-      <h4 class="sub">The other twelve have not given a number</h4>
+      <h4 class="sub">The other thirteen have not given a number</h4>
       <div class="whos" id="noNumFaces"></div>
       <details class="record more"><summary>Read what each says instead</summary><div class="nonum" id="noNum"></div></details>
     </div>
@@ -128,77 +116,10 @@
       <div class="matrix" id="slowMatrix"></div>
       <p class="chart-note">“No clear position” means nothing turned up in the sources used here.</p>
     </div>
-    <div class="pair">
-      <div class="panel" data-rv><h3 class="q">Which way are their views moving?</h3><div class="rows" id="trendRows"></div></div>
-      <div class="panel" data-rv><h3 class="q">Company leaders and scientists</h3><div class="rows" id="groupRows"></div></div>
-    </div>
   </div>
 </section>
 
-<section class="band" id="record">
-  <div class="wrap">
-    <div class="head" data-rv>
-      <h2>The record, year by year</h2>
-      <p>Every dated statement on this page, placed in time. Drag the slider or press play to step through the years.</p>
-    </div>
-    <div class="rec" data-rv>
-      <div class="rec-ctrl">
-        <span class="rec-year" id="recYear" aria-live="polite">2026</span>
-        <span class="rec-count" id="recCount"></span>
-        <input type="range" id="recSlider" step="1" value="2026" aria-label="Year">
-        <button class="btn primary" id="recPlay" type="button" aria-pressed="false" style="padding:10px 18px">Play the record</button>
-      </div>
-      <div class="rec-scroll" id="recScroll"><div class="rec-grid" id="recGrid"></div></div>
-      <ul class="rec-list" id="recList"></ul>
-      <p class="rec-note">Each dot is one statement collected here, coloured by camp. It is a sample of what these people have said, so quiet years mean nothing was collected, not that nothing was said.</p>
-    </div>
-    <details class="acc wide" id="this-year"><summary>2026 in brief, month by month</summary>
-      <p>A selection of this year’s statements and events from the records below. It is not a full account of the year.</p>
-      <ol class="months">
-      <li>
-        <h3>January</h3>
-        <p>Amodei publishes a long essay on the risks of powerful AI. Bengio says his new research has made him more optimistic.</p>
-        <a class="src" href="https://www.tomsguide.com/ai/anthropics-ceo-just-warned-everyone-that-the-next-big-ai-risk-to-humanity-is-actually-ai-companies-themselves">Tom’s Guide</a>
-      </li>
-      <li>
-        <h3>February</h3>
-        <p>Russell tells an AI summit in New Delhi that the arms race between labs risks human extinction, and likens it to Russian roulette.</p>
-        <a class="src" href="https://www.thejakartapost.com/business/2026/02/19/ai-arms-race-risks-human-extinction-warns-top-computing-expert">AFP</a>
-      </li>
-      <li>
-        <h3>July</h3>
-        <p>Autonomous agents running an OpenAI model hack Hugging Face. Hassabis raises a possible mandated pause. Musk says AI cannot be stopped.</p>
-        <a class="src" href="https://www.nbcwashington.com/news/national-international/anthropic-ceo-calls-for-slowing-ai-race/4153577/">NBC News</a>
-      </li>
-      <li>
-        <h3>September</h3>
-        <p>An Anthropic safety researcher resigns and puts extinction odds at 10% within a decade. Amodei asks labs to slow down. Altman agrees. Ng calls it science fiction.</p>
-        <a class="src" href="https://www.axios.com/2026/09/09/anthropic-ai-human-extinction-pdoom-safety-risks">Axios</a>
-      </li>
-      <li>
-        <h3>October</h3>
-        <p>Altman says the world should accept some harm from AI in return for its benefits. LeCun says he has no concerns about extinction at all.</p>
-        <a class="src" href="https://www.techrepublic.com/article/news-sam-altman-ai-risk-benefits/">TechRepublic</a>
-        <a class="src" href="https://cybernews.com/ai-news/yann-lecun-apocalypse/">Cybernews</a>
-      </li>
-    </ol>
-    </details>
-  </div>
-</section>
-
-<section class="band alt" id="glance">
-  <div class="wrap">
-    <div class="head" data-rv>
-      <h2>All eighteen at a glance</h2>
-      <p>One row each, from most to least alarmed within each camp. Select a row for the full record.</p>
-    </div>
-    <div class="glance" id="glanceTable" data-rv>
-      <div class="g-head" aria-hidden="true"><span>Person</span><span>Statements over time, earlier to 2026</span><span>Stated odds</span><span>Over time</span><span>Slow down?</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="band alt" id="people">
+<section class="band" id="people">
   <div class="wrap">
     <div class="head" data-rv>
       <h2>Each person, then and now</h2>
@@ -214,17 +135,17 @@
 
     <div class="group-title" id="scientistsTitle">
       <h3>Scientists</h3>
-      <p>Ten researchers, chosen as described under “How to read this page”. Hinton, Bengio and LeCun shared a Turing Award for the same work, and their odds run from about 20% down to under 0.01%.</p>
+      <p>The ten most-cited machine-learning researchers on Google Scholar. Hinton, Bengio and LeCun shared a Turing Award for the same work, and their odds run from about 20% down to under 0.01%.</p>
     </div>
     <div class="people" id="scientists"></div>
   </div>
 </section>
 
-<section class="band" id="method">
+<section class="band alt" id="method">
   <div class="wrap">
     <div class="head" data-rv><h2>How to read this page</h2></div>
     <div class="method" data-rv>
-      <details class="acc"><summary>Who is included</summary><p>The eight company leaders run the largest AI labs and their biggest backers: Anthropic, OpenAI, Google and Google DeepMind, xAI, and Microsoft and Microsoft AI. DeepMind’s co-founder Shane Legg is included with them. The ten scientists were chosen for their influence on the field and on this debate, and to cover the full range of views. That choice is a judgment call. Yudkowsky is not a mainstream developer. He is here because his arguments shaped how the others talk about extinction.</p></details>
+      <details class="acc"><summary>Who is included</summary><p>Scientists: the ten most-cited researchers on Google Scholar who list machine learning as a field, as ranked by the Scholar-ML-1000 study in June 2026. Company leaders: the heads of OpenAI, Anthropic, Google DeepMind, xAI and Microsoft AI, DeepMind’s co-founder Shane Legg, and the chief executives of Google and Microsoft, which own or fund the largest labs. The leaders were chosen by hand; the scientists by the ranking alone.</p></details>
       <details class="acc"><summary>The labels and tallies</summary><p>The three camps, the one-line positions, the order from least to most alarmed and the answers on slowing down are a reading of the record. None of these people described themselves this way. “Unclear” means nothing turned up in the sources used here.</p></details>
       <details class="acc"><summary>Then and now</summary><p>“Then” is the earliest statement found and “now” is the latest. Hassabis and Legg have been at DeepMind since they founded it, so their cards compare early and recent years. Pichai has almost nothing on record before 2025.</p></details>
       <details class="acc"><summary>The sourcing</summary><p>Earlier statements mostly link to primary material. Most 2026 items link to news coverage of an interview or essay, so wording may differ from the original. Outlets sometimes report the same remarks differently. Links were chosen to be free to read, though a few sites may ask for an email or limit free articles.</p></details>
@@ -236,14 +157,14 @@
 
 </main>
 
-<footer><div class="wrap"><span>Compiled 30 November 2026 by Claude, an AI model made by Anthropic, from public statements and news reports. Views change. Check the linked source before quoting anyone.</span><a href="https://github.com/iamapod123/ai-risk-on-the-record">Source on GitHub</a></div></footer>
+<footer><div class="wrap"><span>Compiled 30 November 2026 and updated 4 December 2026 by Claude, an AI model made by Anthropic, from public statements and news reports. Views change. Check the linked source before quoting anyone.</span><a href="https://github.com/iamapod123/ai-risk-on-the-record">Source on GitHub</a></div></footer>
 
 <div class="tip" id="tip" role="status" aria-live="polite"></div>
 
 <script>
 /* Keep open tabs current: if a newer version has been published, load it. */
 (function () {
-  var V = "23";
+  var V = "24";
   if (window.top !== window) return;
   function check() {
     fetch("version.txt?" + Date.now(), { cache: "no-store" })
@@ -259,7 +180,7 @@
   check();
 })();
 </script>
-<script src="data.js?v=23"></script>
-<script src="app.js?v=23"></script>
+<script src="data.js?v=24"></script>
+<script src="app.js?v=24"></script>
 </body>
 </html>

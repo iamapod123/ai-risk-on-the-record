@@ -14,10 +14,14 @@ function el(tag, attrs, kids) {
 }
 function link(label, url) { return el("a", { class: "src", href: url, text: label }); }
 function stanceVar(node, s) { node.style.setProperty("--stance", "var(--" + s + ")"); return node; }
-function face(p, cls) { return stanceVar(el("span", { class: cls || "face", "aria-hidden": "true", text: p.i }), p.s); }
+function face(p, cls) {
+  const f = stanceVar(el("span", { class: cls || "face", "aria-hidden": "true", text: p.i }), p.s);
+  if (PHOTOS[p.id]) { f.textContent = ""; f.classList.add("has-photo"); f.append(el("img", { src: PHOTOS[p.id], alt: "", loading: "lazy" })); }
+  return f;
+}
 const lastName = p => p.n.split(" ").slice(-1)[0];
 const byCamp = s => PEOPLE.filter(p => p.s === s).sort((a, b) => a.rank - b.rank);
-const CAMP_ORDER = ["warn", "other", "skeptic"];
+const CAMP_ORDER = ["warn", "other", "skeptic", "quiet"];
 const TABLE_ORDER = CAMP_ORDER.flatMap(byCamp);
 /* Least to most alarmed: the table order, reversed. */
 const SPECTRUM = TABLE_ORDER.slice().reverse();
@@ -40,7 +44,7 @@ function hoverTip(node, title, body) {
 }
 /* One person as a small circle: initials, camp colour, name on hover, link to their record. */
 function who(p, note) {
-  const a = stanceVar(el("a", { class: "who", href: "#p-" + p.id, "aria-label": p.n + ". " + (note || STANCE_ONE[p.s]) + "." }, el("span", { "aria-hidden": "true", text: p.i })), p.s);
+  const a = stanceVar(el("a", { class: "who" + (PHOTOS[p.id] ? " has-photo" : ""), href: "#p-" + p.id, "aria-label": p.n + ". " + (note || STANCE_ONE[p.s]) + "." }, PHOTOS[p.id] ? el("img", { src: PHOTOS[p.id], alt: "", loading: "lazy" }) : el("span", { "aria-hidden": "true", text: p.i })), p.s);
   return hoverTip(a, p.n, note || p.sr);
 }
 const whos = (list, note) => el("div", { class: "whos" }, list.map(p => who(p, note && note(p))));
@@ -56,8 +60,9 @@ const yearOf = when => {
   const spec = $("#spec"), focus = $("#focus"), toggle = $("#tourToggle");
   /* Three lanes, left to right from least to most alarmed. Chip order matches SPECTRUM. */
   const pts = [];
-  ["skeptic", "other", "warn"].forEach(s => {
+  ["quiet", "skeptic", "other", "warn"].forEach(s => {
     const list = byCamp(s).slice().reverse();
+    if (!list.length) return;
     const names = el("div", { class: "names" });
     list.forEach(p => {
       const b = stanceVar(el("button", { class: "pt", type: "button", "aria-pressed": "false", "aria-label": p.n + ". " + p.one }, [el("span", { class: "dot " + p.s }), lastName(p)]), p.s);
@@ -207,8 +212,11 @@ gl_FragColor=vec4(col*a,a);}`;
   const p = $("#statementText");
   const NUM = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen", "Twenty"];
   const word = k => NUM[k] || String(k);
-  const count = PEOPLE.filter(q => q.s === "warn").length;
-  const parts = [[word(count) + " of the " + lower(word(PEOPLE.length)) + " ", ""], ["warn of serious risk.", "k-warn"], [" They split on ", ""], ["how likely it is", "k-accent"], [" and ", ""], ["whether to slow down.", "k-skeptic"]];
+  const n = s => PEOPLE.filter(q => [].concat(s).includes(q.s)).length;
+  const differ = n(["other", "skeptic"]), quiet = n("quiet");
+  const parts = [[word(n("warn")) + " of the " + lower(word(PEOPLE.length)) + " ", ""], ["warn of serious risk.", "k-warn"],
+    differ ? [" " + word(differ) + " ", ""] : null, differ ? ["see it differently.", "k-skeptic"] : null,
+    quiet ? [" " + word(quiet) + " ", ""] : null, quiet ? ["have said nothing in public.", "k-quiet"] : null].filter(Boolean);
   p.replaceChildren(...parts.map(([text, cls]) => cls ? el("span", { class: cls, text }) : text));
 })();
 
@@ -245,9 +253,34 @@ gl_FragColor=vec4(col*a,a);}`;
   $("#noNumFaces").append(...NONUM.map(([n, w]) => { const p = PEOPLE.find(q => q.n === n); return p ? who(p, w) : null; }).filter(Boolean));
 })();
 
+/* ---------- Hero chips, from the data ---------- */
+(function heroChips() {
+  const k = s => PEOPLE.filter(p => p.sd === s).length;
+  const hi = Math.max(...ODDS.map(o => o.hi)), lo = ODDS.find(o => o.lo === Math.min(...ODDS.map(x => x.lo)));
+  $("#fOddsN").textContent = ODDS.length;
+  $("#fOddsR").textContent = "From " + (lo.v.startsWith("<") ? "under " + lo.v.slice(1) : lo.v) + " to " + hi + "%";
+  $("#fSlowN").textContent = k("yes");
+  $("#fSlowR").textContent = k("no") + " say no, " + k("none") + " are unclear";
+})();
+
+/* ---------- The ten most-cited scientists: one bar each, coloured by camp ---------- */
+(function citeChart() {
+  const list = PEOPLE.filter(p => p.cites).sort((a, b) => a.crank - b.crank), max = list[0].cites;
+  $("#citeChart").append(...list.map(p => {
+    const bar = stanceVar(el("span", { class: "cite-bar" }), p.s);
+    bar.style.width = (p.cites / max * 100).toFixed(1) + "%";
+    return el("li", null, [
+      el("span", { class: "cite-rank", text: String(p.crank) }),
+      el("a", { class: "cite-who", href: "#p-" + p.id }, [face(p, "face sm"), el("span", null, [el("b", { text: p.n }), el("small", null, [el("span", { class: "dot " + p.s }), STANCE_ONE[p.s]])])]),
+      el("span", { class: "cite-track" }, bar),
+      el("span", { class: "cite-n", text: (p.cites / 1e6 >= 1 ? (p.cites / 1e6).toFixed(2) + "M" : Math.round(p.cites / 1000) + "K") })
+    ]);
+  }));
+})();
+
 /* ---------- Slow down? A grid of people: answers across, camps down ---------- */
 (function slowMatrix() {
-  const box = $("#slowMatrix"), cols = ["yes", "open", "no", "none"], rows = ["skeptic", "other", "warn"];
+  const box = $("#slowMatrix"), cols = ["yes", "open", "no", "none"], rows = ["quiet", "skeptic", "other", "warn"].filter(s => PEOPLE.some(p => p.s === s));
   box.append(el("span", { class: "mx-corner" }));
   cols.forEach(k => box.append(el("div", { class: "mx-h" }, [el("b", { text: String(PEOPLE.filter(p => p.sd === k).length) }), el("span", { text: SLOW[k] })])));
   rows.forEach(s => {
@@ -258,135 +291,6 @@ gl_FragColor=vec4(col*a,a);}`;
       box.append(el("div", { class: "mx-c" + (list.length ? "" : " empty") }, list.length ? whos(list, p => "Slow down? " + p.sdn) : el("span", { "aria-hidden": "true", text: "–" })));
     });
   });
-})();
-
-/* ---------- Rows of people: count, label, one circle each ---------- */
-function peopleRow(count, label, list, caption) {
-  return el("div", { class: "rowx" }, [el("b", { text: String(count) }), el("span", { class: "lab", text: label }), whos(list), caption || null]);
-}
-(function trendRows() {
-  const labels = { steady: "Steady", up: "More worried", swing: "Back and forth", down: "More hopeful", unknown: "Too little to tell" };
-  ["steady", "up", "swing", "down", "unknown"].forEach(k => {
-    const list = SPECTRUM.filter(p => p.tr === k);
-    if (list.length) $("#trendRows").append(peopleRow(list.length, labels[k], list));
-  });
-})();
-(function groupRows() {
-  [["leader", "Company leaders"], ["scientist", "Scientists"]].forEach(([g, label]) => {
-    const list = SPECTRUM.filter(p => p.g === g);
-    const cap = el("span", { class: "cap" }, ["skeptic", "other", "warn"].map(s => {
-      const n = list.filter(p => p.s === s).length;
-      return n ? el("span", null, [el("span", { class: "dot " + s }), n + " " + lower(n === 1 ? STANCE_ONE[s] : STANCE[s])]) : null;
-    }));
-    $("#groupRows").append(peopleRow(list.length, label, list, cap));
-  });
-})();
-document.querySelectorAll("[data-who]").forEach(box => box.dataset.who.split(" ").forEach(id => { const p = PEOPLE.find(q => q.id === id); if (p) box.append(who(p)); }));
-
-/* ---------- The record, year by year ---------- */
-(function record() {
-  const FIRST = 2010, LAST = 2026;
-  const yearOf = when => {
-    if (/2000s/.test(when)) return FIRST;
-    const m = when.match(/(\d{4})/); if (!m) return null;
-    return Math.max(FIRST, +m[1] - (/^Pre-/.test(when) ? 1 : 0));
-  };
-  const items = [];
-  TABLE_ORDER.forEach(p => p.t.forEach(([when, text, src, url]) => { const y = yearOf(when); if (url && y) items.push({ p, when, text, src, url, y }); }));
-  const years = []; for (let y = FIRST; y <= LAST; y++) years.push(y);
-  const perYear = y => items.filter(it => it.y === y);
-  const max = Math.max(...years.map(y => perYear(y).length));
-  const grid = $("#recGrid"), listEl = $("#recList"), yearEl = $("#recYear"), countEl = $("#recCount"), slider = $("#recSlider"), play = $("#recPlay");
-  const label = y => y === FIRST ? "Earlier" : String(y);
-
-  grid.append(el("span"));
-  const heads = years.map(y => {
-    const n = perYear(y).length;
-    const bar = el("i"); bar.style.height = Math.round((n / max) * 40) + "px";
-    const h = el("button", { class: "rec-h", type: "button", "aria-label": label(y) + ": " + n + " statements" }, [bar, y === FIRST ? "Pre" : "’" + String(y).slice(2)]);
-    h.addEventListener("click", () => { stop(); select(y); });
-    grid.append(h);
-    return h;
-  });
-  const cells = {};
-  TABLE_ORDER.forEach(p => {
-    grid.append(el("a", { class: "rec-name", href: "#p-" + p.id }, [el("span", { class: "dot " + p.s }), lastName(p)]));
-    years.forEach(y => {
-      const c = el("span", { class: "rec-c" });
-      items.filter(it => it.p === p && it.y === y).forEach(it => {
-        const d = stanceVar(el("button", { class: "rec-d", type: "button", "aria-label": p.n + ", " + it.when + ": " + it.text }), p.s);
-        d.addEventListener("click", () => { stop(); select(y, it); });
-        it.dot = d;
-        c.append(d);
-      });
-      (cells[y] = cells[y] || []).push(c);
-      grid.append(c);
-    });
-  });
-
-  let year = LAST, timer = null, moreLabel = "";
-  const more = el("button", { class: "chip rec-more", type: "button", "aria-expanded": "false" });
-  listEl.after(more);
-  more.addEventListener("click", () => { const open = listEl.classList.toggle("all"); more.textContent = open ? "Show fewer" : moreLabel; more.setAttribute("aria-expanded", String(open)); });
-  function select(y, hit) {
-    year = y;
-    slider.value = String(y);
-    yearEl.textContent = label(y);
-    years.forEach((yy, i) => { heads[i].classList.toggle("sel", yy === y); cells[yy].forEach(c => c.classList.toggle("sel", yy === y)); });
-    const here = perYear(y);
-    const who = new Set(here.map(it => it.p.id)).size;
-    countEl.textContent = here.length ? here.length + (here.length === 1 ? " statement from " : " statements from ") + who + (who === 1 ? " person" : " people") : "Nothing collected for this year";
-    items.forEach(it => it.dot.classList.toggle("hit", it === hit));
-    const ordered = hit ? [hit].concat(here.filter(it => it !== hit)) : here;
-    moreLabel = "Show all " + here.length + " statements from " + (y === FIRST ? "earlier years" : y);
-    listEl.classList.remove("all"); more.hidden = here.length <= 3; more.textContent = moreLabel; more.setAttribute("aria-expanded", "false");
-    listEl.replaceChildren(...ordered.map((it, i) => {
-      const li = el("li", it === hit ? { class: "hit" } : null, [
-        el("b", null, [el("span", { class: "dot " + it.p.s }), it.p.n, el("span", { class: "when", text: it.when })]),
-        it.text + " ", link(it.src, it.url)
-      ]);
-      li.style.setProperty("--i", i);
-      return li;
-    }));
-    const h = heads[years.indexOf(y)];
-    const sc = $("#recScroll");
-    if (sc.scrollWidth > sc.clientWidth) sc.scrollTo({ left: Math.max(0, h.offsetLeft - sc.clientWidth / 2), behavior: reduceMotion ? "auto" : "smooth" });
-  }
-  function stop() { clearInterval(timer); timer = null; play.textContent = "Play the record"; play.setAttribute("aria-pressed", "false"); }
-  play.addEventListener("click", () => {
-    if (timer) return stop();
-    play.textContent = "Pause"; play.setAttribute("aria-pressed", "true");
-    select(year >= LAST ? FIRST : year + 1);
-    timer = setInterval(() => { if (year >= LAST) return stop(); select(year + 1); }, 1500);
-  });
-  slider.min = String(FIRST); slider.max = String(LAST);
-  slider.addEventListener("input", () => { stop(); select(+slider.value); });
-  select(LAST);
-})();
-
-/* ---------- At a glance ---------- */
-function miniOdds(p) {
-  const o = ODDS.find(x => x.n === p.n); if (!o) return null;
-  const b = stanceVar(el("b"), p.s); b.style.left = Math.min(o.lo, 94) + "%"; b.style.width = Math.max(6, o.hi - o.lo) + "%";
-  return el("i", { class: "oddsbar", "aria-hidden": "true" }, b);
-}
-(function glanceTable() {
-  const glance = $("#glanceTable");
-  CAMP_ORDER.forEach(s => {
-    const list = byCamp(s);
-    glance.append(el("div", { class: "g-group" }, [el("span", { class: "dot " + s }), STANCE[s], el("span", { class: "count", text: String(list.length) })]));
-    list.forEach(p => {
-      const [glyph, tlabel] = TREND[p.tr];
-      glance.append(el("a", { class: "g-row", href: "#p-" + p.id }, [
-        el("span", { class: "g-who" }, [face(p), el("span", null, [el("span", { class: "g-name", text: p.n }), el("span", { class: "g-role", text: p.sr })])]),
-        stanceVar(el("span", { class: "g-strip" }, strip(p, true)), p.s),
-        el("span", { class: "g-odds" + (p.ob ? "" : " none") }, [el("span", { class: "g-lab", text: "Stated odds" }), p.ob || "No number", miniOdds(p)]),
-        el("span", { class: "g-trend" }, [el("span", { class: "g-lab", text: "Over time" }), el("b", { "aria-hidden": "true", text: glyph }), tlabel]),
-        el("span", { class: "g-slow" + (p.sd === "none" ? " none" : "") }, [el("span", { class: "g-lab", text: "Slow down?" }), p.sd === "none" ? "Unclear" : SLOW[p.sd].replace(" to it", "")])
-      ]));
-    });
-  });
-  glance.append(el("p", { class: "glance-note", text: "“Unclear” means no clear position on slowing down was found in the sources used here." }));
 })();
 
 /* ---------- Cards ---------- */
@@ -410,7 +314,17 @@ function strip(p, bare) {
   return el("div", { class: "strip" + (bare ? " bare" : "") }, bare ? track : [track, ticks]);
 }
 function card(p) {
-  const c = stanceVar(el("article", { class: "card", id: "p-" + p.id, "data-stance": p.s, "data-rv": "" }), p.s);
+  const c = stanceVar(el("article", { class: "card" + (p.s === "quiet" ? " quiet" : ""), id: "p-" + p.id, "data-stance": p.s, "data-rv": "" }), p.s);
+  const citeTag = p.crank ? el("span", { class: "pill quiet", text: "No. " + p.crank + " most-cited" }) : null;
+  if (p.s === "quiet") {
+    const [when, text, src, url] = p.t[0];
+    c.append(
+      el("div", { class: "card-head" }, [face(p, "avatar"), el("div", null, [el("h4", { text: p.n }), el("div", { class: "role", text: p.sr })])]),
+      el("div", { class: "tags" }, [el("span", { class: "pill" }, [el("span", { class: "dot " + p.s }), STANCE_ONE[p.s]]), citeTag]),
+      el("p", { class: "role" }, [p.r + " " + text + " ", link(src, url)])
+    );
+    return c;
+  }
   const [glyph, tlabel] = TREND[p.tr];
   const slow = { yes: "Slow down: yes", open: "Slow down: open to it", no: "Slow down: no", none: "Slow down: unclear" }[p.sd];
   c.append(
@@ -420,7 +334,8 @@ function card(p) {
       el("span", { class: "pill" }, [el("span", { class: "dot " + p.s }), STANCE_ONE[p.s]]),
       el("span", { class: "pill quiet", text: glyph + " " + tlabel }),
       el("span", { class: "pill quiet", text: slow }),
-      el("span", { class: "pill quiet", text: p.ob ? "Odds: " + p.ob : "No odds given" })
+      el("span", { class: "pill quiet", text: p.ob ? "Odds: " + p.ob : "No odds given" }),
+      citeTag
     ]),
     strip(p),
     el("details", { class: "record" }, [
@@ -443,7 +358,8 @@ function card(p) {
   return c;
 }
 const leaders = $("#leaders"), scientists = $("#scientists");
-PEOPLE.forEach(p => (p.g === "leader" ? leaders : scientists).append(card(p)));
+PEOPLE.filter(p => p.g === "leader").forEach(p => leaders.append(card(p)));
+PEOPLE.filter(p => p.g === "scientist").sort((a, b) => a.crank - b.crank).forEach(p => scientists.append(card(p)));
 
 /* ---------- Filters ---------- */
 const filters = $("#filters");

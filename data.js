@@ -1,6 +1,9 @@
 /* The record: every person, statement and source on the page. */
-const STANCE = { warn: "Warn of serious risk", other: "See it differently", skeptic: "Say the fear is overblown" };
-const STANCE_ONE = { warn: "Warns of serious risk", other: "Sees it differently", skeptic: "Says the fear is overblown" };
+const STANCE = { warn: "Warn of serious risk", other: "See it differently", skeptic: "Say the fear is overblown", quiet: "No public statement found" };
+const STANCE_ONE = { warn: "Warns of serious risk", other: "Sees it differently", skeptic: "Says the fear is overblown", quiet: "No public statement found" };
+
+/* Photos: add a file to faces/ and list it here, e.g. da: "faces/da.jpg". Anyone not listed shows initials. */
+const PHOTOS = {};
 const TREND = {
   up: ["↗", "More worried"], steady: ["→", "Steady"], swing: ["↔", "Back and forth"],
   down: ["↘", "More hopeful"], unknown: ["·", "Too little to tell"]
@@ -8,6 +11,7 @@ const TREND = {
 const SLOW = { yes: "Yes", open: "Open to it", no: "No", none: "No clear position found" };
 
 const U = {
+  study: "https://assets-eu.researchsquare.com/files/rs-10146161/v1_covered_3503d389-4266-49a4-beac-abe6aaced69c.pdf?c=1782467872",
   ctv: "https://www.ctvnews.ca/sci-tech/article/new-warnings-about-the-risks-of-ai-to-humanity-revive-a-long-running-debate/",
   axios26: "https://www.axios.com/2026/09/09/anthropic-ai-human-extinction-pdoom-safety-risks",
   axios25: "https://www.axios.com/2025/06/16/ai-doom-risk-anthropic-openai-google",
@@ -128,7 +132,7 @@ const PEOPLE = [
     ],
     shift: "The same framing in 2023 and 2026: keeping control is an engineering job." },
 
-  { id: "gh", n: "Geoffrey Hinton", i: "GH", g: "scientist", s: "warn", rank: 2, sr: "Nobel laureate",
+  { id: "gh", n: "Geoffrey Hinton", i: "GH", g: "scientist", s: "warn", rank: 2, crank: 2, cites: 1055926, sr: "Nobel laureate",
     r: "Nobel laureate and Turing Award winner. Left Google in 2023.",
     one: "A 10–20% chance of extinction, arriving sooner than he once thought.",
     o: "10–20% chance of human extinction", ob: "10–20%", tr: "up", sd: "none", sdn: SLOW.none,
@@ -141,7 +145,7 @@ const PEOPLE = [
     ],
     shift: "His odds held at 10–20%. His timeline shrank from decades to about ten years." },
 
-  { id: "yb", n: "Yoshua Bengio", i: "YB", g: "scientist", s: "warn", rank: 3, sr: "Turing Award, LawZero",
+  { id: "yb", n: "Yoshua Bengio", i: "YB", g: "scientist", s: "warn", rank: 3, crank: 1, cites: 1118561, sr: "Turing Award, LawZero",
     r: "Turing Award winner, Université de Montréal. Founder of LawZero.",
     one: "A real extinction risk that he now believes can be engineered away.",
     o: "Reported near 20%. Says even 1% is unacceptable.", ob: "~20%", tr: "down", sd: "yes", sdn: "Yes. Called for a pause in 2023.",
@@ -155,7 +159,7 @@ const PEOPLE = [
     ],
     shift: "Began warning in 2023. In 2026 he says his research has made him more optimistic, and he still warns." },
 
-  { id: "yl", n: "Yann LeCun", i: "YL", g: "scientist", s: "skeptic", rank: 3, sr: "Turing Award, AMI Labs",
+  { id: "yl", n: "Yann LeCun", i: "YL", g: "scientist", s: "skeptic", rank: 3, crank: 8, cites: 479001, sr: "Turing Award, AMI Labs",
     r: "Turing Award winner. Former Meta chief AI scientist, founder of AMI Labs.",
     one: "Extinction talk is wrong and harmful. He has zero concerns.",
     o: "Reported under 0.01%", ob: "<0.01%", tr: "steady", sd: "no", sdn: "No.",
@@ -168,21 +172,7 @@ const PEOPLE = [
     ],
     shift: "The same position in every statement here, from 2023 to 2026." },
 
-  { id: "sr", n: "Stuart Russell", i: "SR", g: "scientist", s: "warn", rank: 4, sr: "UC Berkeley",
-    r: "UC Berkeley professor. Co-author of the standard AI textbook.",
-    one: "The current race is reckless. The risk has to be cut to near zero first.",
-    o: "Declines to give one. Wants the risk cut to background levels.", ob: "", tr: "steady", sd: "yes", sdn: "Yes. Says making systems more capable isn’t sensible.",
-    t: [
-      ["2016", "Founds the Center for Human-Compatible AI at Berkeley.", "TIME", "https://time.com/collection/time100-ai/6309044/stuart-russell"],
-      ["2019", "Publishes Human Compatible, arguing the standard way of building AI could end in catastrophe unless it is rethought.", "TechCrunch", "https://techcrunch.com/2019/10/06/human-compatible-is-a-provocative-prescription-to-re-think-ai-before-its-too-late"],
-      ["2023", "Tells the US Senate that AGI carries risks “up to and including human extinction”.", "UC Berkeley", "https://cdss.berkeley.edu/news/stuart-russell-testifies-ai-regulation-us-senate-hearing"],
-      ["Dec 2025", "In pre-trial testimony, says extinction risk should be no higher than background risks such as asteroids.", "PC Gamer", "https://www.pcgamer.com/software/ai/the-guy-who-literally-wrote-the-textbook-on-ai-says-when-it-comes-to-the-extinction-scenario-the-human-race-is-cooked-making-these-systems-more-capable-doesnt-seem-like-a-sensible-move/"],
-      ["Feb 2026", "Says executives racing to build superintelligence are playing Russian roulette with humanity.", "Fortune, via AOL", "https://www.aol.com/finance/big-tech-execs-playing-russian-174928782.html"],
-      ["Sep 2026", "Says the bigger danger in the next year or two is human misuse, such as an AI-enabled terror attack.", "AFP", "https://www.nst.com.my/amp/opinion/columnists/2026/09/1531424/could-ai-really-kill-us-all"]
-    ],
-    shift: "Consistent from his 2019 book to his 2026 warnings about the race between labs." },
-
-  { id: "is", n: "Ilya Sutskever", i: "IS", g: "scientist", s: "warn", rank: 10, sr: "Safe Superintelligence CEO",
+  { id: "is", n: "Ilya Sutskever", i: "IS", g: "scientist", s: "warn", rank: 10, crank: 4, cites: 820059, sr: "Safe Superintelligence CEO",
     r: "OpenAI co-founder and former chief scientist. CEO of Safe Superintelligence.",
     one: "Superintelligence will be unpredictable, so safety has to come first.",
     o: "None on record", ob: "", tr: "unknown", sd: "none", sdn: SLOW.none,
@@ -195,64 +185,59 @@ const PEOPLE = [
     ],
     shift: "No public odds. Left OpenAI in 2024 and founded a lab built around safe superintelligence." },
 
-  { id: "an", n: "Andrew Ng", i: "AN", g: "scientist", s: "skeptic", rank: 2, sr: "Google Brain co-founder",
-    r: "Google Brain and Coursera co-founder. Stanford adjunct professor.",
-    one: "Extinction fears are science fiction. Fix the practical risks instead.",
-    o: "None. Sees no plausible path to extinction.", ob: "", tr: "steady", sd: "no", sdn: "No.",
+  { id: "kh", n: "Kaiming He", i: "KH", g: "scientist", s: "quiet", rank: 3, crank: 3, cites: 841314, sr: "MIT",
+    r: "Associate professor at MIT. Known for ResNet, one of the most-cited papers in science.",
+    one: "No public statement on AI extinction risk found.",
+    o: "No public statement found", ob: "", tr: "unknown", sd: "none", sdn: SLOW.none,
     t: [
-      ["2015", "Compares worrying about evil AI to worrying about overpopulation on Mars.", "Quote Investigator", "https://quoteinvestigator.com/2020/10/04/mars/"],
-      ["Jun 2023", "Responds to the extinction statement: “I don’t get it.”", "The Batch", "https://www.deeplearning.ai/the-batch/existential-risk-i-dont-get-it/"],
-      ["Dec 2023", "Tells a US Senate forum that large companies hype fear to win rules that shut out competitors.", "The Next Web", U.tnwNg],
-      ["Sep 2026", "Tells Bloomberg TV extinction warnings are “much more science fiction than science”.", "The Next Web", U.tnwNg]
+      ["Jun 2026", "Ranked third among machine-learning researchers on Google Scholar, with 841,314 citations.", "Scholar-ML-1000", U.study]
     ],
-    shift: "The same position for eleven years." },
+    shift: "Nothing on record to compare." },
 
-  { id: "fl", n: "Fei-Fei Li", i: "FL", g: "scientist", s: "skeptic", rank: 1, sr: "Stanford, World Labs",
-    r: "Stanford professor, creator of ImageNet, CEO of World Labs.",
-    one: "Extinction risk is overhyped. Human choices decide how this goes.",
-    o: "None. Calls extinction risk overhyped.", ob: "", tr: "steady", sd: "none", sdn: SLOW.none,
+  { id: "rg", n: "Ross Girshick", i: "RG", g: "scientist", s: "quiet", rank: 5, crank: 5, cites: 706429, sr: "Computer vision",
+    r: "Computer vision researcher. Co-created the R-CNN family of object detectors.",
+    one: "No public statement on AI extinction risk found.",
+    o: "No public statement found", ob: "", tr: "unknown", sd: "none", sdn: SLOW.none,
     t: [
-      ["2024", "Says talk of human extinction is “blown out of control” and that immediate harms worry her more.", "Quartz", "https://qz.com/ai-risks-fei-fei-li-bloomberg-technology-summit-1851467054"],
-      ["Feb 2025", "Opens the Paris AI summit by warning policymakers against science-fiction sensationalism.", "TechCrunch", "https://techcrunch.com/2025/02/10/ai-pioneer-fei-fei-li-says-governments-should-embrace-a-pragmatic-attitude-instead-of-an-ideological-one-on-ai"],
-      ["2025", "Says she is disappointed by hyperbole on both sides, doomsday and utopia.", "Business Insider", "https://www.aol.com/articles/godmother-ai-says-she-disappointed-062400240.html"],
-      ["2026", "Calls for more oversight of AI by independent institutions and the public sector. Says any threat, existential included, comes down to human choices.", "AIbase", "https://news.aibase.com/news/31296"]
+      ["Jun 2026", "Ranked fifth among machine-learning researchers on Google Scholar, with 706,429 citations.", "Scholar-ML-1000", U.study]
     ],
-    shift: "Still rejects doom talk. In 2026 she also backs more independent oversight." },
+    shift: "Nothing on record to compare." },
 
-  { id: "rs", n: "Richard Sutton", i: "RS", g: "scientist", s: "other", rank: 2, sr: "Turing Award, Oak Lab",
-    r: "Turing Award winner, pioneer of reinforcement learning. Founder of Oak Lab.",
-    one: "AI will succeed humanity. Prepare for it instead of fearing it.",
-    o: "None. Expects AI to succeed humans.", ob: "", tr: "steady", sd: "no", sdn: "No. Says the bigger risk is clamping down.",
+  { id: "rt", n: "Robert Tibshirani", i: "RT", g: "scientist", s: "quiet", rank: 6, crank: 6, cites: 623509, sr: "Stanford statistics",
+    r: "Professor of statistics at Stanford. Co-author of The Elements of Statistical Learning.",
+    one: "No public statement on AI extinction risk found.",
+    o: "No public statement found", ob: "", tr: "unknown", sd: "none", sdn: SLOW.none,
     t: [
-      ["Jul 2023", "Says in a talk that we should not fear succession by AI. We should embrace it and prepare for it.", "OfficeChai", "https://officechai.com/ai/humans-should-welcome-being-succeeded-by-ai-as-a-part-of-evolution-turing-award-winner-richard-sutton/"],
-      ["Mar 2025", "On winning the Turing Award, calls AI doomers “out of line”.", "BetaKit", "https://betakit.com/new-turing-award-winner-richard-sutton-calls-doomers-out-of-line-talks-path-to-human-like-ai/"],
-      ["Mar 2025", "Warns with co-winner Andrew Barto that companies release AI without enough testing.", "Heise", "https://heise.de/-10306495"],
-      ["Sep 2025", "Says fear of AI is exaggerated and stoked by people who benefit from it.", "China Daily", "https://english.shanghai.gov.cn/en-2025InclusionConference/20250911/e193f66b83754554b147bb68fa25caad.html"],
-      ["2025", "Tells Dwarkesh Patel that succession to AI or AI-augmented humans is inevitable, with good and bad outcomes both possible.", "Dwarkesh Podcast", "https://www.dwarkesh.com/p/richard-sutton"]
+      ["Jun 2026", "Ranked sixth among machine-learning researchers on Google Scholar, with 623,509 citations.", "Scholar-ML-1000", U.study]
     ],
-    shift: "Thinks humans will be succeeded, and that this need not be a tragedy." },
+    shift: "Nothing on record to compare." },
 
-  { id: "ak", n: "Andrej Karpathy", i: "AK", g: "scientist", s: "other", rank: 1, sr: "OpenAI founding member",
-    r: "OpenAI founding member. Former director of AI at Tesla.",
-    one: "No sudden doom. A slow loss of control and understanding.",
-    o: "None. Expects a gradual loss of control.", ob: "", tr: "steady", sd: "none", sdn: SLOW.none,
+  { id: "az", n: "Andrew Zisserman", i: "AZ", g: "scientist", s: "quiet", rank: 7, crank: 7, cites: 519782, sr: "University of Oxford",
+    r: "Professor of computer vision at the University of Oxford.",
+    one: "No public statement on AI extinction risk found.",
+    o: "No public statement found", ob: "", tr: "unknown", sd: "none", sdn: SLOW.none,
     t: [
-      ["2025", "Says to “keep AI on the leash” because agents still make mistakes no human would.", "Business Insider", "https://www.aol.com/keep-ai-leash-because-far-035005777.html"],
-      ["Oct 2025", "Says AGI is about a decade away, far later than most industry forecasts.", "The Neuron", "https://www.theneuron.ai/explainer-articles/andrej-karpathy-told-dwarkesh-that-agi-is-still-a-decade-away"],
-      ["Oct 2025", "Says the likeliest superintelligence risk is a gradual loss of control and understanding, not a single all-powerful system.", "The Neuron", "https://www.theneuron.ai/explainer-articles/andrej-karpathy-told-dwarkesh-that-agi-is-still-a-decade-away"]
+      ["Jun 2026", "Ranked seventh among machine-learning researchers on Google Scholar, with 519,782 citations.", "Scholar-ML-1000", U.study]
     ],
-    shift: "A slower timeline and a quieter worry. Erosion, not sudden catastrophe." },
+    shift: "Nothing on record to compare." },
 
-  { id: "ey", n: "Eliezer Yudkowsky", i: "EY", g: "scientist", s: "warn", rank: 1, sr: "MIRI founder",
-    r: "Founder of the Machine Intelligence Research Institute.",
-    one: "If anyone builds superintelligence with today’s methods, everyone dies.",
-    o: "About 99.5%, as told to a New York Times reporter", ob: "99.5%", tr: "steady", sd: "yes", sdn: "Yes. Wants an international halt.",
+  { id: "ql", n: "Quoc Le", i: "QL", g: "scientist", s: "quiet", rank: 9, crank: 9, cites: 456236, sr: "Google",
+    r: "Research scientist at Google. Co-author of the sequence-to-sequence learning paper.",
+    one: "No public statement on AI extinction risk found.",
+    o: "No public statement found", ob: "", tr: "unknown", sd: "none", sdn: SLOW.none,
     t: [
-      ["2000s", "Builds the case, mostly online, that a superintelligence with the wrong goals would be fatal.", "The New York Times", U.nyt],
-      ["2022", "Announces a “death with dignity” strategy for his institute.", "The New York Times", U.nyt],
-      ["Sep 2025", "Publishes If Anyone Builds It, Everyone Dies with Nate Soares, arguing that building superintelligence would end in human extinction.", "Semafor", "https://www.semafor.com/article/09/12/2025/researchers-give-doomsday-warning-about-building-ai-too-fast"]
+      ["Jun 2026", "Ranked ninth among machine-learning researchers on Google Scholar, with 456,236 citations.", "Scholar-ML-1000", U.study]
     ],
-    shift: "The highest stated odds on this page. He has argued the case since the 2000s." }
+    shift: "Nothing on record to compare." },
+
+  { id: "th", n: "Trevor Hastie", i: "TH", g: "scientist", s: "quiet", rank: 10, crank: 10, cites: 456081, sr: "Stanford statistics",
+    r: "Professor of statistics at Stanford. Co-author of The Elements of Statistical Learning.",
+    one: "No public statement on AI extinction risk found.",
+    o: "No public statement found", ob: "", tr: "unknown", sd: "none", sdn: SLOW.none,
+    t: [
+      ["Jun 2026", "Ranked tenth among machine-learning researchers on Google Scholar, with 456,081 citations.", "Scholar-ML-1000", U.study]
+    ],
+    shift: "Nothing on record to compare." }
 ];
 
 const ODDS = [
@@ -260,8 +245,7 @@ const ODDS = [
   { n: "Geoffrey Hinton", lo: 10, hi: 20, v: "10–20%", m: "Human extinction within about 30 years", src: "Common Dreams", url: "https://commondreams.org/news/ai-regulations" },
   { n: "Elon Musk", lo: 10, hi: 20, v: "10–20%", m: "AI going bad, up to annihilation", src: "Business Insider", url: "https://www.aol.com/elon-musk-says-theres-only-001804145.html" },
   { n: "Dario Amodei", lo: 10, hi: 25, v: "10–25%", m: "A catastrophic outcome", src: "Wikipedia", url: "https://en.wikipedia.org/wiki/Dario_Amodei" },
-  { n: "Yoshua Bengio", lo: 20, hi: 20, v: "~20%", m: "Existential risk, as reported", src: "Futura", url: U.futura },
-  { n: "Eliezer Yudkowsky", lo: 99.5, hi: 99.5, v: "99.5%", m: "AI killing everyone, told to a reporter", src: "The New York Times", url: U.nyt }
+  { n: "Yoshua Bengio", lo: 20, hi: 20, v: "~20%", m: "Existential risk, as reported", src: "Futura", url: U.futura }
 ];
 
 const NONUM = [
@@ -271,10 +255,11 @@ const NONUM = [
   ["Shane Legg", "Has called AI the top risk of the century"],
   ["Mustafa Suleyman", "Says superintelligence carries great risk"],
   ["Satya Nadella", "Calls runaway AI a real problem if it happens"],
-  ["Stuart Russell", "Wants it cut to background levels"],
   ["Ilya Sutskever", "Nothing on record"],
-  ["Andrew Ng", "Sees no plausible path to extinction"],
-  ["Fei-Fei Li", "Calls extinction risk overhyped"],
-  ["Richard Sutton", "Says the fear is exaggerated"],
-  ["Andrej Karpathy", "Nothing on record"]
+  ["Kaiming He", "No public statement found"],
+  ["Ross Girshick", "No public statement found"],
+  ["Robert Tibshirani", "No public statement found"],
+  ["Andrew Zisserman", "No public statement found"],
+  ["Quoc Le", "No public statement found"],
+  ["Trevor Hastie", "No public statement found"]
 ];
