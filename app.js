@@ -19,7 +19,7 @@ function face(p, cls) {
   if (PHOTOS[p.id]) { f.textContent = ""; f.classList.add("has-photo"); f.append(el("img", { src: PHOTOS[p.id], alt: "", loading: "lazy" })); }
   return f;
 }
-const lastName = p => p.n.split(" ").slice(-1)[0];
+const lastName = p => p.sn || p.n.split(" ").slice(-1)[0];
 const byCamp = s => PEOPLE.filter(p => p.s === s).sort((a, b) => a.rank - b.rank);
 const CAMP_ORDER = ["warn", "other", "skeptic", "quiet"];
 const TABLE_ORDER = CAMP_ORDER.flatMap(byCamp);
@@ -253,7 +253,7 @@ gl_FragColor=vec4(col*a,a);}`;
   $("#noNumFaces").append(...NONUM.map(([n, w]) => { const p = PEOPLE.find(q => q.n === n); return p ? who(p, w) : null; }).filter(Boolean));
 })();
 
-/* ---------- Why these twelve: each group's members, named ---------- */
+/* ---------- Why these eleven: each group's members, named ---------- */
 (function whoRules() {
   const named = list => list.map(p => el("span", { class: "who-named" }, [who(p), el("span", { text: p.n })]));
   $("#whoLeaders").append(...named(PEOPLE.filter(p => p.g === "leader")));

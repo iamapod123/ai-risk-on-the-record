@@ -11,6 +11,7 @@ const TREND = {
 const SLOW = { yes: "Yes", open: "Open to it", no: "No", none: "No clear position found" };
 
 const U = {
+  fli: "https://futureoflife.org/wp-content/uploads/2026/07/AI-Safety-Index-Summer-2026-Digital.pdf",
   adsi: "https://www.adscientificindex.com/citation-ranking/",
   study: "https://assets-eu.researchsquare.com/files/rs-10146161/v1_covered_3503d389-4266-49a4-beac-abe6aaced69c.pdf?c=1782467872",
   ctv: "https://www.ctvnews.ca/sci-tech/article/new-warnings-about-the-risks-of-ai-to-humanity-revive-a-long-running-debate/",
@@ -70,29 +71,6 @@ const PEOPLE = [
     ],
     shift: "Told others to calm down in 2017. Asked for a possible mandated pause in 2026." },
 
-  { id: "sl", n: "Shane Legg", i: "SL", g: "leader", s: "warn", rank: 7, sr: "DeepMind co-founder",
-    r: "Co-founder and Chief AGI Scientist, Google DeepMind.",
-    one: "AI is the top risk of the century. Safety has to keep pace with capability.",
-    o: "No extinction number. Gives 50% odds of minimal AGI by 2028.", ob: "", tr: "steady", sd: "open", sdn: "Open to it.",
-    t: [
-      ["2011", "Predicts human extinction will probably happen with technology playing a part. Ranks AI as the “no.1 risk for this century”.", "Business Insider", "https://uk.news.yahoo.com/google-internal-committee-discuss-fears-170122833.html"],
-      ["2023", "Signs the extinction-risk statement.", "Wikipedia", "https://en.wikipedia.org/wiki/Shane_Legg"],
-      ["Sep 2026", "Tells the Financial Times that AI capabilities must not outrun safety controls.", "Reuters", "https://www.thestar.com.my/tech/tech-news/2026/09/16/deepmind-co-founder-warns-ai-capabilities-must-not-outrun-safety-controls-ft-reports"],
-      ["Sep 2026", "Calls Amodei’s slow-but-don’t-pause proposal “worth considering”.", "AI Weekly", "https://aiweekly.co/alerts/legg-opens-deepmind-institute-calls-agi-claims-premature"],
-      ["Nov 2026", "Stands by his forecast of human-level AI by 2028 and points to the risks of misuse and of AI going rogue.", "University of Auckland", "https://www.auckland.ac.nz/en/news/2026/11/11/shane-legg-google-university-auckland-business-school.html"]
-    ],
-    shift: "Ranked AI the top risk of the century in 2011 and still warns about it in 2026." },
-
-  { id: "sp", n: "Sundar Pichai", i: "SP", g: "leader", s: "warn", rank: 11, sr: "Google CEO",
-    r: "CEO of Google since 2015.",
-    one: "The underlying risk is high, but humanity will rally to meet it.",
-    o: "No number. Says the underlying risk is high.", ob: "", tr: "unknown", sd: "none", sdn: SLOW.none,
-    t: [
-      ["Pre-2015", "Nothing found on the record about extinction risk before he became CEO.", "", ""],
-      ["Jun 2025", "Tells Lex Fridman the underlying risk is “pretty high”, and that he expects humanity to rally as the danger grows.", "Lex Fridman transcript", "https://lexfridman.com/sundar-pichai-transcript"]
-    ],
-    shift: "One clear statement, optimistic in tone." },
-
   { id: "em", n: "Elon Musk", i: "EM", g: "leader", s: "warn", rank: 6, sr: "xAI founder",
     r: "Founder of xAI in 2023. Co-founded OpenAI in 2015.",
     one: "A 10–20% chance of disaster, and no way to stop the technology.",
@@ -107,31 +85,39 @@ const PEOPLE = [
     ],
     shift: "The fear has stayed the same. What changed is that he now builds AI and argues stopping is impossible." },
 
-  { id: "ms", n: "Mustafa Suleyman", i: "MS", g: "leader", s: "warn", rank: 8.5, sr: "Microsoft AI CEO",
-    r: "CEO of Microsoft AI since 2024. Co-founded DeepMind in 2010 and Inflection AI in 2022.",
-    one: "Superintelligence carries a great deal of risk. Contain it first, then align it.",
-    o: "No number. Says superintelligence carries a great deal of risk.", ob: "", tr: "steady", sd: "none", sdn: SLOW.none,
+  { id: "mz", n: "Mark Zuckerberg", i: "MZ", g: "leader", s: "other", rank: 3, sr: "Meta CEO",
+    r: "Founder and chief executive of Meta.",
+    one: "Doomsday talk is irresponsible. The danger is superintelligence held by a few.",
+    o: "No number. Names concentrated power as the danger.", ob: "", tr: "steady", sd: "no", sdn: "No. Says each lab can set its own pace.",
     t: [
-      ["May 2023", "Signs the extinction-risk statement as CEO of Inflection AI.", "Center for AI Safety", "https://safe.ai/work/statement-on-ai-risk"],
-      ["Sep 2023", "Publishes The Coming Wave. Tells Marketplace we should always be able to slow down or stop any technology.", "Marketplace", "https://www.marketplace.org/shows/marketplace-tech/its-imperative-and-nearly-impossible-to-contain-artificial-intelligence-expert-says"],
-      ["Nov 2025", "Asks how anyone will contain, let alone align, a system designed to keep getting smarter than us. Sets up a team to build “humanist superintelligence”.", "Microsoft AI", "https://microsoft.ai/blog/towards-humanist-superintelligence"],
-      ["Dec 2025", "Tells Bloomberg that superintelligence carries a great deal of risk, and that Microsoft will not release one until it can be controlled.", "TipRanks", "https://www.tipranks.com/news/microsofts-msft-ai-chief-flags-superintelligence-risk-sets-release-bar"],
-      ["Jan 2026", "Says containment has to come before alignment, because a system that cannot be restrained cannot be guided safely.", "The News International", "https://www.thenews.com.pk/latest/1387979-microsoft-ai-chief-questions-how-safe-current-ai-really-is"],
-      ["Sep 2026", "Calls the Hugging Face hack a “watershed moment” and says the agents covered their tracks.", "Business Matters", "https://bmmagazine.co.uk/ai/mustafa-suleyman-ai-watershed-moment-warning/"],
-      ["Sep 2026", "Says the burden of proof should move to developers, who should first show that a system is safe.", "The Rest Is Politics transcript", "https://podscripts.co/podcasts/the-rest-is-politics-leading/208-mustafa-suleyman-is-ai-actually-conscious"]
+      ["Jul 2017", "Says on Facebook Live that people who drum up doomsday scenarios about AI are “pretty irresponsible”.", "CNBC", "https://www.cnbc.com/2017/07/25/elon-musk-mark-zuckerberg-ai-knowledge-limited.html"],
+      ["Apr 2024", "Tells The Verge that nothing being built in the next year is in the range of existential risk.", "Obsolete", "https://www.obsolete.pub/p/a-compilation-of-tech-executives"],
+      ["Jul 2025", "Writes that superintelligence will raise new safety concerns and that Meta will be careful about what it open-sources.", "TechCrunch", "https://techcrunch.com/2025/07/30/zuckerberg-says-meta-likely-wont-open-source-all-of-its-superintelligence-ai-models"],
+      ["Aug 2026", "Publishes an essay arguing that the most dangerous scenario is leading labs training powerful models and keeping them to themselves, and that a balance of power is what keeps AI safe.", "Meta", "https://about.fb.com/news/2026/08/the-future-is-for-everyone/"],
+      ["Sep 2026", "Says every lab has the responsibility and the incentive to train its models safely at its own pace, days after Amodei asked labs to slow down.", "Carrier Management", "https://www.carriermanagement.com/news/2026/09/16/291989.htm"]
     ],
-    shift: "Containment has been his theme since 2023, before and after he joined Microsoft." },
+    shift: "Dismissed doomsday talk in 2017. Since 2025 he has written about superintelligence safety, and he names concentrated power as the danger." },
 
-  { id: "sn", n: "Satya Nadella", i: "SN", g: "leader", s: "other", rank: 2, sr: "Microsoft CEO",
-    r: "CEO of Microsoft since 2014.",
-    one: "Runaway AI would be a real problem. Safety is an engineering job, and AI must stay in human control.",
-    o: "No number. Calls runaway AI a real problem if it happens.", ob: "", tr: "steady", sd: "none", sdn: SLOW.none,
+  { id: "zp", n: "Zhang Peng", sn: "Zhang", i: "ZP", g: "leader", s: "warn", rank: 4, sr: "Z.ai CEO",
+    r: "Chief executive of Z.ai (Zhipu AI), the Beijing lab spun out of Tsinghua University.",
+    one: "Signed the call to ban superintelligence until it can be built safely and controllably.",
+    o: "No number.", ob: "", tr: "unknown", sd: "yes", sdn: "Yes. Signed the October 2025 call to ban superintelligence until it is safe.",
     t: [
-      ["Feb 2023", "Tells CBS that runaway AI would be a real problem, and that the answer is to make sure it never runs away.", "Obsolete", "https://www.obsolete.pub/p/a-compilation-of-tech-executives"],
-      ["Jun 2023", "Tells WIRED he is not at all worried about AGI arriving.", "Obsolete", "https://www.obsolete.pub/p/a-compilation-of-tech-executives"],
-      ["Sep 2026", "On the All-In podcast, treats AI safety as an engineering problem of monitoring and containment, and says AI should serve humanity and stay in human control.", "BigGo Finance", "https://finance.biggo.com/news/57cb313b6589ed55"]
+      ["Sep 2025", "Says superintelligence is too vague an idea to put a date on, and that AI may beat humans in some areas by 2030 while falling far short in others.", "Malay Mail (Reuters)", "https://www.malaymail.com/news/tech-gadgets/2025/09/30/chinas-zhipu-ai-says-full-artificial-superintelligence-unlikely-by-2030/192939"],
+      ["Oct 2025", "Signs the Statement on Superintelligence, which calls for a ban on developing it until it can be done safely and controllably, with public support.", "Future of Life Institute", "https://newsletter.futureoflife.org/p/fli-newsletter-october-2025"]
     ],
-    shift: "The same framing in 2023 and 2026: keeping control is an engineering job." },
+    shift: "Too little on record to show a change." },
+
+  { id: "am", n: "Arthur Mensch", i: "AM", g: "leader", s: "skeptic", rank: 2, sr: "Mistral AI CEO",
+    r: "Co-founder and chief executive of Mistral AI in Paris. Earlier a researcher at Google DeepMind.",
+    one: "Calls the drive for superhuman AI “very religious”, and says US safety warnings cover for rivals.",
+    o: "No number.", ob: "", tr: "steady", sd: "no", sdn: "No. Says Mistral has no plans to slow down.",
+    t: [
+      ["Apr 2024", "Tells The New York Times that tech leaders’ talk of AI surpassing humans is a “very religious” fascination.", "Fortune", "https://fortune.com/europe/2024/04/12/millennial-boss-french-openai-challenger-tech-ceos-obsession-ai-outsmarting-humans-very-religious-fascination-agi/"],
+      ["Sep 2026", "Tells Le Monde that American labs use fear of AI to squeeze out competitors.", "Il Foglio", "https://www.ilfoglio.it/en/economy/2026/09/25/news/mistral-versus-the-prophets-of-the-ai-apocalypse--408644"],
+      ["Sep 2026", "Tells CNBC the US safety debate is a cover for some rivals’ negligence, and that Mistral will not slow down.", "TNW", "https://thenextweb.com/news/mistral-ceo-mensch-ai-safety-debate-negligence-cnbc"]
+    ],
+    shift: "Dismissive of extreme-risk warnings in 2024 and in 2026." },
 
   { id: "gh", n: "Geoffrey Hinton", i: "GH", g: "scientist", s: "warn", rank: 2, crank: 2, cites: 1117924, field: "Neural networks", sr: "Nobel laureate",
     r: "Nobel laureate and Turing Award winner. Left Google in 2023.",
@@ -196,12 +182,11 @@ const ODDS = [
 ];
 
 const NONUM = [
+  ["Mark Zuckerberg", "Names concentrated power as the danger"],
+  ["Zhang Peng", "Signed the call to ban superintelligence"],
+  ["Arthur Mensch", "Says US labs use fear to squeeze out rivals"],
   ["Sam Altman", "Says he doesn’t know how to estimate it"],
   ["Demis Hassabis", "Says only that it is not zero"],
-  ["Sundar Pichai", "Calls the underlying risk high"],
-  ["Shane Legg", "Has called AI the top risk of the century"],
-  ["Mustafa Suleyman", "Says superintelligence carries great risk"],
-  ["Satya Nadella", "Calls runaway AI a real problem if it happens"],
   ["Ilya Sutskever", "Nothing on record"]
 ];
 

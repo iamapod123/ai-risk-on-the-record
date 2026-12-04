@@ -1,17 +1,17 @@
 # AI Risk on the Record
 
-What twelve influential people in AI have said about the risk to humanity, with a source for every line.
+What eleven influential people in AI have said about the risk to humanity, with a source for every line.
 
 The site is static and needs no build step: `index.html`, `styles.css`, `app.js`, and `data.js`, which holds every person, statement and source.
 
 ## Who is included
 
 - **Scientists:** every AI researcher among the 50 most-cited scientists alive, across all fields, who has said something in public about the risk: Bengio, Hinton, Sutskever and LeCun. The ranking is the AD Scientific Index (Google Scholar citations), read 4 December 2026.
-- **Company leaders:** the heads of OpenAI, Anthropic, Google DeepMind, xAI and Microsoft AI, DeepMind co-founder Shane Legg, and the chief executives of Google and Microsoft. The leaders were chosen by hand.
+- **Company leaders:** the chief executive of every company graded in the Future of Life Institute's AI Safety Index (Summer 2026) who has said something in public about the risk: Amodei, Altman, Hassabis, Musk, Zuckerberg, Zhang Peng and Mensch. Eddie Wu (Alibaba Cloud) and Liang Wenfeng (DeepSeek) have no public statement on the risk that turned up, so they are not profiled.
 
 ## What is on the page
 
-- A spectrum of the twelve, from least to most alarmed
+- A spectrum of the eleven, from least to most alarmed
 - The most-cited scientists alive across all fields, with the AI researchers coloured by where they stand
 - Stated odds, and who supports slowing AI development
 - One card per person: their position, a timeline of dated statements, and the full sourced record

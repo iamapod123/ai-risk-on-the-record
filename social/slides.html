@@ -129,11 +129,11 @@ out.push(slide(1, `
   <div class="who"><b>Sam Altman, June 2015</b><span>Six months later he co-founded OpenAI.</span></div>
   <p class="kicker">What do the most influential people in AI say about the risk today? We checked the public record.</p>`));
 
-/* 2. Where the eighteen stand */
+/* 2. Where they stand */
 const groups = [["warn", "warn of serious risk"], ["other", "sees it differently"], ["skeptic", "says the fear is overblown"], ["quiet", "no public statement found"]];
 out.push(slide(2, `
   <h2>${cap(NUM[PEOPLE.length])} of the most influential people in AI</h2>
-  <p class="sub">The 8 people running the leading AI labs, and the 4 AI researchers among the 50 most-cited scientists alive who have spoken about the risk.</p>
+  <p class="sub">${PEOPLE.filter(p => p.g === "leader").length} chief executives of the companies graded in FLI’s AI Safety Index, and the ${PEOPLE.filter(p => p.g === "scientist").length} AI researchers among the 50 most-cited scientists alive. Everyone the two rules found who has spoken about the risk.</p>
   <div class="groups">${groups.map(([s, label]) => { const l = by(s); return l.length ? `
     <div class="grp" style="--c:${C(s)}"><div class="grp-h"><b>${l.length}</b><span>${label}</span></div>${chips(l)}</div>` : ""; }).join("")}
   </div>`));
