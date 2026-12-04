@@ -26,7 +26,8 @@
 
   .pic { width: 1.6em; height: 1.6em; border-radius: 50%; object-fit: cover; vertical-align: middle; margin: -0.3em 0.45em -0.3em -0.2em; box-shadow: 0 0 0 2px var(--c, var(--line)); }
   .chip { display: inline-flex; align-items: center; }
-  .bar-row .nm { display: flex; align-items: center; }
+  .bar-row .nm { display: flex; align-items: baseline; gap: 14px; white-space: nowrap; }
+  .bar-row .fld { font-style: normal; font-size: 21px; font-weight: 500; color: var(--muted); }
   /* 1: the quote */
   .q-mark { font-size: 200px; line-height: .7; font-weight: 800; color: var(--warn); height: 110px; }
   .quote { font-size: 92px; line-height: 1.02; letter-spacing: -0.045em; font-weight: 750; margin: 0 0 40px; }
@@ -46,7 +47,7 @@
 
   /* 3: most cited */
   .bars { display: flex; flex-direction: column; gap: 14px; }
-  .bar-row { display: grid; grid-template-columns: 40px 330px 1fr 120px; align-items: center; gap: 18px; font-size: 27px; }
+  .bar-row { display: grid; grid-template-columns: 40px 520px 1fr 110px; align-items: center; gap: 18px; font-size: 27px; }
   .bar-row .rk { color: var(--muted); font-weight: 700; text-align: right; }
   .bar-row .nm { font-weight: 600; letter-spacing: -0.01em; }
   .bar-row .tr { height: 22px; border-radius: 11px; background: #1b2740; overflow: hidden; }
@@ -137,7 +138,7 @@ out.push(slide(3, `
   <h2>The two most-cited AI scientists both warn it could end us</h2>
   <p class="sub">The ten most-cited AI researchers on Google Scholar, June 2026.</p>
   <div class="bars">${sci.map(p => `
-    <div class="bar-row" style="--c:${C(p.s)}"><span class="rk">${p.crank}</span><span class="nm">${pic(p)}${esc(p.n)}</span><span class="tr"><i style="width:${(p.cites / most * 100).toFixed(1)}%"></i></span><span class="v">${fmt(p.cites)}</span></div>`).join("")}
+    <div class="bar-row" style="--c:${C(p.s)}"><span class="rk">${p.crank}</span><span class="nm">${pic(p)}${esc(p.n)}<em class="fld">${esc(p.field || "")}</em></span><span class="tr"><i style="width:${(p.cites / most * 100).toFixed(1)}%"></i></span><span class="v">${fmt(p.cites)}</span></div>`).join("")}
   </div>
   <div class="legend">${[["warn", "Warns of serious risk"], ["skeptic", "Says the fear is overblown"], ["quiet", "No public statement found"]].map(([s, l]) => `<span><i class="dot" style="--c:${C(s)}"></i>${l}</span>`).join("")}</div>
   <div class="dyk"><b>Did you know?</b> Yoshua Bengio was the first scientist to pass one million citations on Google Scholar, in October 2025. Geoffrey Hinton was the second, in January 2026.</div>`));

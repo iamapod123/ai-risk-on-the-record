@@ -132,7 +132,7 @@ const PEOPLE = [
     ],
     shift: "The same framing in 2023 and 2026: keeping control is an engineering job." },
 
-  { id: "gh", n: "Geoffrey Hinton", i: "GH", g: "scientist", s: "warn", rank: 2, crank: 2, cites: 1055926, sr: "Nobel laureate",
+  { id: "gh", n: "Geoffrey Hinton", i: "GH", g: "scientist", s: "warn", rank: 2, crank: 2, cites: 1055926, field: "Neural networks", sr: "Nobel laureate",
     r: "Nobel laureate and Turing Award winner. Left Google in 2023.",
     one: "A 10–20% chance of extinction, arriving sooner than he once thought.",
     o: "10–20% chance of human extinction", ob: "10–20%", tr: "up", sd: "none", sdn: SLOW.none,
@@ -145,7 +145,7 @@ const PEOPLE = [
     ],
     shift: "His odds held at 10–20%. His timeline shrank from decades to about ten years." },
 
-  { id: "yb", n: "Yoshua Bengio", i: "YB", g: "scientist", s: "warn", rank: 3, crank: 1, cites: 1118561, sr: "Turing Award, LawZero",
+  { id: "yb", n: "Yoshua Bengio", i: "YB", g: "scientist", s: "warn", rank: 3, crank: 1, cites: 1118561, field: "Deep learning", sr: "Turing Award, LawZero",
     r: "Turing Award winner, Université de Montréal. Founder of LawZero.",
     one: "A real extinction risk that he now believes can be engineered away.",
     o: "Reported near 20%. Says even 1% is unacceptable.", ob: "~20%", tr: "down", sd: "yes", sdn: "Yes. Called for a pause in 2023.",
@@ -159,7 +159,7 @@ const PEOPLE = [
     ],
     shift: "Began warning in 2023. In 2026 he says his research has made him more optimistic, and he still warns." },
 
-  { id: "yl", n: "Yann LeCun", i: "YL", g: "scientist", s: "skeptic", rank: 3, crank: 8, cites: 479001, sr: "Turing Award, AMI Labs",
+  { id: "yl", n: "Yann LeCun", i: "YL", g: "scientist", s: "skeptic", rank: 3, crank: 8, cites: 479001, field: "Deep learning", sr: "Turing Award, AMI Labs",
     r: "Turing Award winner. Former Meta chief AI scientist, founder of AMI Labs.",
     one: "Extinction talk is wrong and harmful. He has zero concerns.",
     o: "Reported under 0.01%", ob: "<0.01%", tr: "steady", sd: "no", sdn: "No.",
@@ -172,7 +172,7 @@ const PEOPLE = [
     ],
     shift: "The same position in every statement here, from 2023 to 2026." },
 
-  { id: "is", n: "Ilya Sutskever", i: "IS", g: "scientist", s: "warn", rank: 10, crank: 4, cites: 820059, sr: "Safe Superintelligence CEO",
+  { id: "is", n: "Ilya Sutskever", i: "IS", g: "scientist", s: "warn", rank: 10, crank: 4, cites: 820059, field: "Deep learning", sr: "Safe Superintelligence CEO",
     r: "OpenAI co-founder and former chief scientist. CEO of Safe Superintelligence.",
     one: "Superintelligence will be unpredictable, so safety has to come first.",
     o: "None on record", ob: "", tr: "unknown", sd: "none", sdn: SLOW.none,
@@ -185,7 +185,7 @@ const PEOPLE = [
     ],
     shift: "No public odds. Left OpenAI in 2024 and founded a lab built around safe superintelligence." },
 
-  { id: "kh", n: "Kaiming He", i: "KH", g: "scientist", s: "quiet", rank: 3, crank: 3, cites: 841314, sr: "MIT",
+  { id: "kh", n: "Kaiming He", i: "KH", g: "scientist", s: "quiet", rank: 3, crank: 3, cites: 841314, field: "Computer vision", sr: "MIT",
     r: "Associate professor at MIT. Known for ResNet, one of the most-cited papers in science.",
     one: "No public statement on AI extinction risk found.",
     o: "No public statement found", ob: "", tr: "unknown", sd: "none", sdn: SLOW.none,
@@ -194,7 +194,7 @@ const PEOPLE = [
     ],
     shift: "Nothing on record to compare." },
 
-  { id: "rg", n: "Ross Girshick", i: "RG", g: "scientist", s: "quiet", rank: 5, crank: 5, cites: 706429, sr: "Computer vision",
+  { id: "rg", n: "Ross Girshick", i: "RG", g: "scientist", s: "quiet", rank: 5, crank: 5, cites: 706429, field: "Computer vision", sr: "Computer vision",
     r: "Computer vision researcher. Co-created the R-CNN family of object detectors.",
     one: "No public statement on AI extinction risk found.",
     o: "No public statement found", ob: "", tr: "unknown", sd: "none", sdn: SLOW.none,
@@ -203,7 +203,7 @@ const PEOPLE = [
     ],
     shift: "Nothing on record to compare." },
 
-  { id: "rt", n: "Robert Tibshirani", i: "RT", g: "scientist", s: "quiet", rank: 6, crank: 6, cites: 623509, sr: "Stanford statistics",
+  { id: "rt", n: "Robert Tibshirani", i: "RT", g: "scientist", s: "quiet", rank: 6, crank: 6, cites: 623509, field: "Statistics", sr: "Stanford statistics",
     r: "Professor of statistics at Stanford. Co-author of The Elements of Statistical Learning.",
     one: "No public statement on AI extinction risk found.",
     o: "No public statement found", ob: "", tr: "unknown", sd: "none", sdn: SLOW.none,
@@ -212,7 +212,7 @@ const PEOPLE = [
     ],
     shift: "Nothing on record to compare." },
 
-  { id: "az", n: "Andrew Zisserman", i: "AZ", g: "scientist", s: "quiet", rank: 7, crank: 7, cites: 519782, sr: "University of Oxford",
+  { id: "az", n: "Andrew Zisserman", i: "AZ", g: "scientist", s: "quiet", rank: 7, crank: 7, cites: 519782, field: "Computer vision", sr: "University of Oxford",
     r: "Professor of computer vision at the University of Oxford.",
     one: "No public statement on AI extinction risk found.",
     o: "No public statement found", ob: "", tr: "unknown", sd: "none", sdn: SLOW.none,
@@ -221,7 +221,7 @@ const PEOPLE = [
     ],
     shift: "Nothing on record to compare." },
 
-  { id: "ql", n: "Quoc Le", i: "QL", g: "scientist", s: "quiet", rank: 9, crank: 9, cites: 456236, sr: "Google",
+  { id: "ql", n: "Quoc Le", i: "QL", g: "scientist", s: "quiet", rank: 9, crank: 9, cites: 456236, field: "Deep learning", sr: "Google",
     r: "Research scientist at Google. Co-author of the sequence-to-sequence learning paper.",
     one: "No public statement on AI extinction risk found.",
     o: "No public statement found", ob: "", tr: "unknown", sd: "none", sdn: SLOW.none,
@@ -230,7 +230,7 @@ const PEOPLE = [
     ],
     shift: "Nothing on record to compare." },
 
-  { id: "th", n: "Trevor Hastie", i: "TH", g: "scientist", s: "quiet", rank: 10, crank: 10, cites: 456081, sr: "Stanford statistics",
+  { id: "th", n: "Trevor Hastie", i: "TH", g: "scientist", s: "quiet", rank: 10, crank: 10, cites: 456081, field: "Statistics", sr: "Stanford statistics",
     r: "Professor of statistics at Stanford. Co-author of The Elements of Statistical Learning.",
     one: "No public statement on AI extinction risk found.",
     o: "No public statement found", ob: "", tr: "unknown", sd: "none", sdn: SLOW.none,

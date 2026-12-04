@@ -253,11 +253,13 @@ section, .card { scroll-margin-top: 84px; }
 .dyk .dyk-src { margin-top: 10px; display: flex; gap: 14px; font-size: 0.85rem; }
 /* The most-cited chart */
 .cites { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
-.cites li { display: grid; grid-template-columns: 26px minmax(200px, 270px) minmax(0, 1fr) 64px; align-items: center; gap: 14px; padding: 10px 0; border-top: 1px solid var(--line); }
+.cites li { display: grid; grid-template-columns: 26px minmax(260px, 380px) minmax(0, 1fr) 64px; align-items: center; gap: 14px; padding: 10px 0; border-top: 1px solid var(--line); }
 .cites li:first-child { border-top: 0; }
 .cite-rank { font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
 .cite-who { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); min-width: 0; }
-.cite-who b { display: block; font-weight: 650; line-height: 1.2; }
+.cite-who b { font-weight: 650; line-height: 1.2; }
+.cite-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+.cite-field { font-size: 0.8rem; font-weight: 600; color: var(--ink2); padding: 1px 8px; border-radius: 999px; background: color-mix(in srgb, var(--ink) 7%, transparent); }
 .cite-who small { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 0.82rem; margin-top: 2px; }
 .cite-who:hover b { text-decoration: underline; text-underline-offset: 3px; }
 .cite-track { height: 12px; border-radius: 6px; background: color-mix(in srgb, var(--line) 70%, transparent); overflow: hidden; }

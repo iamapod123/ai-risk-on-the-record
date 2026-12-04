@@ -261,7 +261,7 @@ gl_FragColor=vec4(col*a,a);}`;
     bar.style.width = (p.cites / max * 100).toFixed(1) + "%";
     return el("li", null, [
       el("span", { class: "cite-rank", text: String(p.crank) }),
-      el("a", { class: "cite-who", href: "#p-" + p.id }, [face(p, "face sm"), el("span", null, [el("b", { text: p.n }), el("small", null, [el("span", { class: "dot " + p.s }), STANCE_ONE[p.s]])])]),
+      el("a", { class: "cite-who", href: "#p-" + p.id }, [face(p, "face sm"), el("span", null, [el("span", { class: "cite-name" }, [el("b", { text: p.n }), p.field ? el("span", { class: "cite-field", text: p.field }) : null]), el("small", null, [el("span", { class: "dot " + p.s }), STANCE_ONE[p.s]])])]),
       el("span", { class: "cite-track" }, bar),
       el("span", { class: "cite-n", text: (p.cites / 1e6 >= 1 ? (p.cites / 1e6).toFixed(2) + "M" : Math.round(p.cites / 1000) + "K") })
     ]);
