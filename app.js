@@ -253,16 +253,6 @@ gl_FragColor=vec4(col*a,a);}`;
   $("#noNumFaces").append(...NONUM.map(([n, w]) => { const p = PEOPLE.find(q => q.n === n); return p ? who(p, w) : null; }).filter(Boolean));
 })();
 
-/* ---------- Hero chips, from the data ---------- */
-(function heroChips() {
-  const k = s => PEOPLE.filter(p => p.sd === s).length;
-  const hi = Math.max(...ODDS.map(o => o.hi)), lo = ODDS.find(o => o.lo === Math.min(...ODDS.map(x => x.lo)));
-  $("#fOddsN").textContent = ODDS.length;
-  $("#fOddsR").textContent = "From " + (lo.v.startsWith("<") ? "under " + lo.v.slice(1) : lo.v) + " to " + hi + "%";
-  $("#fSlowN").textContent = k("yes");
-  $("#fSlowR").textContent = k("no") + " say no, " + k("none") + " are unclear";
-})();
-
 /* ---------- The ten most-cited scientists: one bar each, coloured by camp ---------- */
 (function citeChart() {
   const list = PEOPLE.filter(p => p.cites).sort((a, b) => a.crank - b.crank), max = list[0].cites;

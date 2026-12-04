@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=24">
+<link rel="stylesheet" href="styles.css?v=25">
 </head>
 <body>
 
@@ -47,13 +47,11 @@
     </figure>
     <p class="lede">He is one of eighteen influential people in AI on this page. Each entry shows what they said about the risk and when, with a link to the source.</p>
     <div class="cta">
-      <a class="btn primary" href="#glance">See where each one stands</a>
-      <a class="btn ghost" href="#record">Watch the record build</a>
+      <a class="btn primary" href="#people">See where each one stands</a>
+      <a class="btn ghost" href="#cited">See the most-cited scientists</a>
     </div>
 
     <div class="stage-wrap">
-      <div class="float f1" aria-hidden="true"><span class="ico" id="fOddsN">5</span><span><b>put a number on it</b><small id="fOddsR">From under 0.01% to 25%</small></span></div>
-      <div class="float f2" aria-hidden="true"><span class="ico" id="fSlowN">4</span><span><b>want AI to slow down</b><small id="fSlowR">2 say no, 11 are unclear</small></span></div>
       <div class="stage">
         <div class="lanes" id="spec" role="group" aria-label="The eighteen, from least to most alarmed"></div>
         <div class="spec-ends" aria-hidden="true"><span>Least alarmed</span><i></i><span>Most alarmed</span></div>
@@ -164,7 +162,7 @@
 <script>
 /* Keep open tabs current: if a newer version has been published, load it. */
 (function () {
-  var V = "24";
+  var V = "25";
   if (window.top !== window) return;
   function check() {
     fetch("version.txt?" + Date.now(), { cache: "no-store" })
@@ -180,7 +178,7 @@
   check();
 })();
 </script>
-<script src="data.js?v=24"></script>
-<script src="app.js?v=24"></script>
+<script src="data.js?v=25"></script>
+<script src="app.js?v=25"></script>
 </body>
 </html>
