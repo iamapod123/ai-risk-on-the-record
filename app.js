@@ -253,6 +253,13 @@ gl_FragColor=vec4(col*a,a);}`;
   $("#noNumFaces").append(...NONUM.map(([n, w]) => { const p = PEOPLE.find(q => q.n === n); return p ? who(p, w) : null; }).filter(Boolean));
 })();
 
+/* ---------- Why these twelve: each group's members, named ---------- */
+(function whoRules() {
+  const named = list => list.map(p => el("span", { class: "who-named" }, [who(p), el("span", { text: p.n })]));
+  $("#whoLeaders").append(...named(PEOPLE.filter(p => p.g === "leader")));
+  $("#whoScientists").append(...named(PEOPLE.filter(p => p.g === "scientist").sort((a, b) => a.crank - b.crank)));
+})();
+
 /* ---------- The most-cited scientists alive, all fields: AI researchers coloured by where they stand ---------- */
 (function citeChart() {
   const max = CITED[0].cites;

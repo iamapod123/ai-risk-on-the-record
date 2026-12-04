@@ -380,6 +380,12 @@ section, .card { scroll-margin-top: 84px; }
 .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; margin-top: 14px; font-size: 0.9rem; color: var(--ink2); }
 .legend > span { display: inline-flex; align-items: center; gap: 8px; }
 .panel.gap { margin-top: 20px; }
+.rule { display: flex; flex-direction: column; gap: 14px; }
+.rule-n { font-family: var(--display); font-weight: 800; font-size: 4.2rem; line-height: .85; color: var(--brand, var(--warn)); }
+.rule-text { font-size: 1.05rem; line-height: 1.5; color: var(--ink2); }
+.rule-note { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); font-size: 0.9rem; line-height: 1.45; color: var(--muted); }
+.rule .whos { gap: 8px 14px; }
+.who-named { display: inline-flex; align-items: center; gap: 8px; font-size: 0.92rem; font-weight: 600; }
 .take .whos { margin-top: auto; padding-top: 6px; }
 .more { margin-top: 16px; }
 .matrix { margin-top: 22px; display: grid; grid-template-columns: minmax(150px, 230px) repeat(4, minmax(0, 1fr)); }

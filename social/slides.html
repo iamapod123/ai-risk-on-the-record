@@ -133,7 +133,7 @@ out.push(slide(1, `
 const groups = [["warn", "warn of serious risk"], ["other", "sees it differently"], ["skeptic", "says the fear is overblown"], ["quiet", "no public statement found"]];
 out.push(slide(2, `
   <h2>${cap(NUM[PEOPLE.length])} of the most influential people in AI</h2>
-  <p class="sub">The heads of the biggest AI companies, and the most-cited AI scientists who have spoken about the risk.</p>
+  <p class="sub">The 8 people running the leading AI labs, and the 4 AI researchers among the 50 most-cited scientists alive who have spoken about the risk.</p>
   <div class="groups">${groups.map(([s, label]) => { const l = by(s); return l.length ? `
     <div class="grp" style="--c:${C(s)}"><div class="grp-h"><b>${l.length}</b><span>${label}</span></div>${chips(l)}</div>` : ""; }).join("")}
   </div>`));
