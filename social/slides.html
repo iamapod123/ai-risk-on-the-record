@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AI risk, on the record: thread images</title>
+<style>
+  :root {
+    --bg: #0a1120; --panel: #111b30; --line: #22304a; --ink: #f2f5fa; --ink2: #c3cddb; --muted: #8796ad;
+    --warn: #f07a33; --skeptic: #19b3a0; --other: #9a7cf5; --quiet: #8a98ad; --accent: #7aaeff;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #000; font-family: "Inter", system-ui, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+  .slide { width: 1080px; height: 1350px; padding: 84px 88px 72px; display: flex; flex-direction: column; position: relative; overflow: hidden;
+    background: radial-gradient(120% 60% at 50% -10%, #16264a 0%, var(--bg) 60%); margin-bottom: 40px; }
+  .top { margin-bottom: 30px; display: flex; align-items: center; gap: 12px; font-weight: 650; font-size: 26px; color: var(--ink2); letter-spacing: -0.01em; }
+  .logo { display: flex; gap: 6px; }
+  .logo i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+  .body { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .foot { display: flex; justify-content: space-between; align-items: center; font-size: 24px; color: var(--muted); padding-top: 28px; border-top: 1px solid var(--line); }
+  .foot b { color: var(--ink2); font-weight: 600; }
+  h1 { font-size: 78px; line-height: 1.04; letter-spacing: -0.045em; font-weight: 700; margin: 0 0 28px; text-wrap: balance; }
+  h2 { font-size: 64px; line-height: 1.06; letter-spacing: -0.04em; font-weight: 700; margin: 0 0 18px; text-wrap: balance; }
+  .sub { font-size: 32px; line-height: 1.35; color: var(--ink2); margin: 0 0 44px; letter-spacing: -0.01em; text-wrap: pretty; }
+  .note { font-size: 24px; line-height: 1.4; color: var(--muted); margin: 28px 0 0; }
+  .c-warn { color: var(--warn); } .c-skeptic { color: var(--skeptic); } .c-other { color: var(--other); } .c-quiet { color: var(--quiet); }
+
+  .pic { width: 1.6em; height: 1.6em; border-radius: 50%; object-fit: cover; vertical-align: middle; margin: -0.3em 0.45em -0.3em -0.2em; box-shadow: 0 0 0 2px var(--c, var(--line)); }
+  .chip { display: inline-flex; align-items: center; }
+  .bar-row .nm { display: flex; align-items: center; }
+  /* 1: the quote */
+  .q-mark { font-size: 200px; line-height: .7; font-weight: 800; color: var(--warn); height: 110px; }
+  .quote { font-size: 92px; line-height: 1.02; letter-spacing: -0.045em; font-weight: 750; margin: 0 0 40px; }
+  .who { display: flex; flex-direction: column; gap: 8px; font-size: 32px; }
+  .who b { font-weight: 650; }
+  .who span { color: var(--ink2); }
+  .kicker { margin-top: 72px; font-size: 36px; line-height: 1.3; font-weight: 600; letter-spacing: -0.02em; }
+
+  /* 2: the four groups */
+  .groups { display: flex; flex-direction: column; gap: 18px; }
+  .grp { background: var(--panel); border-radius: 28px; padding: 22px 28px; box-shadow: inset 0 0 0 1px var(--line); }
+  .grp-h { display: flex; align-items: baseline; gap: 18px; margin-bottom: 16px; }
+  .grp-h b { font-size: 58px; line-height: 1; font-weight: 750; letter-spacing: -0.04em; color: var(--c); min-width: 80px; }
+  .grp-h span { font-size: 32px; font-weight: 650; letter-spacing: -0.02em; }
+  .names { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip { font-size: 23px; font-weight: 550; padding: 8px 16px; border-radius: 999px; background: color-mix(in srgb, var(--c) 16%, transparent); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c) 55%, transparent); }
+
+  /* 3: most cited */
+  .bars { display: flex; flex-direction: column; gap: 14px; }
+  .bar-row { display: grid; grid-template-columns: 40px 330px 1fr 120px; align-items: center; gap: 18px; font-size: 27px; }
+  .bar-row .rk { color: var(--muted); font-weight: 700; text-align: right; }
+  .bar-row .nm { font-weight: 600; letter-spacing: -0.01em; }
+  .bar-row .tr { height: 22px; border-radius: 11px; background: #1b2740; overflow: hidden; }
+  .bar-row .tr i { display: block; height: 100%; border-radius: 11px; background: var(--c); }
+  .bar-row .v { text-align: right; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .legend { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 30px; font-size: 24px; color: var(--ink2); }
+  .legend span { display: inline-flex; align-items: center; gap: 10px; }
+  .dot { width: 16px; height: 16px; border-radius: 50%; background: var(--c); display: inline-block; }
+  .dyk { margin-top: 34px; padding: 24px 28px; border-radius: 24px; background: color-mix(in srgb, var(--warn) 12%, var(--panel)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--warn) 35%, transparent); font-size: 27px; line-height: 1.4; color: var(--ink2); }
+  .dyk b { color: var(--ink); font-weight: 650; }
+
+  /* 4: odds */
+  .odds { display: flex; flex-direction: column; gap: 30px; }
+  .odd { display: grid; grid-template-columns: 300px 1fr 170px; align-items: center; gap: 22px; }
+  .odd .nm { font-size: 32px; font-weight: 650; letter-spacing: -0.02em; }
+  .odd .nm small { display: block; font-size: 22px; font-weight: 500; color: var(--muted); margin-top: 4px; letter-spacing: 0; }
+  .odd .tr { position: relative; height: 30px; border-radius: 15px; background: #1b2740; }
+  .odd .tr i { position: absolute; top: 0; bottom: 0; border-radius: 15px; background: var(--c); min-width: 30px; }
+  .odd .v { font-size: 44px; font-weight: 750; letter-spacing: -0.03em; text-align: right; color: var(--c); }
+  .axis { display: grid; grid-template-columns: 300px 1fr 170px; gap: 22px; margin-top: 14px; }
+  .axis div { position: relative; height: 28px; font-size: 21px; color: var(--muted); }
+  .axis span { position: absolute; transform: translateX(-50%); }
+
+  /* 5: slow down */
+  .answers { display: flex; flex-direction: column; gap: 22px; }
+  .ans { display: grid; grid-template-columns: 110px 1fr; gap: 22px; align-items: start; background: var(--panel); border-radius: 26px; padding: 26px 30px; box-shadow: inset 0 0 0 1px var(--line); }
+  .ans > b { font-size: 70px; line-height: .95; font-weight: 750; letter-spacing: -0.04em; }
+  .ans h3 { margin: 4px 0 14px; font-size: 32px; font-weight: 650; letter-spacing: -0.02em; }
+
+  /* 6: leaders */
+  .leaders { display: flex; flex-direction: column; gap: 0; }
+  .ld { display: grid; grid-template-columns: 290px 1fr; gap: 24px; padding: 15px 0; border-top: 1px solid var(--line); }
+  .ld:first-child { border-top: 0; }
+  .ld .nm { font-size: 28px; font-weight: 650; letter-spacing: -0.02em; display: flex; align-items: flex-start; gap: 12px; }
+  .ld .nm .dot { margin-top: 9px; flex: none; }
+  .ld .nm small { display: block; font-size: 21px; color: var(--muted); font-weight: 500; margin-top: 3px; letter-spacing: 0; }
+  .ld p { margin: 0; font-size: 25px; line-height: 1.35; color: var(--ink2); }
+
+  /* 7: link */
+  .url { font-size: 48px; line-height: 1.15; font-weight: 700; letter-spacing: -0.03em; color: var(--accent); margin: 8px 0 44px; }
+  .list { font-size: 32px; line-height: 1.5; color: var(--ink2); margin: 0; padding-left: 0; list-style: none; }
+  .list li { padding-left: 40px; position: relative; margin-bottom: 10px; }
+  .list li::before { content: ""; position: absolute; left: 4px; top: 18px; width: 14px; height: 14px; border-radius: 50%; background: var(--c, var(--accent)); }
+</style>
+</head>
+<body>
+<div id="slides"></div>
+<script src="../data.js"></script>
+<script>
+const URL_SHORT = "michaelbraden.ca/ai-risk-on-the-record";
+const TOTAL = 7;
+const C = s => "var(--" + s + ")";
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const NUM = ["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen"];
+const cap = s => s[0].toUpperCase() + s.slice(1);
+const by = s => PEOPLE.filter(p => p.s === s);
+const pic = p => (typeof PHOTOS !== "undefined" && PHOTOS[p.id]) ? '<img class="pic" src="../' + PHOTOS[p.id] + '" alt="">' : "";
+const chips = list => '<div class="names">' + list.map(p => '<span class="chip" style="--c:' + C(p.s) + '">' + pic(p) + esc(p.n) + '</span>').join("") + '</div>';
+
+function slide(n, inner) {
+  return '<section class="slide" id="s' + n + '">' +
+    '<div class="top"><span class="logo"><i style="background:var(--skeptic)"></i><i style="background:var(--other)"></i><i style="background:var(--warn)"></i></span>AI risk, on the record</div>' +
+    '<div class="body">' + inner + '</div>' +
+    '<div class="foot"><span><b>' + URL_SHORT + '</b></span><span>' + n + ' / ' + TOTAL + '</span></div></section>';
+}
+const out = [];
+
+/* 1. The hook */
+out.push(slide(1, `
+  <div class="q-mark">“</div>
+  <p class="quote">AI will probably most likely lead to the end of the world.</p>
+  <div class="who"><b>Sam Altman, June 2015</b><span>Six months later he co-founded OpenAI.</span></div>
+  <p class="kicker">What do the most influential people in AI say about the risk today? We checked the public record.</p>`));
+
+/* 2. Where the eighteen stand */
+const groups = [["warn", "warn of serious risk"], ["other", "sees it differently"], ["skeptic", "says the fear is overblown"], ["quiet", "no public statement found"]];
+out.push(slide(2, `
+  <h2>${cap(NUM[PEOPLE.length])} of the most influential people in AI</h2>
+  <p class="sub">The heads of the biggest AI companies and the ten most-cited AI scientists.</p>
+  <div class="groups">${groups.map(([s, label]) => { const l = by(s); return l.length ? `
+    <div class="grp" style="--c:${C(s)}"><div class="grp-h"><b>${l.length}</b><span>${label}</span></div>${chips(l)}</div>` : ""; }).join("")}
+  </div>`));
+
+/* 3. The most-cited scientists */
+const sci = PEOPLE.filter(p => p.cites).sort((a, b) => a.crank - b.crank), most = sci[0].cites;
+const fmt = c => c >= 1e6 ? (c / 1e6).toFixed(2) + "M" : Math.round(c / 1000) + "K";
+out.push(slide(3, `
+  <h2>The two most-cited AI scientists both warn it could end us</h2>
+  <p class="sub">The ten most-cited AI researchers on Google Scholar, June 2026.</p>
+  <div class="bars">${sci.map(p => `
+    <div class="bar-row" style="--c:${C(p.s)}"><span class="rk">${p.crank}</span><span class="nm">${pic(p)}${esc(p.n)}</span><span class="tr"><i style="width:${(p.cites / most * 100).toFixed(1)}%"></i></span><span class="v">${fmt(p.cites)}</span></div>`).join("")}
+  </div>
+  <div class="legend">${[["warn", "Warns of serious risk"], ["skeptic", "Says the fear is overblown"], ["quiet", "No public statement found"]].map(([s, l]) => `<span><i class="dot" style="--c:${C(s)}"></i>${l}</span>`).join("")}</div>
+  <div class="dyk"><b>Did you know?</b> Yoshua Bengio was the first scientist to pass one million citations on Google Scholar, in October 2025. Geoffrey Hinton was the second, in January 2026.</div>`));
+
+/* 4. The odds */
+const MAX = 30, odds = ODDS.slice().sort((a, b) => b.hi - a.hi || b.lo - a.lo);
+const role = n => { const p = PEOPLE.find(q => q.n === n); return p ? p.sr : ""; };
+out.push(slide(4, `
+  <h2>${cap(NUM[ODDS.length])} have put a number on it</h2>
+  <p class="sub">Their stated chance of extinction or a comparable catastrophe.</p>
+  <div class="odds">${odds.map(o => { const p = PEOPLE.find(q => q.n === o.n); return `
+    <div class="odd" style="--c:${C(p.s)}"><span class="nm">${esc(o.n)}<small>${esc(role(o.n))}</small></span>
+      <span class="tr"><i style="left:${(o.lo / MAX * 100).toFixed(1)}%;width:calc(${((o.hi - o.lo) / MAX * 100).toFixed(1)}%)"></i></span>
+      <span class="v">${esc(o.v)}</span></div>`; }).join("")}
+  </div>
+  <div class="axis"><span></span><div>${[0, 10, 20, 30].map(v => `<span style="left:${v / MAX * 100}%">${v}%</span>`).join("")}</div><span></span></div>
+  <p class="note">Not the same measurement: some mean extinction, some catastrophe or loss of control, over different time frames. Two figures are second-hand reports. Scale runs to 30%.</p>`));
+
+/* 5. Slow down? */
+const sd = k => PEOPLE.filter(p => p.sd === k);
+out.push(slide(5, `
+  <h2>Should AI development slow down?</h2>
+  <p class="sub">What each has said on the record.</p>
+  <div class="answers">
+    <div class="ans"><b class="c-warn">${sd("yes").length}</b><div><h3>Yes</h3>${chips(sd("yes"))}</div></div>
+    <div class="ans"><b class="c-other">${sd("open").length}</b><div><h3>Open to it</h3>${chips(sd("open"))}</div></div>
+    <div class="ans"><b class="c-skeptic">${sd("no").length}</b><div><h3>No</h3>${chips(sd("no"))}</div></div>
+    <div class="ans"><b class="c-quiet">${sd("none").length}</b><div><h3>No clear position found</h3><p class="note" style="margin:0;font-size:24px">Including all six of the most-cited scientists with no public statement.</p></div></div>
+  </div>`));
+
+/* 6. The leaders */
+const leaders = PEOPLE.filter(p => p.g === "leader");
+const lw = leaders.filter(p => p.s === "warn").length;
+out.push(slide(6, `
+  <h2>${cap(NUM[lw])} of the ${NUM[leaders.length]} AI company leaders warn of serious risk</h2>
+  <p class="sub">Each position summarised from their public statements.</p>
+  <div class="leaders">${leaders.map(p => `
+    <div class="ld"><span class="nm">${pic(p) || `<i class="dot" style="--c:${C(p.s)}"></i>`}<span>${esc(p.n)}<small>${esc(p.sr)}</small></span></span><p>${esc(p.one)}</p></div>`).join("")}
+  </div>`));
+
+/* 7. The link */
+out.push(slide(7, `
+  <h1>Every statement, linked to its source</h1>
+  <p class="url">michaelbraden.ca/<br>ai-risk-on-the-record</p>
+  <ul class="list">
+    <li style="--c:var(--warn)">The full record for all ${NUM[PEOPLE.length]}, earliest statement to latest</li>
+    <li style="--c:var(--accent)">Stated odds, and who backs slowing down</li>
+    <li style="--c:var(--skeptic)">How the people were chosen, and what each label means</li>
+  </ul>
+  <p class="note">Compiled from public statements and news reports, checked 4 December 2026. Researched and built with Claude, an AI model made by Anthropic. The groupings are a reading of the record, not anyone's self-description.</p>`));
+
+document.getElementById("slides").innerHTML = out.join("");
+</script>
+</body>
+</html>
