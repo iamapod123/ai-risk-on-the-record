@@ -1,8 +1,8 @@
 # Photo credits
 
-Each file in this folder is a square crop of a freely licensed photograph, resized to 400×400 JPEG. Cropping and resizing is a change from the original. Crops of CC BY-SA photographs are available under the same licence.
+Each file in this folder is a square crop, resized to 400×400 JPEG. Cropping and resizing is a change from the original. Where a photograph has a Creative Commons licence, that licence is named below. Crops of CC BY-SA photographs are available under the same licence.
 
-Anyone not listed below keeps their initials on the page. No Creative Commons attribution, attribution-share-alike, or public-domain photograph was found for Kaiming He, Ross Girshick, Andrew Zisserman, or Quoc Le.
+Four photographs are not freely licensed. They come from the person’s own page or a university profile, and are used with credit. No Creative Commons or public-domain licence is claimed for them.
 
 | Person | File | Author | Licence | Source |
 | --- | --- | --- | --- | --- |
@@ -18,6 +18,10 @@ Anyone not listed below keeps their initials on the page. No Creative Commons at
 | Yoshua Bengio | yb.jpg | Xuthoria | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:ICLR_2025_-_Yoshua_Bengio_02.jpg |
 | Yann LeCun | yl.jpg | Jérémy Barande | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Laura_Chaubard_%26_Yann_Le_Cun_-_2024_(53814052697)_(cropped).jpg |
 | Ilya Sutskever | is.jpg | Steve Jurvetson | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Naveen_Rao_and_Ilya_Sutskever_Stanford_2014.jpg |
+| Kaiming He | kh.jpg | Kaiming He | Used with credit; not a free licence | https://people.csail.mit.edu/kaiming/ |
+| Ross Girshick | rg.jpg | Ross Girshick | Used with credit; not a free licence | https://www.rossgirshick.info/ |
+| Andrew Zisserman | az.jpg | University of Oxford | Used with credit; not a free licence | https://eng.ox.ac.uk/people/andrew-zisserman |
+| Quoc Le | ql.jpg | Quoc V. Le | Used with credit; not a free licence | https://cs.stanford.edu/~quocle/ |
 | Robert Tibshirani | rt.jpg | Robert Tibshirani | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Robert_tibshirani.jpg |
 | Trevor Hastie | th.jpg | Trevor Hastie | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:TrevorHastiePic.jpg |
 

@@ -147,7 +147,7 @@ out.push(slide(3, `
   <h2>${cap(NUM[ai9.length])} of the ${NUM[top9.length]} most-cited scientists alive work in AI</h2>
   <p class="sub">Across every field of science. ${cap(NUM[warn9.length])} of those ${NUM[ai9.length]} warn it could end us.</p>
   <div class="bars">${top9.map(c => { const ai = c.field === "AI"; return `
-    <div class="bar-row${ai ? "" : " dim"}" style="--c:${ai ? C(stanceOf(c)) : "#4a443d"}"><span class="rk">${c.rank}</span><span class="nm">${esc(c.n)}<em class="fld${ai ? " ai" : ""}">${ai ? "AI: " + esc(c.detail.toLowerCase()) : esc(c.field)}</em></span><span class="tr"><i style="width:${(c.cites / most * 100).toFixed(1)}%"></i></span><span class="v">${fmt(c.cites)}</span></div>`; }).join("")}
+    <div class="bar-row${ai ? "" : " dim"}" style="--c:${ai ? C(stanceOf(c)) : "#4a443d"}"><span class="rk">${c.rank}</span><span class="nm">${(id => (id && PHOTOS[id]) ? '<img class="pic" src="../' + PHOTOS[id] + '" alt="">' : "")(c.id || ({ "Kaiming He": "kh", "Ross Girshick": "rg" })[c.n])}${esc(c.n)}<em class="fld${ai ? " ai" : ""}">${ai ? "AI: " + esc(c.detail.toLowerCase()) : esc(c.field)}</em></span><span class="tr"><i style="width:${(c.cites / most * 100).toFixed(1)}%"></i></span><span class="v">${fmt(c.cites)}</span></div>`; }).join("")}
   </div>
   <div class="legend">${[["warn", "AI, warns of serious risk"], ["quiet", "AI, no public statement found"]].map(([s, l]) => `<span><i class="dot" style="--c:${C(s)}"></i>${l}</span>`).join("")}<span><i class="dot" style="--c:#4a443d"></i>Other fields</span></div>
   <div class="dyk"><b>Did you know?</b> Yoshua Bengio was the first scientist to pass one million citations on Google Scholar, in October 2025. Geoffrey Hinton was the second, in January 2026.</div>
