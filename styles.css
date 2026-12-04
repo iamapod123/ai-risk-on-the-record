@@ -267,6 +267,11 @@ section, .card { scroll-margin-top: 84px; }
 .cite-who:hover b { text-decoration: underline; text-underline-offset: 3px; }
 .cite-track { height: 12px; border-radius: 6px; background: color-mix(in srgb, var(--line) 70%, transparent); overflow: hidden; }
 .cite-bar { display: block; height: 100%; border-radius: 6px; background: var(--stance); }
+.cite-bar.other-field { background: color-mix(in srgb, var(--muted) 38%, transparent); }
+.cites li:not(.is-ai) .cite-who b { font-weight: 550; color: var(--ink2); }
+.cites li:not(.is-ai) .cite-rank { opacity: .7; }
+.cite-field.ai { color: var(--accent); background: color-mix(in srgb, var(--brand, var(--warn)) 14%, transparent); }
+.face.sm.plain { background: color-mix(in srgb, var(--ink) 6%, var(--surface)); box-shadow: inset 0 0 0 1.5px var(--line); color: var(--muted); }
 .cite-n { font-weight: 650; font-variant-numeric: tabular-nums; text-align: right; }
 .face.sm { width: 34px; height: 34px; font-size: 0.7rem; flex: none; }
 .card.quiet { background: color-mix(in srgb, var(--quiet) 5%, var(--surface)); }

@@ -32,6 +32,9 @@
   .chip { display: inline-flex; align-items: center; }
   .bar-row .nm { display: flex; align-items: baseline; gap: 14px; white-space: nowrap; }
   .bar-row .fld { font-style: normal; font-size: 21px; font-weight: 500; color: var(--muted); }
+  .bar-row .fld.ai { color: var(--warn); font-weight: 600; }
+  .bar-row.dim .nm { color: var(--ink2); font-weight: 500; }
+  .bar-row.dim .v, .bar-row.dim .rk { color: var(--muted); }
   /* 1: the quote */
   .q-mark { font-size: 200px; line-height: .7; font-weight: 800; color: var(--warn); height: 110px; }
   .quote { font-family: var(--display); font-size: 118px; line-height: .94; letter-spacing: -0.01em; font-weight: 800; margin: 0 0 40px; }
@@ -130,22 +133,25 @@ out.push(slide(1, `
 const groups = [["warn", "warn of serious risk"], ["other", "sees it differently"], ["skeptic", "says the fear is overblown"], ["quiet", "no public statement found"]];
 out.push(slide(2, `
   <h2>${cap(NUM[PEOPLE.length])} of the most influential people in AI</h2>
-  <p class="sub">The heads of the biggest AI companies and the ten most-cited AI scientists.</p>
+  <p class="sub">The heads of the biggest AI companies, and the most-cited AI scientists who have spoken about the risk.</p>
   <div class="groups">${groups.map(([s, label]) => { const l = by(s); return l.length ? `
     <div class="grp" style="--c:${C(s)}"><div class="grp-h"><b>${l.length}</b><span>${label}</span></div>${chips(l)}</div>` : ""; }).join("")}
   </div>`));
 
-/* 3. The most-cited scientists */
-const sci = PEOPLE.filter(p => p.cites).sort((a, b) => a.crank - b.crank), most = sci[0].cites;
+/* 3. The most-cited scientists alive, all fields */
+const most = CITED[0].cites;
 const fmt = c => c >= 1e6 ? (c / 1e6).toFixed(2) + "M" : Math.round(c / 1000) + "K";
+const stanceOf = c => { const p = c.id && PEOPLE.find(q => q.id === c.id); return p ? p.s : (c.s || "quiet"); };
+const top9 = CITED.filter(c => c.rank <= 9), ai9 = top9.filter(c => c.field === "AI"), warn9 = ai9.filter(c => stanceOf(c) === "warn");
 out.push(slide(3, `
-  <h2>The two most-cited AI scientists both warn it could end us</h2>
-  <p class="sub">The ten most-cited AI researchers on Google Scholar, June 2026.</p>
-  <div class="bars">${sci.map(p => `
-    <div class="bar-row" style="--c:${C(p.s)}"><span class="rk">${p.crank}</span><span class="nm">${pic(p)}${esc(p.n)}<em class="fld">${esc(p.field || "")}</em></span><span class="tr"><i style="width:${(p.cites / most * 100).toFixed(1)}%"></i></span><span class="v">${fmt(p.cites)}</span></div>`).join("")}
+  <h2>${cap(NUM[ai9.length])} of the ${NUM[top9.length]} most-cited scientists alive work in AI</h2>
+  <p class="sub">Across every field of science. ${cap(NUM[warn9.length])} of those ${NUM[ai9.length]} warn it could end us.</p>
+  <div class="bars">${top9.map(c => { const ai = c.field === "AI"; return `
+    <div class="bar-row${ai ? "" : " dim"}" style="--c:${ai ? C(stanceOf(c)) : "#4a443d"}"><span class="rk">${c.rank}</span><span class="nm">${esc(c.n)}<em class="fld${ai ? " ai" : ""}">${ai ? "AI: " + esc(c.detail.toLowerCase()) : esc(c.field)}</em></span><span class="tr"><i style="width:${(c.cites / most * 100).toFixed(1)}%"></i></span><span class="v">${fmt(c.cites)}</span></div>`; }).join("")}
   </div>
-  <div class="legend">${[["warn", "Warns of serious risk"], ["skeptic", "Says the fear is overblown"], ["quiet", "No public statement found"]].map(([s, l]) => `<span><i class="dot" style="--c:${C(s)}"></i>${l}</span>`).join("")}</div>
-  <div class="dyk"><b>Did you know?</b> Yoshua Bengio was the first scientist to pass one million citations on Google Scholar, in October 2025. Geoffrey Hinton was the second, in January 2026.</div>`));
+  <div class="legend">${[["warn", "AI, warns of serious risk"], ["quiet", "AI, no public statement found"]].map(([s, l]) => `<span><i class="dot" style="--c:${C(s)}"></i>${l}</span>`).join("")}<span><i class="dot" style="--c:#4a443d"></i>Other fields</span></div>
+  <div class="dyk"><b>Did you know?</b> Yoshua Bengio was the first scientist to pass one million citations on Google Scholar, in October 2025. Geoffrey Hinton was the second, in January 2026.</div>
+  <p class="note" style="margin-top:18px;font-size:20px">Career Google Scholar citations, AD Scientific Index, 4 December 2026.</p>`));
 
 /* 4. The odds */
 const MAX = 30, odds = ODDS.slice().sort((a, b) => b.hi - a.hi || b.lo - a.lo);
@@ -170,7 +176,7 @@ out.push(slide(5, `
     <div class="ans"><b class="c-warn">${sd("yes").length}</b><div><h3>Yes</h3>${chips(sd("yes"))}</div></div>
     <div class="ans"><b class="c-other">${sd("open").length}</b><div><h3>Open to it</h3>${chips(sd("open"))}</div></div>
     <div class="ans"><b class="c-skeptic">${sd("no").length}</b><div><h3>No</h3>${chips(sd("no"))}</div></div>
-    <div class="ans"><b class="c-quiet">${sd("none").length}</b><div><h3>No clear position found</h3><p class="note" style="margin:0;font-size:24px">Including all six of the most-cited scientists with no public statement.</p></div></div>
+    <div class="ans"><b class="c-quiet">${sd("none").length}</b><div><h3>No clear position found</h3>${chips(sd("none"))}</div></div>
   </div>`));
 
 /* 6. The leaders */

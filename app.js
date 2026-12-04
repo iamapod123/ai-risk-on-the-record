@@ -253,17 +253,23 @@ gl_FragColor=vec4(col*a,a);}`;
   $("#noNumFaces").append(...NONUM.map(([n, w]) => { const p = PEOPLE.find(q => q.n === n); return p ? who(p, w) : null; }).filter(Boolean));
 })();
 
-/* ---------- The ten most-cited scientists: one bar each, coloured by camp ---------- */
+/* ---------- The most-cited scientists alive, all fields: AI researchers coloured by where they stand ---------- */
 (function citeChart() {
-  const list = PEOPLE.filter(p => p.cites).sort((a, b) => a.crank - b.crank), max = list[0].cites;
-  $("#citeChart").append(...list.map(p => {
-    const bar = stanceVar(el("span", { class: "cite-bar" }), p.s);
-    bar.style.width = (p.cites / max * 100).toFixed(1) + "%";
-    return el("li", null, [
-      el("span", { class: "cite-rank", text: String(p.crank) }),
-      el("a", { class: "cite-who", href: "#p-" + p.id }, [face(p, "face sm"), el("span", null, [el("span", { class: "cite-name" }, [el("b", { text: p.n }), p.field ? el("span", { class: "cite-field", text: p.field }) : null]), el("small", null, [el("span", { class: "dot " + p.s }), STANCE_ONE[p.s]])])]),
+  const max = CITED[0].cites;
+  $("#citeChart").append(...CITED.map(c => {
+    const p = c.id && PEOPLE.find(q => q.id === c.id), s = p ? p.s : (c.s || "none");
+    const ai = c.field === "AI";
+    const bar = el("span", { class: "cite-bar" + (ai ? "" : " other-field") });
+    if (ai) stanceVar(bar, s);
+    bar.style.width = (c.cites / max * 100).toFixed(1) + "%";
+    const status = ai ? el("small", null, [el("span", { class: "dot " + s }), STANCE_ONE[s] || ""]) : el("small", { text: "Not in AI" });
+    const pic = p ? face(p, "face sm") : stanceVar(el("span", { class: "face sm" + (ai ? "" : " plain"), "aria-hidden": "true", text: c.n.split(" ").map(w => w[0]).filter(ch => /[A-Z]/.test(ch)).slice(0, 2).join("") }), ai ? s : "line");
+    const name = el("span", null, [el("span", { class: "cite-name" }, [el("b", { text: c.n }), el("span", { class: "cite-field" + (ai ? " ai" : ""), text: ai ? "AI: " + c.detail.toLowerCase() : c.field })]), status]);
+    return el("li", { class: ai ? "is-ai" : "" }, [
+      el("span", { class: "cite-rank", text: String(c.rank) }),
+      p ? el("a", { class: "cite-who", href: "#p-" + p.id }, [pic, name]) : el("span", { class: "cite-who" }, [pic, name]),
       el("span", { class: "cite-track" }, bar),
-      el("span", { class: "cite-n", text: (p.cites / 1e6 >= 1 ? (p.cites / 1e6).toFixed(2) + "M" : Math.round(p.cites / 1000) + "K") })
+      el("span", { class: "cite-n", text: (c.cites / 1e6 >= 1 ? (c.cites / 1e6).toFixed(2) + "M" : Math.round(c.cites / 1000) + "K") })
     ]);
   }));
 })();
@@ -305,7 +311,7 @@ function strip(p, bare) {
 }
 function card(p) {
   const c = stanceVar(el("article", { class: "card" + (p.s === "quiet" ? " quiet" : ""), id: "p-" + p.id, "data-stance": p.s, "data-rv": "" }), p.s);
-  const citeTag = p.crank ? el("span", { class: "pill quiet", text: "No. " + p.crank + " most-cited" }) : null;
+  const citeTag = p.crank ? el("span", { class: "pill quiet", text: "No. " + p.crank + " most-cited scientist alive" }) : null;
   if (p.s === "quiet") {
     const [when, text, src, url] = p.t[0];
     c.append(
@@ -353,7 +359,7 @@ PEOPLE.filter(p => p.g === "scientist").sort((a, b) => a.crank - b.crank).forEac
 
 /* ---------- Filters ---------- */
 const filters = $("#filters");
-[["all", "Everyone", PEOPLE.length]].concat(CAMP_ORDER.map(s => [s, STANCE[s], byCamp(s).length])).forEach(([key, label, count]) => {
+[["all", "Everyone", PEOPLE.length]].concat(CAMP_ORDER.map(s => [s, STANCE[s], byCamp(s).length]).filter(c => c[2] > 0)).forEach(([key, label, count]) => {
   const b = el("button", { class: "chip", type: "button", "aria-pressed": key === "all" ? "true" : "false", "data-key": key }, [
     key === "all" ? null : el("span", { class: "dot " + key }), label, el("span", { class: "count", text: String(count) })
   ]);

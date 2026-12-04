@@ -1,18 +1,18 @@
 # AI Risk on the Record
 
-What eighteen influential people in AI have said about the risk to humanity, with a source for every line.
+What twelve influential people in AI have said about the risk to humanity, with a source for every line.
 
 The site is static and needs no build step: `index.html`, `styles.css`, `app.js`, and `data.js`, which holds every person, statement and source.
 
 ## Who is included
 
-- **Scientists:** the ten most-cited researchers on Google Scholar who list machine learning as a field, as ranked by the Scholar-ML-1000 study in June 2026. Six of them have no public statement on extinction risk that a search turned up, and the page shows them as "No public statement found".
+- **Scientists:** every AI researcher among the 50 most-cited scientists alive, across all fields, who has said something in public about the risk: Bengio, Hinton, Sutskever and LeCun. The ranking is the AD Scientific Index (Google Scholar citations), read 4 December 2026.
 - **Company leaders:** the heads of OpenAI, Anthropic, Google DeepMind, xAI and Microsoft AI, DeepMind co-founder Shane Legg, and the chief executives of Google and Microsoft. The leaders were chosen by hand.
 
 ## What is on the page
 
-- A spectrum of the eighteen in four groups: warn of serious risk, see it differently, say the fear is overblown, no public statement found
-- The ten most-cited scientists as a bar chart, coloured by where they stand
+- A spectrum of the twelve, from least to most alarmed
+- The most-cited scientists alive across all fields, with the AI researchers coloured by where they stand
 - Stated odds, and who supports slowing AI development
 - One card per person: their position, a timeline of dated statements, and the full sourced record
 
