@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Risk on the Record</title>
-<meta name="description" content="What eleven influential people in AI have said about the risk to humanity, over time, with a source for every line.">
+<meta name="description" content="What eleven influential people in AI have said about the risk to humanity, with a source for every line.">
 <meta property="og:title" content="AI Risk on the Record">
-<meta property="og:description" content="Eleven influential people in AI on whether it could end us. Where their views overlap, where they split, and what each has said over time.">
+<meta property="og:description" content="Eleven people, chosen by two rules, on whether AI could end us.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://michaelbraden.ca/ai-risk-on-the-record/">
 <meta property="og:image" content="https://michaelbraden.ca/ai-risk-on-the-record/social/og.png">
@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Saira+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=33">
+<link rel="stylesheet" href="styles.css?v=34">
 </head>
 <body>
 
@@ -29,10 +29,9 @@
     <a class="brand" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>AI risk, on the record</a>
     <nav class="nav-links" aria-label="Sections">
       <a href="#who">Who and why</a>
-      <a href="#cited">Most cited</a>
       <a href="#odds">The split</a>
       <a href="#people">Each person</a>
-      <a href="#method">Sources</a>
+      <a href="#notes">Notes</a>
     </nav>
   </div>
   <span class="progress" id="progress" aria-hidden="true"></span>
@@ -43,7 +42,7 @@
 <section class="hero">
   <div class="sky" aria-hidden="true"><i></i><i></i><i></i><canvas id="light"></canvas></div>
   <div class="wrap">
-    <a class="badge" href="#method"><b>11 people</b>Every statement linked to its source</a>
+    <a class="badge" href="#who"><b><span data-count="people">11</span> people</b>Every statement linked to its source</a>
     <h1><span class="a">Will AI end us?</span><span>Ask the people building it.</span></h1>
     <figure class="hq">
       <span class="hq-mark" aria-hidden="true">“</span>
@@ -55,15 +54,15 @@
         <a class="hq-src" href="https://futureoflife.org/recent-news/sam-altman-investing-in-ai-safety-research/">Read the source</a>
       </figcaption>
     </figure>
-    <p class="lede">He is one of eleven people on this page, picked by two stated rules. Each entry shows what they said about the risk and when, with a link to the source. <a href="#who">See who and why</a></p>
+    <p class="lede"><span data-count="Word">Eleven</span> people, chosen by two rules. Every line links to a source.</p>
     <div class="cta">
       <a class="btn primary" href="#people">See where each one stands</a>
-      <a class="btn ghost" href="#cited">See the most-cited scientists</a>
+      <a class="btn ghost" href="#odds">See where they split</a>
     </div>
 
     <div class="stage-wrap">
       <div class="stage">
-        <div class="lanes" id="spec" role="group" aria-label="The eleven, from least to most alarmed"></div>
+        <div class="lanes" id="spec" role="group" aria-label="Everyone profiled, from least to most alarmed"></div>
         <div class="spec-ends" aria-hidden="true"><span>Least alarmed</span><i></i><span>Most alarmed</span></div>
         <article class="focus" id="focus" aria-live="polite"></article>
         <div class="stage-foot">
@@ -82,56 +81,37 @@
 <section class="band" id="who">
   <div class="wrap">
     <div class="head" data-rv>
-      <h2>Why these eleven</h2>
-      <p>Two groups, each picked by a rule you can check. No one was added or left out by hand.</p>
+      <h2>Why these <span data-count="word">eleven</span></h2>
+      <p>Two rules. You can check both.</p>
     </div>
     <div class="pair">
       <div class="panel rule" data-rv>
-        <span class="rule-n">7</span>
-        <h3 class="q">The chief executives of the leading AI companies who have spoken</h3>
-        <p class="rule-text">The chief executive of every company graded in the Future of Life Institute’s AI Safety Index, the independent scorecard of the companies building the most capable AI, who has said something in public about the risk. The Summer 2026 index grades nine companies. Seven chief executives have spoken.</p>
+        <span class="rule-n" data-count="leaders">7</span>
+        <h3 class="q">Chief executives who have spoken</h3>
+        <p class="rule-text">The chief executive of every company in the Future of Life Institute’s AI Safety Index who has said something in public about the risk. Seven have. Eddie Wu and Liang Wenfeng have not, so they are not profiled.</p>
         <div class="whos" id="whoLeaders"></div>
-        <p class="rule-note">The other two, Eddie Wu (Alibaba Cloud) and Liang Wenfeng (DeepSeek), have no public statement on the risk that turned up, so they are not profiled. Companies graded: Anthropic, OpenAI, Google DeepMind, Meta, Z.ai, Alibaba Cloud, xAI, DeepSeek and Mistral. <a class="src" href="https://futureoflife.org/wp-content/uploads/2026/07/AI-Safety-Index-Summer-2026-Digital.pdf">AI Safety Index, Summer 2026</a></p>
+        <p class="rule-note">Summer 2026 index: Anthropic, OpenAI, Google DeepMind, Meta, Z.ai, Alibaba Cloud, xAI, DeepSeek and Mistral. <a class="src" href="https://futureoflife.org/wp-content/uploads/2026/07/AI-Safety-Index-Summer-2026-Digital.pdf">AI Safety Index</a></p>
       </div>
       <div class="panel rule" data-rv>
-        <span class="rule-n">4</span>
-        <h3 class="q">The most-cited AI scientists who have spoken</h3>
-        <p class="rule-text">Every AI researcher among the 50 most-cited scientists alive, in any field, who has said something in public about the risk. Seven AI researchers make the top 50. Four have spoken.</p>
+        <span class="rule-n" data-count="scientists">4</span>
+        <h3 class="q">Most-cited AI scientists who have spoken</h3>
+        <p class="rule-text">Every AI researcher among the 50 most-cited scientists alive who has said something in public about the risk. Four have. He, Girshick and Zisserman have not, so they are not profiled.</p>
         <div class="whos" id="whoScientists"></div>
-        <p class="rule-note">The other three, Kaiming He (#4), Ross Girshick (#9) and Andrew Zisserman (#40), have no public statement on the risk that turned up, so they are not profiled. “AI researcher” means listed under computer science with AI research interests. Ranking: career Google Scholar citations, <a class="src" href="https://www.adscientificindex.com/citation-ranking/">AD Scientific Index</a>, 4 December 2026; the index shows no one at ranks 10 and 35.</p>
+        <p class="rule-note">Bengio and Hinton are the two most-cited living scientists in any field, and both warn it could cause human extinction. Of the nine most-cited, five work in AI and three of those five warn. <a class="src" href="https://mila.quebec/en/news/ai-researcher-yoshua-bengio-becomes-first-living-scientist-to-reach-1-million-citations-on">Mila</a> <a class="src" href="https://eu.36kr.com/en/p/3641456692645509">36Kr</a> <a class="src" href="https://www.adscientificindex.com/citation-ranking/">AD Scientific Index</a>, 4 December 2026.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="band alt" id="cited">
-  <div class="wrap">
-    <div class="head" data-rv>
-      <h2>The most-cited scientists alive today</h2>
-      <p>Across every field of science, five of the nine most-cited living scientists work in AI. Three of those five warn that it could end us.</p>
-    </div>
-    <aside class="dyk" data-rv>
-      <span class="dyk-tag">Did you know?</span>
-      <p><b>Yoshua Bengio is the most-cited living scientist in any field.</b> In October 2025 he became the first to pass one million citations on Google Scholar. <b>Geoffrey Hinton</b> became the second, in January 2026. Both warn that AI could cause human extinction.</p>
-      <p class="dyk-src"><a class="src" href="https://mila.quebec/en/news/ai-researcher-yoshua-bengio-becomes-first-living-scientist-to-reach-1-million-citations-on">Mila</a> <a class="src" href="https://eu.36kr.com/en/p/3641456692645509">36Kr</a></p>
-    </aside>
-    <div class="panel" data-rv>
-      <ol class="cites" id="citeChart"></ol>
-      <p class="chart-note">Career citations on Google Scholar, as ranked across all fields by the AD Scientific Index on 4 December 2026. The index shows no one at rank 10. <a class="src" href="https://www.adscientificindex.com/citation-ranking/">See the ranking</a></p>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="odds">
+<section class="band alt" id="odds">
   <div class="wrap">
     <div class="head" data-rv>
       <h2>Where they split</h2>
-      <p>Each circle is one person, coloured by camp. Hover for the name, select to open the record.</p>
       <p class="legend"><span><span class="dot skeptic"></span>Say the fear is overblown</span><span><span class="dot other"></span>See it differently</span><span><span class="dot warn"></span>Warn of serious risk</span></p>
     </div>
     <div class="panel" data-rv>
       <h3 class="q">How likely is it?</h3>
-      <p class="q-sub">Five have put a number on the chance of extinction or a comparable catastrophe. Their answers run from under 0.01% to 25%.</p>
+      <p class="q-sub">Five have put a number on extinction or a comparable catastrophe, from under 0.01% to 25%.</p>
       <ul class="odds-list" id="oddsList"></ul>
       <div class="axis" aria-hidden="true">
         <span></span>
@@ -139,66 +119,57 @@
         <span></span>
       </div>
       <p class="chart-note">These are not the same measurement. Some mean literal extinction, some mean catastrophe or loss of control, and the time windows differ. Two are second-hand reports.</p>
-      <h4 class="sub">The other six have not given a number</h4>
+      <h4 class="sub">The other <span data-count="rest">six</span> have not given a number</h4>
       <div class="whos" id="noNumFaces"></div>
       <details class="record more"><summary>Read what each says instead</summary><div class="nonum" id="noNum"></div></details>
-    </div>
-    <div class="panel gap" data-rv>
-      <h3 class="q">Should AI development slow down?</h3>
-      <p class="q-sub">Answers across the top, camps down the side.</p>
-      <div class="matrix" id="slowMatrix"></div>
-      <p class="chart-note">“No clear position” means nothing turned up in the sources used here.</p>
     </div>
   </div>
 </section>
 
-<section class="band alt" id="people">
+<section class="band" id="people">
   <div class="wrap">
     <div class="head" data-rv>
       <h2>Each person, then and now</h2>
-      <p>Their earliest statement on record beside their latest, and how the view moved in between. Open the full record for every dated statement and its source.</p>
+      <p>The earliest statement beside the latest. Open a card for every line and its source.</p>
     </div>
     <div class="filters" id="filters" role="group" aria-label="Filter people by view"></div>
 
     <div class="group-title" id="leadersTitle">
       <h3>Company leaders</h3>
-      <p>Amodei, Altman and Musk each warned before they led an AI company, and each has warned since. Each card shows the earliest statement found beside the latest.</p>
+      <p>Amodei, Altman and Musk each warned before they led an AI company, and each has warned since.</p>
     </div>
     <div class="people" id="leaders"></div>
 
     <div class="group-title" id="scientistsTitle">
       <h3>Scientists</h3>
-      <p>The AI researchers among the 50 most-cited scientists alive who have spoken about the risk. Hinton, Bengio and LeCun shared a Turing Award for the same work, and their odds run from about 20% down to under 0.01%.</p>
+      <p>Hinton, Bengio and LeCun shared a Turing Award. Their odds run from about 20% down to under 0.01%.</p>
     </div>
     <div class="people" id="scientists"></div>
   </div>
 </section>
 
-<section class="band" id="method">
+</main>
+
+<footer id="notes">
   <div class="wrap">
-    <div class="head" data-rv><h2>How to read this page</h2></div>
-    <div class="method" data-rv>
-      <details class="acc"><summary>Who is included</summary><p>Two rules, set out in full under “Why these eleven” near the top of the page. Company leaders: the chief executive of every company graded in the Future of Life Institute’s AI Safety Index (Summer 2026) who has spoken publicly about the risk. Scientists: every AI researcher among the 50 most-cited scientists alive who has spoken publicly about the risk, using career Google Scholar citations as ranked by the AD Scientific Index on 4 December 2026. Both lists name the people the rule found but who have said nothing on the risk.</p></details>
-      <details class="acc"><summary>The labels and tallies</summary><p>The three camps, the one-line positions, the order from least to most alarmed and the answers on slowing down are a reading of the record. None of these people described themselves this way. “Unclear” means nothing turned up in the sources used here.</p></details>
+    <div class="foot-notes">
+      <details class="acc"><summary>The labels</summary><p>The camps, the one-line positions and the order from least to most alarmed are a reading of the record. None of these people described themselves this way.</p></details>
       <details class="acc"><summary>Then and now</summary><p>“Then” is the earliest statement found and “now” is the latest. Hassabis has led DeepMind since he co-founded it, so his card compares early and recent years. Zhang Peng has little on record before 2025.</p></details>
       <details class="acc"><summary>The sourcing</summary><p>Earlier statements mostly link to primary material. Most 2026 items link to news coverage of an interview or essay, so wording may differ from the original. Outlets sometimes report the same remarks differently. Links were chosen to be free to read, though a few sites may ask for an email or limit free articles.</p></details>
       <details class="acc"><summary>A disclosure</summary><p>This page was compiled by Claude, an AI model made by Anthropic. Anthropic’s chief executive is one of the people profiled.</p></details>
-      <details class="acc"><summary>Photo credits</summary><p>Each photograph was cropped to a square. That crop is a change from the original. Crops of share-alike photographs are available under the same licence. Four photographs come from a personal or university page rather than a Creative Commons or public-domain file.<br>Dario Amodei: UK Prime Minister, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Dario_Amodei_in_2023_(cropped).jpg">source</a>.<br>Sam Altman: Office of the Prime Minister of Japan, <a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Meeting_with_Masayoshi_Son_and_Sam_Altman_(February_3,_2025)_(3x4_cropped_on_Altman).jpg">source</a>.<br>Demis Hassabis: John Sears, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Demis_Hassabis,_2024_Nobel_Prize_Laureate_in_Chemistry_7_(cropped).jpg">source</a>.<br>Elon Musk: Gage Skidmore, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Elon_Musk_-_54820081119_(3x4_cropped,_Rule_of_thirds).jpg">source</a>.<br>Geoffrey Hinton: Cmichel67, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Geoffrey_Hinton_in_2026.jpg">source</a>.<br>Yoshua Bengio: Xuthoria, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:ICLR_2025_-_Yoshua_Bengio_02.jpg">source</a>.<br>Yann LeCun: Jérémy Barande, <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Laura_Chaubard_%26_Yann_Le_Cun_-_2024_(53814052697)_(cropped).jpg">source</a>.<br>Ilya Sutskever: Steve Jurvetson, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Naveen_Rao_and_Ilya_Sutskever_Stanford_2014.jpg">source</a>.<br>Kaiming He: photo from his MIT homepage, used with credit, <a href="https://people.csail.mit.edu/kaiming/">source</a>.<br>Ross Girshick: photo from his personal homepage, used with credit, <a href="https://www.rossgirshick.info/">source</a>.<br>Andrew Zisserman: photo from his University of Oxford profile, used with credit, <a href="https://eng.ox.ac.uk/people/andrew-zisserman">source</a>.<br>Quoc Le: photo from his Stanford homepage, used with credit, <a href="https://cs.stanford.edu/~quocle/">source</a>.</p></details>
+      <details class="acc"><summary>Photo credits</summary><p>Each photograph was cropped to a square. That crop is a change from the original. Crops of share-alike photographs are available under the same licence.<br>Dario Amodei: UK Prime Minister, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Dario_Amodei_in_2023_(cropped).jpg">source</a>.<br>Sam Altman: Office of the Prime Minister of Japan, <a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Meeting_with_Masayoshi_Son_and_Sam_Altman_(February_3,_2025)_(3x4_cropped_on_Altman).jpg">source</a>.<br>Demis Hassabis: John Sears, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Demis_Hassabis,_2024_Nobel_Prize_Laureate_in_Chemistry_7_(cropped).jpg">source</a>.<br>Elon Musk: Gage Skidmore, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Elon_Musk_-_54820081119_(3x4_cropped,_Rule_of_thirds).jpg">source</a>.<br>Geoffrey Hinton: Cmichel67, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Geoffrey_Hinton_in_2026.jpg">source</a>.<br>Yoshua Bengio: Xuthoria, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:ICLR_2025_-_Yoshua_Bengio_02.jpg">source</a>.<br>Yann LeCun: Jérémy Barande, <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Laura_Chaubard_%26_Yann_Le_Cun_-_2024_(53814052697)_(cropped).jpg">source</a>.<br>Ilya Sutskever: Steve Jurvetson, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Naveen_Rao_and_Ilya_Sutskever_Stanford_2014.jpg">source</a>.</p></details>
+      <details class="acc wide"><summary id="srcSummary">All sources</summary><nav class="sources" id="sources" aria-label="All sources"></nav></details>
     </div>
-    <details class="acc wide"><summary id="srcSummary">All sources</summary><nav class="sources" id="sources" aria-label="All sources"></nav></details>
+    <div class="foot-end"><span>Compiled 30 November 2026 and updated 4 December 2026 by Claude, an AI model made by Anthropic, from public statements and news reports. Views change. Check the linked source before quoting anyone.</span><a href="https://github.com/iamapod123/ai-risk-on-the-record">Source on GitHub</a></div>
   </div>
-</section>
-
-</main>
-
-<footer><div class="wrap"><span>Compiled 30 November 2026 and updated 4 December 2026 by Claude, an AI model made by Anthropic, from public statements and news reports. Views change. Check the linked source before quoting anyone.</span><a href="https://github.com/iamapod123/ai-risk-on-the-record">Source on GitHub</a></div></footer>
+</footer>
 
 <div class="tip" id="tip" role="status" aria-live="polite"></div>
 
 <script>
 /* Keep open tabs current: if a newer version has been published, load it. */
 (function () {
-  var V = "33";
+  var V = "34";
   if (window.top !== window) return;
   function check() {
     fetch("version.txt?" + Date.now(), { cache: "no-store" })
@@ -214,7 +185,7 @@
   check();
 })();
 </script>
-<script src="data.js?v=33"></script>
-<script src="app.js?v=33"></script>
+<script src="data.js?v=34"></script>
+<script src="app.js?v=34"></script>
 </body>
 </html>

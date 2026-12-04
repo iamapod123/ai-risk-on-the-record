@@ -253,48 +253,23 @@ gl_FragColor=vec4(col*a,a);}`;
   $("#noNumFaces").append(...NONUM.map(([n, w]) => { const p = PEOPLE.find(q => q.n === n); return p ? who(p, w) : null; }).filter(Boolean));
 })();
 
-/* ---------- Why these eleven: each group's members, named ---------- */
+/* ---------- Why these people: counts from the data, then each group's names ---------- */
 (function whoRules() {
+  const words = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"];
+  const say = n => words[n] || String(n);
+  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+  const map = {
+    people: String(PEOPLE.length),
+    word: say(PEOPLE.length),
+    Word: cap(say(PEOPLE.length)),
+    leaders: String(PEOPLE.filter(p => p.g === "leader").length),
+    scientists: String(PEOPLE.filter(p => p.g === "scientist").length),
+    rest: say(NONUM.length)
+  };
+  document.querySelectorAll("[data-count]").forEach(el => { if (map[el.dataset.count] != null) el.textContent = map[el.dataset.count]; });
   const named = list => list.map(p => el("span", { class: "who-named" }, [who(p), el("span", { text: p.n })]));
   $("#whoLeaders").append(...named(PEOPLE.filter(p => p.g === "leader")));
   $("#whoScientists").append(...named(PEOPLE.filter(p => p.g === "scientist").sort((a, b) => a.crank - b.crank)));
-})();
-
-/* ---------- The most-cited scientists alive, all fields: AI researchers coloured by where they stand ---------- */
-(function citeChart() {
-  const max = CITED[0].cites;
-  $("#citeChart").append(...CITED.map(c => {
-    const p = c.id && PEOPLE.find(q => q.id === c.id), s = p ? p.s : (c.s || "none");
-    const ai = c.field === "AI";
-    const bar = el("span", { class: "cite-bar" + (ai ? "" : " other-field") });
-    if (ai) stanceVar(bar, s);
-    bar.style.width = (c.cites / max * 100).toFixed(1) + "%";
-    const status = ai ? el("small", null, [el("span", { class: "dot " + s }), STANCE_ONE[s] || ""]) : el("small", { text: "Not in AI" });
-    const photoId = (p && p.id) || ({ "Kaiming He": "kh", "Ross Girshick": "rg", "Andrew Zisserman": "az", "Quoc Le": "ql" })[c.n];
-    const pic = (photoId && PHOTOS[photoId]) ? face(p || { id: photoId, i: "", s: s }, "face sm") : stanceVar(el("span", { class: "face sm" + (ai ? "" : " plain"), "aria-hidden": "true", text: c.n.split(" ").map(w => w[0]).filter(ch => /[A-Z]/.test(ch)).slice(0, 2).join("") }), ai ? s : "line");
-    const name = el("span", null, [el("span", { class: "cite-name" }, [el("b", { text: c.n }), el("span", { class: "cite-field" + (ai ? " ai" : ""), text: ai ? "AI: " + c.detail.toLowerCase() : c.field })]), status]);
-    return el("li", { class: ai ? "is-ai" : "" }, [
-      el("span", { class: "cite-rank", text: String(c.rank) }),
-      p ? el("a", { class: "cite-who", href: "#p-" + p.id }, [pic, name]) : el("span", { class: "cite-who" }, [pic, name]),
-      el("span", { class: "cite-track" }, bar),
-      el("span", { class: "cite-n", text: (c.cites / 1e6 >= 1 ? (c.cites / 1e6).toFixed(2) + "M" : Math.round(c.cites / 1000) + "K") })
-    ]);
-  }));
-})();
-
-/* ---------- Slow down? A grid of people: answers across, camps down ---------- */
-(function slowMatrix() {
-  const box = $("#slowMatrix"), cols = ["yes", "open", "no", "none"], rows = ["quiet", "skeptic", "other", "warn"].filter(s => PEOPLE.some(p => p.s === s));
-  box.append(el("span", { class: "mx-corner" }));
-  cols.forEach(k => box.append(el("div", { class: "mx-h" }, [el("b", { text: String(PEOPLE.filter(p => p.sd === k).length) }), el("span", { text: SLOW[k] })])));
-  rows.forEach(s => {
-    const camp = SPECTRUM.filter(p => p.s === s);
-    box.append(el("div", { class: "mx-r" }, [el("span", { class: "dot " + s }), el("span", null, [STANCE[s] + " ", el("span", { class: "count", text: String(camp.length) })])]));
-    cols.forEach(k => {
-      const list = camp.filter(p => p.sd === k);
-      box.append(el("div", { class: "mx-c" + (list.length ? "" : " empty") }, list.length ? whos(list, p => "Slow down? " + p.sdn) : el("span", { "aria-hidden": "true", text: "–" })));
-    });
-  });
 })();
 
 /* ---------- Cards ---------- */
@@ -401,7 +376,7 @@ addEventListener("hashchange", () => {
   const seen = new Map();
   PEOPLE.forEach(p => p.t.forEach(([, , src, url]) => { if (url && !seen.has(url)) seen.set(url, src + " · " + p.n); }));
   ODDS.forEach(o => { if (!seen.has(o.url)) seen.set(o.url, o.src + " · " + o.n); });
-  document.querySelectorAll(".months a.src, .take a.src").forEach(a => { if (!seen.has(a.href)) seen.set(a.href, a.textContent + " · context"); });
+  document.querySelectorAll("#who a.src, .months a.src, .take a.src").forEach(a => { if (!seen.has(a.href)) seen.set(a.href, a.textContent + " · context"); });
   $("#srcSummary").textContent = "All " + seen.size + " sources";
   $("#sources").append(...[...seen.entries()].sort((a, b) => a[1].localeCompare(b[1])).map(([url, label]) => el("a", { href: url, text: label })));
 })();
