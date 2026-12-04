@@ -143,7 +143,7 @@ uniform vec2 r;uniform float t;uniform vec2 m;uniform float dk;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}
 float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<3;i++){s+=a*n(p);p=p*2.03+vec2(7.3,1.7);a*=.5;}return s;}
-vec3 pal(float x){vec3 a=vec3(.10,.80,.72),d=vec3(.24,.55,.98),b=vec3(.52,.38,.97),c=vec3(1.,.50,.24);
+vec3 pal(float x){vec3 a=vec3(.10,.70,.63),d=vec3(.60,.48,.96),b=vec3(1.,.66,.20),c=vec3(.96,.48,.08);
 vec3 k=mix(a,d,smoothstep(.0,.3,x));k=mix(k,b,smoothstep(.26,.56,x));return mix(k,c,smoothstep(.56,.96,x));}
 void main(){vec2 uv=gl_FragCoord.xy/r;float x=uv.x*r.x/r.y;float tt=t*.06;vec3 acc=vec3(0.);float al=0.;
 for(int i=0;i<4;i++){float fi=float(i);float ph=fi*1.9;
