@@ -16,4 +16,10 @@ with sync_playwright() as p:
     for i in range(1, 8):
         page.locator(f"#s{i}").screenshot(path=str(here / f"AI-risk-thread-{i}.png"))
         print("wrote", f"AI-risk-thread-{i}.png")
+    page = browser.new_page(viewport={"width": 1200, "height": 630})
+    page.goto((here / "og.html").as_uri())
+    page.evaluate("async () => { await document.fonts.ready }")
+    page.wait_for_timeout(200)
+    page.locator("#og").screenshot(path=str(here / "og.png"))
+    print("wrote og.png (link preview)")
     browser.close()

@@ -65,7 +65,7 @@ const yearOf = when => {
     if (!list.length) return;
     const names = el("div", { class: "names" });
     list.forEach(p => {
-      const b = stanceVar(el("button", { class: "pt", type: "button", "aria-pressed": "false", "aria-label": p.n + ". " + p.one }, [el("span", { class: "dot " + p.s }), lastName(p)]), p.s);
+      const b = stanceVar(el("button", { class: "pt", type: "button", "aria-pressed": "false", "aria-label": p.n + ". " + p.one }, [face(p, "face xs"), lastName(p)]), p.s);
       names.append(b); pts.push(b);
     });
     const num = el("b", { text: reduceMotion ? String(list.length) : "0", "data-n": String(list.length) });
@@ -230,7 +230,7 @@ gl_FragColor=vec4(col*a,a);}`;
     bar.style.setProperty("--i", i);
     if (!single) bar.style.width = "calc(" + (o.hi - o.lo) + "% + 14px)";
     const row = el("li", { class: "odds-row", tabindex: "0", "aria-label": o.n + ": " + o.v + ". " + o.m + "." }, [
-      el("div", { class: "odds-who" }, [el("strong", { text: o.n }), el("span", null, [o.m + ". ", link(o.src, o.url)])]),
+      (() => { const p = PEOPLE.find(q => q.n === o.n); return el("div", { class: "odds-person" }, [p ? face(p, "face sm") : null, el("div", { class: "odds-who" }, [el("strong", { text: o.n }), el("span", null, [o.m + ". ", link(o.src, o.url)])])]); })(),
       el("div", { class: "track" }, bar), el("div", { class: "odds-val", text: o.v })
     ]);
     const track = $(".track", row);
@@ -328,15 +328,11 @@ function card(p) {
     );
     return c;
   }
-  const [glyph, tlabel] = TREND[p.tr];
-  const slow = { yes: "Slow down: yes", open: "Slow down: open to it", no: "Slow down: no", none: "Slow down: unclear" }[p.sd];
   c.append(
     el("div", { class: "card-head" }, [face(p, "avatar"), el("div", null, [el("h4", { text: p.n }), el("div", { class: "role", text: p.sr })])]),
     el("p", { class: "one", text: p.one }),
     el("div", { class: "tags" }, [
       el("span", { class: "pill" }, [el("span", { class: "dot " + p.s }), STANCE_ONE[p.s]]),
-      el("span", { class: "pill quiet", text: glyph + " " + tlabel }),
-      el("span", { class: "pill quiet", text: slow }),
       el("span", { class: "pill quiet", text: p.ob ? "Odds: " + p.ob : "No odds given" }),
       citeTag
     ]),

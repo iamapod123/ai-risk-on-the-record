@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Link preview image</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Saira+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #0a0908; --ink: #f6f2ec; --ink2: #d8d0c4; --muted: #a49b8e; --line: #2d2925;
+    --warn: #ff9416; --skeptic: #19b3a0; --other: #9a7cf5; --display: "Saira Condensed", "Inter", sans-serif; }
+  body { margin: 0; background: #000; font-family: "Inter", system-ui, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+  #og { width: 1200px; height: 630px; box-sizing: border-box; padding: 58px 66px 52px; display: grid; grid-template-columns: 1fr 430px; gap: 48px; position: relative; overflow: hidden;
+    background: radial-gradient(90% 80% at 100% 0%, #4a2706 0%, rgba(74, 39, 6, 0) 60%), radial-gradient(70% 60% at 0% 0%, #10302c 0%, rgba(16, 48, 44, 0) 55%), var(--bg); }
+  .left { display: flex; flex-direction: column; }
+  .top { display: flex; align-items: center; gap: 10px; font-weight: 650; font-size: 22px; color: var(--ink2); }
+  .logo { display: flex; gap: 5px; } .logo i { width: 11px; height: 11px; border-radius: 50%; display: block; }
+  h1 { font-family: var(--display); font-weight: 800; font-size: 96px; line-height: .9; letter-spacing: -0.01em; margin: 34px 0 0; }
+  h1 .a { color: var(--warn); display: block; }
+  .url { margin-top: auto; font-size: 24px; font-weight: 650; color: var(--ink2); }
+  .right { display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+  .big { font-family: var(--display); font-weight: 800; font-size: 150px; line-height: .8; color: var(--warn); }
+  .big small { font-size: 64px; color: var(--ink2); }
+  .say { font-size: 30px; font-weight: 650; line-height: 1.2; letter-spacing: -0.01em; }
+  .bar { display: flex; height: 18px; border-radius: 9px; overflow: hidden; gap: 3px; margin-top: 8px; }
+  .bar i { display: block; height: 100%; }
+  .key { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 19px; color: var(--ink2); }
+  .key span { display: inline-flex; align-items: center; gap: 8px; }
+  .key b { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+  .note { font-size: 19px; color: var(--muted); line-height: 1.35; }
+</style>
+</head>
+<body>
+<div id="og"></div>
+<script src="../data.js"></script>
+<script>
+const NUM = ["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen"];
+const n = s => PEOPLE.filter(p => p.s === s).length, N = PEOPLE.length;
+const order = [["warn", "Warn of serious risk"], ["other", "See it differently"], ["skeptic", "Say the fear is overblown"]].filter(([s]) => n(s));
+const top9 = CITED.filter(c => c.rank <= 9), ai = top9.filter(c => c.field === "AI").length;
+document.getElementById("og").innerHTML = `
+  <div class="left">
+    <div class="top"><span class="logo"><i style="background:var(--skeptic)"></i><i style="background:var(--other)"></i><i style="background:var(--warn)"></i></span>AI risk, on the record</div>
+    <h1><span class="a">Will AI end us?</span>Ask the people building it.</h1>
+    <div class="url">michaelbraden.ca/ai-risk-on-the-record</div>
+  </div>
+  <div class="right">
+    <div class="big">${n("warn")}<small> of ${N}</small></div>
+    <div class="say">AI lab leaders and top AI scientists warn of serious risk</div>
+    <div class="bar">${order.map(([s]) => `<i style="flex:${n(s)};background:var(--${s})"></i>`).join("")}</div>
+    <div class="key">${order.map(([s, l]) => `<span><b style="background:var(--${s})"></b>${n(s)} ${(n(s) === 1 ? STANCE_ONE[s] : l).toLowerCase()}</span>`).join("")}</div>
+    <div class="note">${NUM[ai][0].toUpperCase() + NUM[ai].slice(1)} of the ${NUM[top9.length]} most-cited scientists alive work in AI. Every statement linked to its source.</div>
+  </div>`;
+</script>
+</body>
+</html>
