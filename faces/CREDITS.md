@@ -14,5 +14,8 @@ The page credits only photographs that appear on it. Other files in this folder 
 | Yoshua Bengio | yb.jpg | Xuthoria | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:ICLR_2025_-_Yoshua_Bengio_02.jpg |
 | Yann LeCun | yl.jpg | Jérémy Barande | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Laura_Chaubard_%26_Yann_Le_Cun_-_2024_(53814052697)_(cropped).jpg |
 | Ilya Sutskever | is.jpg | Steve Jurvetson | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Naveen_Rao_and_Ilya_Sutskever_Stanford_2014.jpg |
+| Mark Zuckerberg | mz.jpg | The White House | Public domain | https://commons.wikimedia.org/wiki/File:P20260929DT-1655_(55561811540)_(cropped_2).jpg |
+| Zhang Peng | zp.jpg | Bund Summit | Used with credit; not a free licence | http://en.bundsummit.org/site/Speakers/24 |
+| Arthur Mensch | am.jpg | Jan2342342423 | CC0 | https://commons.wikimedia.org/wiki/File:Arthur_Mensch.png |
 
 Upstream pages, where the Commons file names one: Dario Amodei, https://www.flickr.com/photos/49707497@N06/52922227897/ ; Sam Altman, https://www.kantei.go.jp/jp/103/actions/202502/03menkai.html ; Elon Musk, https://www.flickr.com/photos/gageskidmore/54820081119/ ; Ilya Sutskever, https://www.flickr.com/photos/jurvetson/15105407149/ .

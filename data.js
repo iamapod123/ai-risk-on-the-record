@@ -3,7 +3,7 @@ const STANCE = { warn: "Warn of serious risk", other: "See it differently", skep
 const STANCE_ONE = { warn: "Warns of serious risk", other: "Sees it differently", skeptic: "Says the fear is overblown", quiet: "No public statement found" };
 
 /* Photos: add a file to faces/ and list it here, e.g. da: "faces/da.jpg". Anyone not listed shows initials. */
-const PHOTOS = { da: "faces/da.jpg", sa: "faces/sa.jpg", dh: "faces/dh.jpg", sl: "faces/sl.jpg", sp: "faces/sp.jpg", em: "faces/em.jpg", ms: "faces/ms.jpg", sn: "faces/sn.jpg", gh: "faces/gh.jpg", yb: "faces/yb.jpg", yl: "faces/yl.jpg", is: "faces/is.jpg", kh: "faces/kh.jpg", rg: "faces/rg.jpg", rt: "faces/rt.jpg", az: "faces/az.jpg", ql: "faces/ql.jpg", th: "faces/th.jpg" };
+const PHOTOS = { da: "faces/da.jpg", sa: "faces/sa.jpg", dh: "faces/dh.jpg", sl: "faces/sl.jpg", sp: "faces/sp.jpg", em: "faces/em.jpg", mz: "faces/mz.jpg", zp: "faces/zp.jpg", am: "faces/am.jpg", ms: "faces/ms.jpg", sn: "faces/sn.jpg", gh: "faces/gh.jpg", yb: "faces/yb.jpg", yl: "faces/yl.jpg", is: "faces/is.jpg", kh: "faces/kh.jpg", rg: "faces/rg.jpg", rt: "faces/rt.jpg", az: "faces/az.jpg", ql: "faces/ql.jpg", th: "faces/th.jpg" };
 const TREND = {
   up: ["↗", "More worried"], steady: ["→", "Steady"], swing: ["↔", "Back and forth"],
   down: ["↘", "More hopeful"], unknown: ["·", "Too little to tell"]
