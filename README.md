@@ -26,6 +26,8 @@ const PHOTOS = { yb: "faces/yb.jpg", gh: "faces/gh.jpg" };
 
 Use only photos you have the right to publish, such as ones with an open licence or supplied by the person's office. Ids are in `data.js`.
 
+People in the most-cited chart who are not profiled use the `pic` id in `CITED`: `aj` Ahmedin Jemal, `cm` Christopher Murray, `rr` Richard M. Ryan, `ji` John Ioannidis, `mo` Ali Mokdad, `gg` Gordon Guyatt (He and Girshick already use `kh` and `rg`). Add each photo's credit to `faces/CREDITS.md` and to the photo credits on the page.
+
 ## How to read it
 
 The groups, one-line positions and tallies are a reading of the public record. None of these people described themselves this way. Most 2026 items link to news coverage of an interview or essay, so wording may differ from the original. Check the linked source before quoting anyone.

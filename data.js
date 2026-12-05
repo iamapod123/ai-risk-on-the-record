@@ -192,16 +192,17 @@ const NONUM = [
 
 /* The most-cited scientists alive, all fields, by career Google Scholar citations.
    AD Scientific Index world citation ranking, read 4 December 2026. The index shows no entry at rank 10. */
+/* pic: the file name in faces/ for people not profiled, e.g. pic: "aj" -> PHOTOS.aj = "faces/aj.jpg". */
 const CITED = [
   { rank: 1, n: "Yoshua Bengio", field: "AI", detail: "Deep learning", cites: 1129859, id: "yb" },
   { rank: 2, n: "Geoffrey Hinton", field: "AI", detail: "Neural networks", cites: 1117924, id: "gh" },
-  { rank: 3, n: "Ahmedin Jemal", field: "Cancer epidemiology", cites: 1040760 },
-  { rank: 4, n: "Kaiming He", field: "AI", detail: "Computer vision", cites: 905993, s: "quiet" },
+  { rank: 3, n: "Ahmedin Jemal", field: "Cancer epidemiology", cites: 1040760, pic: "aj" },
+  { rank: 4, n: "Kaiming He", field: "AI", detail: "Computer vision", cites: 905993, s: "quiet", pic: "kh" },
   { rank: 5, n: "Ilya Sutskever", field: "AI", detail: "Deep learning", cites: 887739, id: "is" },
-  { rank: 6, n: "Christopher Murray", field: "Global health", cites: 867894 },
-  { rank: 7, n: "Richard M. Ryan", field: "Psychology", cites: 826093 },
-  { rank: 8, n: "John Ioannidis", field: "Medical statistics", cites: 771897 },
-  { rank: 9, n: "Ross Girshick", field: "AI", detail: "Computer vision", cites: 760443, s: "quiet" },
-  { rank: 11, n: "Ali Mokdad", field: "Epidemiology", cites: 724585 },
-  { rank: 12, n: "Gordon Guyatt", field: "Evidence-based medicine", cites: 718850 }
+  { rank: 6, n: "Christopher Murray", field: "Global health", cites: 867894, pic: "cm" },
+  { rank: 7, n: "Richard M. Ryan", field: "Psychology", cites: 826093, pic: "rr" },
+  { rank: 8, n: "John Ioannidis", field: "Medical statistics", cites: 771897, pic: "ji" },
+  { rank: 9, n: "Ross Girshick", field: "AI", detail: "Computer vision", cites: 760443, s: "quiet", pic: "rg" },
+  { rank: 11, n: "Ali Mokdad", field: "Epidemiology", cites: 724585, pic: "mo" },
+  { rank: 12, n: "Gordon Guyatt", field: "Evidence-based medicine", cites: 718850, pic: "gg" }
 ];

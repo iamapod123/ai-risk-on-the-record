@@ -381,8 +381,8 @@ addEventListener("hashchange", () => {
     if (ai) stanceVar(bar, s);
     bar.style.width = (c.cites / max * 100).toFixed(1) + "%";
     const status = ai ? el("small", null, [el("span", { class: "dot " + s }), STANCE_ONE[s] || ""]) : el("small", { text: "Not in AI" });
-    const photoId = (p && p.id) || ({ "Kaiming He": "kh", "Ross Girshick": "rg", "Andrew Zisserman": "az", "Quoc Le": "ql" })[c.n];
-    const pic = (photoId && PHOTOS[photoId]) ? face(p || { id: photoId, i: "", s: s }, "face sm") : stanceVar(el("span", { class: "face sm" + (ai ? "" : " plain"), "aria-hidden": "true", text: c.n.split(" ").map(w => w[0]).filter(ch => /[A-Z]/.test(ch)).slice(0, 2).join("") }), ai ? s : "line");
+    const photoId = (p && p.id) || c.pic;
+    const pic = (photoId && PHOTOS[photoId]) ? face(p || { id: photoId, n: c.n, i: c.n.split(" ").filter(w => !w.endsWith(".")).map(w => w[0]).slice(0, 2).join(""), s: s }, "face sm") : stanceVar(el("span", { class: "face sm" + (ai ? "" : " plain"), "aria-hidden": "true", text: c.n.split(" ").map(w => w[0]).filter(ch => /[A-Z]/.test(ch)).slice(0, 2).join("") }), ai ? s : "line");
     const name = el("span", null, [el("span", { class: "cite-name" }, [el("b", { text: c.n }), el("span", { class: "cite-field" + (ai ? " ai" : ""), text: ai ? "AI: " + c.detail.toLowerCase() : c.field })]), status]);
     return el("li", { class: ai ? "is-ai" : "" }, [
       el("span", { class: "cite-rank", text: String(c.rank) }),
