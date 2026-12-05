@@ -383,7 +383,9 @@ addEventListener("hashchange", () => {
     const status = ai ? el("small", null, [el("span", { class: "dot " + s }), STANCE_ONE[s] || ""]) : el("small", { text: "Not in AI" });
     const photoId = (p && p.id) || c.pic;
     const pic = (photoId && PHOTOS[photoId]) ? face(p || { id: photoId, n: c.n, i: c.n.split(" ").filter(w => !w.endsWith(".")).map(w => w[0]).slice(0, 2).join(""), s: s }, "face sm") : stanceVar(el("span", { class: "face sm" + (ai ? "" : " plain"), "aria-hidden": "true", text: c.n.split(" ").map(w => w[0]).filter(ch => /[A-Z]/.test(ch)).slice(0, 2).join("") }), ai ? s : "line");
-    const name = el("span", null, [el("span", { class: "cite-name" }, [el("b", { text: c.n }), el("span", { class: "cite-field" + (ai ? " ai" : ""), text: ai ? "AI: " + c.detail.toLowerCase() : c.field })]), status]);
+    const odd = ODDS.find(o => o.n === c.n);
+    const oddEl = odd ? el("a", { class: "cite-odds", href: "#odds", title: odd.m + " (" + odd.src + ")", "aria-label": odd.v + " chance: " + odd.m.toLowerCase(), text: odd.v }) : null;
+    const name = el("span", null, [el("span", { class: "cite-name" }, [el("b", { text: c.n }), oddEl, el("span", { class: "cite-field" + (ai ? " ai" : ""), text: ai ? "AI: " + c.detail.toLowerCase() : c.field })]), status]);
     return el("li", { class: ai ? "is-ai" : "" }, [
       el("span", { class: "cite-rank", text: String(c.rank) }),
       p ? el("a", { class: "cite-who", href: "#p-" + p.id }, [pic, name]) : el("span", { class: "cite-who" }, [pic, name]),

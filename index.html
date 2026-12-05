@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Saira+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=38">
+<link rel="stylesheet" href="styles.css?v=39">
 </head>
 <body>
 
@@ -112,7 +112,7 @@
     </div>
     <div class="panel" data-rv>
       <ol class="cites" id="citeChart"></ol>
-      <p class="chart-note">Career citations on Google Scholar, as ranked across all fields by the AD Scientific Index on 4 December 2026. The index shows no one at rank 10, so the tenth person is listed at No. 11. <a class="src" href="https://www.adscientificindex.com/citation-ranking/">See the ranking</a></p>
+      <p class="chart-note">Career citations on Google Scholar, as ranked across all fields by the AD Scientific Index on 4 December 2026. The index shows no one at rank 10, so the tenth person is listed at No. 11. A percentage beside a name is the chance that person has given of AI ending humanity; <a href="#odds">see the numbers</a>. <a class="src" href="https://www.adscientificindex.com/citation-ranking/">See the ranking</a></p>
     </div>
   </div>
 </section>
@@ -183,7 +183,7 @@
 <script>
 /* Keep open tabs current: if a newer version has been published, load it. */
 (function () {
-  var V = "38";
+  var V = "39";
   if (window.top !== window) return;
   function check() {
     fetch("version.txt?" + Date.now(), { cache: "no-store" })
@@ -199,7 +199,7 @@
   check();
 })();
 </script>
-<script src="data.js?v=38"></script>
-<script src="app.js?v=38"></script>
+<script src="data.js?v=39"></script>
+<script src="app.js?v=39"></script>
 </body>
 </html>
