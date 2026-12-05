@@ -2,7 +2,7 @@
 
 Each file in this folder is a square crop, resized to 400×400 JPEG. Cropping and resizing is a change from the original. Where a photograph has a Creative Commons licence, that licence is named below. Crops of CC BY-SA photographs are available under the same licence.
 
-The page credits only photographs that appear on it. Other files in this folder are kept and are not shown. Shane Legg, Sundar Pichai, Mustafa Suleyman, Satya Nadella, Kaiming He, Ross Girshick, Andrew Zisserman, Quoc Le, Robert Tibshirani and Trevor Hastie are not on the page.
+The page credits the photographs that appear on it, and Gordon Guyatt, whose file is ready for the chart slot. The chart shows ten rows and does not include him yet. Other files in this folder are kept and are not shown. Shane Legg, Sundar Pichai, Mustafa Suleyman, Satya Nadella, Kaiming He, Ross Girshick, Andrew Zisserman, Quoc Le, Robert Tibshirani and Trevor Hastie are not on the page.
 
 | Person | File | Author | Licence | Source |
 | --- | --- | --- | --- | --- |
@@ -17,5 +17,11 @@ The page credits only photographs that appear on it. Other files in this folder 
 | Mark Zuckerberg | mz.jpg | The White House | Public domain | https://commons.wikimedia.org/wiki/File:P20260929DT-1655_(55561811540)_(cropped_2).jpg |
 | Zhang Peng | zp.jpg | Bund Summit | Used with credit; not a free licence | http://en.bundsummit.org/site/Speakers/24 |
 | Arthur Mensch | am.jpg | Jan2342342423 | CC0 | https://commons.wikimedia.org/wiki/File:Arthur_Mensch.png |
+| Ahmedin Jemal | aj.jpg | American Cancer Society | Used with credit; not a free licence | https://www.cancer.org/research/acs-researchers/ahmedin-jemal-bio.html |
+| Christopher Murray | cm.jpg | Bluerasberry | Public domain | https://commons.wikimedia.org/wiki/File:Christopher_Murray.jpg |
+| Richard M. Ryan | rr.jpg | Center for Self-Determination Theory | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Richard-ryan-600x400_acu_RT_HiRes.png |
+| John Ioannidis | ji.jpg | PLOS Video Channel | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:John_Ioannidis_2015_00.21_(crop).jpg |
+| Ali Mokdad | mo.jpg | Institute for Health Metrics and Evaluation | Used with credit; not a free licence | https://www.healthdata.org/about/people/ali-mokdad |
+| Gordon Guyatt | gg.jpg | AyresJMA | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gordon_Guyatt.jpg |
 
 Upstream pages, where the Commons file names one: Dario Amodei, https://www.flickr.com/photos/49707497@N06/52922227897/ ; Sam Altman, https://www.kantei.go.jp/jp/103/actions/202502/03menkai.html ; Elon Musk, https://www.flickr.com/photos/gageskidmore/54820081119/ ; Ilya Sutskever, https://www.flickr.com/photos/jurvetson/15105407149/ .
