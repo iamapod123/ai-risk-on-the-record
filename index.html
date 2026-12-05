@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Saira+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=35">
+<link rel="stylesheet" href="styles.css?v=36">
 </head>
 <body>
 
@@ -29,6 +29,7 @@
     <a class="brand" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>AI risk, on the record</a>
     <nav class="nav-links" aria-label="Sections">
       <a href="#who">Who and why</a>
+      <a href="#cited">Most cited</a>
       <a href="#odds">The split</a>
       <a href="#people">Each person</a>
       <a href="#notes">Notes</a>
@@ -97,13 +98,26 @@
         <h3 class="q">Most-cited AI scientists who have spoken</h3>
         <p class="rule-text">Every AI researcher among the 50 most-cited scientists alive who has said something in public about the risk. Four have. He, Girshick and Zisserman have not, so they are not profiled.</p>
         <div class="whos" id="whoScientists"></div>
-        <p class="rule-note">Bengio and Hinton are the two most-cited living scientists in any field, and both warn it could cause human extinction. Of the nine most-cited, five work in AI and three of those five warn. <a class="src" href="https://mila.quebec/en/news/ai-researcher-yoshua-bengio-becomes-first-living-scientist-to-reach-1-million-citations-on">Mila</a> <a class="src" href="https://eu.36kr.com/en/p/3641456692645509">36Kr</a> <a class="src" href="https://www.adscientificindex.com/citation-ranking/">AD Scientific Index</a>, 4 December 2026.</p>
+        <p class="rule-note">Bengio and Hinton are the two most-cited living scientists in any field, and both warn it could cause human extinction. Of the ten most-cited, five work in AI and three of those five warn. <a href="#cited">See the top ten</a>. <a class="src" href="https://mila.quebec/en/news/ai-researcher-yoshua-bengio-becomes-first-living-scientist-to-reach-1-million-citations-on">Mila</a> <a class="src" href="https://eu.36kr.com/en/p/3641456692645509">36Kr</a> <a class="src" href="https://www.adscientificindex.com/citation-ranking/">AD Scientific Index</a>, 4 December 2026.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="band alt" id="odds">
+<section class="band alt" id="cited">
+  <div class="wrap">
+    <div class="head" data-rv>
+      <h2>The 10 most-cited scientists alive today</h2>
+      <p>Across every field of science, five of the ten most-cited living scientists work in AI. Three of those five warn that it could end us.</p>
+    </div>
+    <div class="panel" data-rv>
+      <ol class="cites" id="citeChart"></ol>
+      <p class="chart-note">Career citations on Google Scholar, as ranked across all fields by the AD Scientific Index on 4 December 2026. The index shows no one at rank 10, so the tenth person is listed at No. 11. <a class="src" href="https://www.adscientificindex.com/citation-ranking/">See the ranking</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="odds">
   <div class="wrap">
     <div class="head" data-rv>
       <h2>Where they split</h2>
@@ -126,7 +140,7 @@
   </div>
 </section>
 
-<section class="band" id="people">
+<section class="band alt" id="people">
   <div class="wrap">
     <div class="head" data-rv>
       <h2>Each person, then and now</h2>
@@ -169,7 +183,7 @@
 <script>
 /* Keep open tabs current: if a newer version has been published, load it. */
 (function () {
-  var V = "35";
+  var V = "36";
   if (window.top !== window) return;
   function check() {
     fetch("version.txt?" + Date.now(), { cache: "no-store" })
@@ -185,7 +199,7 @@
   check();
 })();
 </script>
-<script src="data.js?v=35"></script>
-<script src="app.js?v=35"></script>
+<script src="data.js?v=36"></script>
+<script src="app.js?v=36"></script>
 </body>
 </html>

@@ -371,6 +371,28 @@ addEventListener("hashchange", () => {
   if (t && t.classList.contains("card") && t.hidden) { applyFilter("all"); t.scrollIntoView(); }
 });
 
+/* ---------- The most-cited scientists alive, all fields: AI researchers coloured by where they stand ---------- */
+(function citeChart() {
+  const max = CITED[0].cites;
+  $("#citeChart").append(...CITED.slice(0, 10).map(c => {
+    const p = c.id && PEOPLE.find(q => q.id === c.id), s = p ? p.s : (c.s || "none");
+    const ai = c.field === "AI";
+    const bar = el("span", { class: "cite-bar" + (ai ? "" : " other-field") });
+    if (ai) stanceVar(bar, s);
+    bar.style.width = (c.cites / max * 100).toFixed(1) + "%";
+    const status = ai ? el("small", null, [el("span", { class: "dot " + s }), STANCE_ONE[s] || ""]) : el("small", { text: "Not in AI" });
+    const photoId = (p && p.id) || ({ "Kaiming He": "kh", "Ross Girshick": "rg", "Andrew Zisserman": "az", "Quoc Le": "ql" })[c.n];
+    const pic = (photoId && PHOTOS[photoId]) ? face(p || { id: photoId, i: "", s: s }, "face sm") : stanceVar(el("span", { class: "face sm" + (ai ? "" : " plain"), "aria-hidden": "true", text: c.n.split(" ").map(w => w[0]).filter(ch => /[A-Z]/.test(ch)).slice(0, 2).join("") }), ai ? s : "line");
+    const name = el("span", null, [el("span", { class: "cite-name" }, [el("b", { text: c.n }), el("span", { class: "cite-field" + (ai ? " ai" : ""), text: ai ? "AI: " + c.detail.toLowerCase() : c.field })]), status]);
+    return el("li", { class: ai ? "is-ai" : "" }, [
+      el("span", { class: "cite-rank", text: String(c.rank) }),
+      p ? el("a", { class: "cite-who", href: "#p-" + p.id }, [pic, name]) : el("span", { class: "cite-who" }, [pic, name]),
+      el("span", { class: "cite-track" }, bar),
+      el("span", { class: "cite-n", text: (c.cites / 1e6 >= 1 ? (c.cites / 1e6).toFixed(2) + "M" : Math.round(c.cites / 1000) + "K") })
+    ]);
+  }));
+})();
+
 /* ---------- Sources ---------- */
 (function sources() {
   const seen = new Map();
