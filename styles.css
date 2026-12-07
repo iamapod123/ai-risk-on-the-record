@@ -506,3 +506,35 @@ footer a { color: var(--muted); }
 
 .cite-odds { font-weight: 750; font-size: 0.98rem; font-variant-numeric: tabular-nums; line-height: 1; color: var(--accent); text-decoration: none; }
 .cite-odds:hover { color: var(--brand, var(--warn)); }
+
+
+/* ---- michaelbraden.ca tools: shared theme (same in every tool) ---- */
+:root{--mb-bg:light-dark(#fbfbfd,#000);--mb-bg2:light-dark(#f5f5f7,#0d0d0e);--mb-ink:light-dark(#1d1d1f,#f5f5f7);--mb-ink2:light-dark(#424245,#d2d2d7);--mb-mut:light-dark(#6e6e73,#a1a1a6);--mb-card:light-dark(#fff,#1c1c1e);--mb-card2:light-dark(#fff,#161617);--mb-fill:light-dark(#f2f2f5,#2c2c2e);--mb-line:light-dark(#e3e3e8,#2c2c2e);--mb-line2:light-dark(#d2d2d7,#3a3a3c);--mb-acc:light-dark(#0071e3,#2997ff);--mb-grad:linear-gradient(92deg,light-dark(#e0352b,#ff5a4f),light-dark(#8e44c9,#c77dff) 55%,light-dark(#0071e3,#2997ff));--mb-font:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;--mb-display:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,system-ui,sans-serif}
+:root:root:root{color-scheme:light dark}
+:root:root:root[data-theme=light]{color-scheme:light}
+:root:root:root[data-theme=dark]{color-scheme:dark}
+.mb-r{display:inline-flex;align-items:center;gap:6px;margin-left:auto;flex:none}
+.mb-home{font:500 14px/1 var(--mb-font);color:var(--mb-ink2)!important;white-space:nowrap;text-decoration:none!important;padding:8px 6px;letter-spacing:-.01em}
+.mb-home:hover{color:var(--mb-ink)!important}
+.mb-s{display:none}
+.mb-tg{border:0;background:transparent;width:32px;height:32px;border-radius:999px;display:inline-grid;place-items:center;cursor:pointer;color:var(--mb-ink2);padding:0;flex:none}
+.mb-tg:hover{background:var(--mb-fill)}
+@media (max-width:640px){.mb-l{display:none}.mb-s{display:inline}}
+
+/* map this tool onto the shared theme */
+:root:root:root{--bg:var(--mb-bg);--band:light-dark(#fff,#0d0d0e);--surface:var(--mb-card);--ink:var(--mb-ink);--ink2:var(--mb-ink2);--muted:var(--mb-mut);--slate:var(--mb-mut);--line:var(--mb-line);--brand:var(--mb-acc);--accent:var(--mb-acc);
+ --display:var(--mb-display);--sans:var(--mb-font);
+ --sh1:0 0 0 1px var(--mb-line),0 1px 2px rgba(0,0,0,.04);--sh2:0 0 0 1px var(--mb-line),0 24px 60px -30px rgba(0,0,0,.22);--glow:0 10px 24px -12px rgba(0,0,0,.35)}
+.nav .wrap{min-height:52px}
+.nav-links{margin-left:auto}
+.hero h1,.head h2,.statement p,.hq blockquote,.group-title h3,.q{font-family:var(--mb-display)}
+.hero h1{font-weight:700;font-size:clamp(2.8rem,7.2vw,5.8rem);line-height:1.02;letter-spacing:-.045em}
+.hero h1 .a{background:var(--mb-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.head h2{font-weight:700;font-size:clamp(2.1rem,4.4vw,3.4rem);line-height:1.06;letter-spacing:-.04em}
+.statement p{font-weight:700;font-size:clamp(1.6rem,3.4vw,2.5rem);line-height:1.12;letter-spacing:-.035em}
+.hq blockquote{font-weight:700;font-size:clamp(2rem,4.6vw,3.4rem);line-height:1.06;letter-spacing:-.04em}
+.group-title h3,.q{font-weight:700;letter-spacing:-.03em}
+.rule-n{font-family:var(--mb-display);font-weight:700;letter-spacing:-.04em;color:var(--mb-acc)}
+.btn.primary:hover,.badge b{color:#fff}
+::selection{background:color-mix(in srgb,var(--mb-acc) 30%,transparent);color:inherit}
+@media (max-width:640px){.nav-links{display:none}}

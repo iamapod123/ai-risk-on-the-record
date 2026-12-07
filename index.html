@@ -19,8 +19,9 @@
 <meta name="twitter:image" content="https://michaelbraden.ca/ai-risk-on-the-record/social/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Saira+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=40">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("iamapod-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="styles.css?v=41">
 </head>
 <body>
 
@@ -34,6 +35,7 @@
       <a href="#people">Each person</a>
       <a href="#notes">Notes</a>
     </nav>
+    <span class="mb-r"><a class="mb-home" href="https://michaelbraden.ca/"><span class="mb-l">michaelbraden.ca</span><span class="mb-s">Home</span></a><button class="mb-tg" type="button" aria-label="Switch light or dark mode" onclick="mbToggle()"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button></span>
   </div>
   <span class="progress" id="progress" aria-hidden="true"></span>
 </header>
@@ -201,5 +203,6 @@
 </script>
 <script src="data.js?v=40"></script>
 <script src="app.js?v=40"></script>
+<script>function mbToggle(){var r=document.documentElement,c=r.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),n=c==="dark"?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("iamapod-theme",n)}catch(e){}try{window.dispatchEvent(new Event("mbtheme"))}catch(e){}}</script>
 </body>
 </html>
