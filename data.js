@@ -32,30 +32,34 @@ const PEOPLE = [
   { id: "da", n: "Dario Amodei", i: "DA", g: "leader", s: "warn", rank: 5, sr: "Anthropic CEO",
     r: "CEO of Anthropic since 2021. Earlier at Google Brain and OpenAI.",
     one: "A real chance of catastrophe. Labs should slow down while safety catches up.",
-    o: "10–25% chance of catastrophe", ob: "10–25%", tr: "up", sd: "yes", sdn: "Yes. Asked labs to slow in September 2026.",
+    o: "10–25% chance of catastrophe", ob: "10–25%", tr: "up", sd: "yes", sdn: "Yes. Asked labs to slow in September 2026 and delayed his own next model in November.",
     t: [
       ["2016", "Lead author of “Concrete Problems in AI Safety”. It argues safety can be studied without invoking extreme superintelligence scenarios.", "arXiv", "https://arxiv.org/abs/1606.06565"],
       ["2016", "On a podcast, says he is glad someone studies extreme scenarios but prefers problems he can test on today’s systems.", "Future of Life Institute", "https://futureoflife.org/2016/08/31/transcript-concrete-problems-ai-safety-dario-amodei-seth-baum/"],
       ["2017", "Sees no reason in principle AGI couldn’t destroy humanity. Rejects the idea that this is the default outcome and calls it a “tail risk”.", "80,000 Hours", "https://80000hours.org/podcast/episodes/the-world-needs-ai-researchers-heres-how-to-become-one/"],
       ["2023", "Signs the one-line statement that extinction risk from AI should be a global priority.", "AP", U.ctv],
       ["2025", "Says there is a 25% chance things go “really, really badly”.", "TechRadar", "https://www.techradar.com/ai-platforms-assistants/claude/anthropics-ceo-gives-a-25-percent-chance-things-go-really-really-badly-with-ai"],
-      ["Sep 2026", "Publishes an essay asking labs to deliberately slow model progress while safeguards catch up.", "NBC News", U.nbc]
+      ["Sep 2026", "Publishes an essay asking labs to deliberately slow model progress while safeguards catch up.", "NBC News", U.nbc],
+      ["Nov 2026", "Delays training of Anthropic’s next model by at least six weeks for security and safety work, and asks Congress for laws to slow the frontier.", "TechCrunch", "https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/"],
+      ["Dec 2026", "Says he would back a global, verifiable pause if China joined, and that neither Anthropic nor the US should pause alone.", "TechXplore (AFP)", "https://techxplore.com/news/2026-12-anthropic-boss-global-ai-china.html"]
     ],
-    shift: "From a tail risk worth studying to stated odds and a call to slow down." },
+    shift: "From a tail risk worth studying to stated odds, a call to slow down and a delayed model." },
 
   { id: "sa", n: "Sam Altman", i: "SA", g: "leader", s: "warn", rank: 9, sr: "OpenAI CEO",
     r: "CEO of OpenAI since 2019. Earlier, president of Y Combinator.",
     one: "Catastrophic risk is unacceptable. Smaller harms are a price worth paying.",
-    o: "No number. Says a 10% risk would be unacceptable.", ob: "", tr: "swing", sd: "yes", sdn: "Yes in September 2026. Prefers lighter regulation than Anthropic.",
+    o: "No number. Says a 10% risk would be unacceptable.", ob: "", tr: "swing", sd: "yes", sdn: "Yes. Backed pacing in September 2026 and shared limits on superintelligence in November. Prefers lighter regulation than Anthropic.",
     t: [
       ["2015", "Writes that superhuman machine intelligence is probably the greatest threat to humanity’s continued existence.", "Sam Altman’s blog", "https://blog.samaltman.com/machine-intelligence-part-1"],
       ["Jun 2015", "Says on stage at Airbnb’s Open Air conference that AI will most likely lead to the end of the world, but that there will be great companies in the meantime.", "Future of Life Institute", "https://futureoflife.org/recent-news/sam-altman-investing-in-ai-safety-research/"],
       ["2023", "Signs the extinction-risk statement.", "WebProNews", U.webpro],
       ["Jun 2025", "Publishes an essay describing a “gentle singularity”.", "StartupHub", "https://www.startuphub.ai/news/figure-sam-altman-public-position-evolution-2026-06-13"],
       ["Sep 2026", "Tells Fortune a 10% extinction risk this decade would be “unacceptable”. Backs Amodei’s call to pace the frontier.", "Reuters", U.jpost],
-      ["Oct 2026", "Tells Politico the world should accept some bad things for AI’s benefits, and that OpenAI wants lighter regulation than Anthropic. Sets truly catastrophic risks, such as losing control of AI, apart as needing far more caution.", "TechRepublic", "https://www.techrepublic.com/article/news-sam-altman-ai-risk-benefits/"]
+      ["Oct 2026", "Tells Politico the world should accept some bad things for AI’s benefits, and that OpenAI wants lighter regulation than Anthropic. Sets truly catastrophic risks, such as losing control of AI, apart as needing far more caution.", "TechRepublic", "https://www.techrepublic.com/article/news-sam-altman-ai-risk-benefits/"],
+      ["Nov 2026", "Co-signs an OpenAI essay saying the company would rather never build superintelligence than give up human control of the future, and asks every lab to accept shared limits.", "The Next Web", "https://thenextweb.com/news/openai-superintelligence-limits-human-control-altman-brockman"],
+      ["Dec 2026", "Says humanity is “on the eve of the singularity”, and that common limits are needed on how fast and how far AI improves itself.", "Yahoo Tech", "https://tech.yahoo.com/ai/articles/humanity-eve-singularity-altman-predicts-100002582.html"]
     ],
-    shift: "His starkest statements here date from 2015, before he ran OpenAI. His later ones point both ways." },
+    shift: "His starkest statements here date from 2015, before he ran OpenAI. His later ones pointed both ways until late 2026, when he asked for limits on superintelligence." },
 
   { id: "dh", n: "Demis Hassabis", i: "DH", g: "leader", s: "warn", rank: 8, sr: "Google DeepMind CEO",
     r: "CEO of Google DeepMind, which he co-founded in 2010.",
@@ -67,7 +71,8 @@ const PEOPLE = [
       ["2023", "Tells The Guardian he is not in the pessimistic camp, and not in the nothing-to-worry-about camp either.", "AITopics", "https://aitopics.org/doc/news:B4387405"],
       ["2023", "Says AI risk deserves the same seriousness as climate change.", "Futurism", "https://news.yahoo.com/google-ai-boss-says-ai-190021155.html"],
       ["Dec 2025", "Rates his p(doom) as “non-zero” and worth mitigating seriously.", "Axios", "https://www.axios.com/2025/12/05/ai-deepmind-hassabis-gemini"],
-      ["Jul 2026", "Calls for government oversight and, potentially, a mandated pause on frontier research.", "Semafor", "https://www.semafor.com/article/07/14/2026/deepminds-hassabis-calls-for-ai-government-oversight"]
+      ["Jul 2026", "Calls for government oversight and, potentially, a mandated pause on frontier research.", "Semafor", "https://www.semafor.com/article/07/14/2026/deepminds-hassabis-calls-for-ai-government-oversight"],
+      ["Dec 2026", "Tells a Buckingham Palace reception that humans should always be in control, and that AI should be a tool for science rather than a fully autonomous entity.", "BBC, via MyJoyOnline", "https://www.myjoyonline.com/tech-giants-agree-to-10-rules-for-ai-development-after-meeting-with-the-king/"]
     ],
     shift: "Told others to calm down in 2017. Asked for a possible mandated pause in 2026." },
 
@@ -81,7 +86,8 @@ const PEOPLE = [
       ["Jul 2023", "Announces his own AI company, xAI.", "Gizmodo", "https://gizmodo.com/elon-musk-predicts-agi-by-2026-he-predicted-agi-by-2025-last-year-2000701007"],
       ["2024", "Tells the Abundance Summit there is some chance AI ends humanity, and puts it at 10–20%.", "Windows Central", "https://www.windowscentral.com/software-apps/ai-safety-researcher-warns-theres-a-99999999-probability-ai-will-end-humanity-but-elon-musk-conservatively-dwindles-it-down-to-20-and-says-it-should-be-explored-more-despite-inevitable-doom"],
       ["2025", "Tells Joe Rogan there is “only a 20% chance of annihilation”.", "Business Insider", "https://www.aol.com/elon-musk-says-theres-only-001804145.html"],
-      ["Jul 2026", "Tells The Economist humans are unlikely to be in charge within a decade, that he sees no way to stop AI, and that a stop button probably shouldn’t be pressed.", "Decrypt", "https://decrypt.co/374488/elon-musk-humans-lose-control-ai-decade"]
+      ["Jul 2026", "Tells The Economist humans are unlikely to be in charge within a decade, that he sees no way to stop AI, and that a stop button probably shouldn’t be pressed.", "Decrypt", "https://decrypt.co/374488/elon-musk-humans-lose-control-ai-decade"],
+      ["Dec 2026", "Tells Tim Pool “we’re in the Singularity now”, and that good outcomes are likely even if the disruption is uncomfortable.", "Daily Caller", "https://dailycaller.com/2026/12/07/elon-musk-singularity-artificial-intelligence-tim-pool/"]
     ],
     shift: "The fear has stayed the same. What changed is that he now builds AI and argues stopping is impossible." },
 
@@ -142,7 +148,8 @@ const PEOPLE = [
       ["Jun 2025", "Launches the nonprofit LawZero with $30 million to build non-agentic AI that is safe by design.", "The Next Web", U.tnwBengio],
       ["Oct 2025", "Tells The Wall Street Journal that even a 1% chance of extinction is unacceptable.", "Slashdot", U.slash],
       ["Jan 2026", "Says his new research has made him more optimistic “by a big margin”.", "Fortune, via AOL", "https://www.aol.com/finance/ai-godfather-yoshua-bengio-says-050100886.html"],
-      ["2026", "Warns again that machines with their own preservation goals could threaten humanity within a decade.", "The Next Web", U.tnwBengio]
+      ["2026", "Warns again that machines with their own preservation goals could threaten humanity within a decade.", "The Next Web", U.tnwBengio],
+      ["Nov 2026", "Tells CBS News “we’re racing towards huge dangers” and calls for a slowdown in building more capable systems.", "CBS News", "https://www.cbsnews.com/news/ai-yoshua-bengio-warns-dangers-artificial-intelligence/"]
     ],
     shift: "Began warning in 2023. In 2026 he says his research has made him more optimistic, and he still warns." },
 

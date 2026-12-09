@@ -21,7 +21,27 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem("iamapod-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=41">
+<link rel="stylesheet" href="styles.css?v=42">
+<style id="mb-feel">
+/* ---- michaelbraden.ca tools: native feel (same in every tool) ---- */
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+:where(a,button,summary,label,input,select,[role="button"]){touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:where(button,summary,[role="button"],a[class]){transition:scale .34s cubic-bezier(.2,.9,.25,1.3),opacity .2s ease}
+:where(button,summary,[role="button"],a[class]):active{scale:.97;opacity:.8;transition-duration:.08s}
+:where(button,summary,[role="button"]){-webkit-user-select:none;user-select:none}
+:where(h1,h2,h3){text-wrap:balance}
+:focus:not(:focus-visible){outline:none}
+:where(a,button,summary,input,select,textarea,[tabindex]):focus-visible{outline:2px solid var(--accent,#0071e3);outline-offset:2px}
+html.mb-theming,html.mb-theming *,html.mb-theming *::before,html.mb-theming *::after{transition:background-color .4s ease,color .4s ease,border-color .4s ease,fill .4s ease,stroke .4s ease,box-shadow .4s ease!important}
+@media (hover:none) and (pointer:coarse){input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),select,textarea{font-size:16px!important}}
+@supports (interpolate-size:allow-keywords){
+:root{interpolate-size:allow-keywords}
+details::details-content{block-size:0;overflow:clip;opacity:0;transition:block-size .38s cubic-bezier(.2,.9,.25,1),opacity .28s ease,content-visibility .38s allow-discrete}
+details[open]::details-content{block-size:auto;opacity:1}
+}
+@media (prefers-reduced-motion:reduce){:where(button,summary,[role="button"],a[class]){transition:none}html.mb-theming,html.mb-theming *{transition:none!important}details::details-content{transition:none}}
+</style>
 </head>
 <body>
 
@@ -176,7 +196,7 @@
       <details class="acc"><summary>Photo credits</summary><p>Each photograph was cropped to a square. That crop is a change from the original. Crops of share-alike photographs are available under the same licence.<br>Dario Amodei: UK Prime Minister, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Dario_Amodei_in_2023_(cropped).jpg">source</a>.<br>Sam Altman: Office of the Prime Minister of Japan, <a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Meeting_with_Masayoshi_Son_and_Sam_Altman_(February_3,_2025)_(3x4_cropped_on_Altman).jpg">source</a>.<br>Demis Hassabis: John Sears, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Demis_Hassabis,_2024_Nobel_Prize_Laureate_in_Chemistry_7_(cropped).jpg">source</a>.<br>Elon Musk: Gage Skidmore, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Elon_Musk_-_54820081119_(3x4_cropped,_Rule_of_thirds).jpg">source</a>.<br>Geoffrey Hinton: Cmichel67, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Geoffrey_Hinton_in_2026.jpg">source</a>.<br>Yoshua Bengio: Xuthoria, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:ICLR_2025_-_Yoshua_Bengio_02.jpg">source</a>.<br>Yann LeCun: Jérémy Barande, <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Laura_Chaubard_%26_Yann_Le_Cun_-_2024_(53814052697)_(cropped).jpg">source</a>.<br>Ilya Sutskever: Steve Jurvetson, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Naveen_Rao_and_Ilya_Sutskever_Stanford_2014.jpg">source</a>.<br>Mark Zuckerberg: The White House, public domain, <a href="https://commons.wikimedia.org/wiki/File:P20260929DT-1655_(55561811540)_(cropped_2).jpg">source</a>.<br>Zhang Peng: photo from the Bund Summit 2024 speaker page, used with credit, <a href="http://en.bundsummit.org/site/Speakers/24">source</a>.<br>Arthur Mensch: Jan2342342423, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>, <a href="https://commons.wikimedia.org/wiki/File:Arthur_Mensch.png">source</a>.<br>Ahmedin Jemal: photo from the American Cancer Society researcher page, used with credit, <a href="https://www.cancer.org/research/acs-researchers/ahmedin-jemal-bio.html">source</a>.<br>Christopher Murray: Bluerasberry, public domain, <a href="https://commons.wikimedia.org/wiki/File:Christopher_Murray.jpg">source</a>.<br>Richard M. Ryan: Center for Self-Determination Theory, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Richard-ryan-600x400_acu_RT_HiRes.png">source</a>.<br>John Ioannidis: PLOS Video Channel, <a href="https://creativecommons.org/licenses/by/3.0">CC BY 3.0</a>, <a href="https://commons.wikimedia.org/wiki/File:John_Ioannidis_2015_00.21_(crop).jpg">source</a>.<br>Ali Mokdad: photo from the Institute for Health Metrics and Evaluation, used with credit, <a href="https://www.healthdata.org/about/people/ali-mokdad">source</a>.<br>Gordon Guyatt: AyresJMA, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Gordon_Guyatt.jpg">source</a>.</p></details>
       <details class="acc wide"><summary id="srcSummary">All sources</summary><nav class="sources" id="sources" aria-label="All sources"></nav></details>
     </div>
-    <div class="foot-end"><span>Compiled 30 November 2026 and updated 4 December 2026 by Claude, an AI model made by Anthropic, from public statements and news reports. Views change. Check the linked source before quoting anyone.</span><a href="https://github.com/iamapod123/ai-risk-on-the-record">Source on GitHub</a></div>
+    <div class="foot-end"><span>Compiled 30 November 2026 and updated 8 December 2026 by Claude, an AI model made by Anthropic, from public statements and news reports. Views change. Check the linked source before quoting anyone.</span><a href="https://github.com/iamapod123/ai-risk-on-the-record">Source on GitHub</a></div>
   </div>
 </footer>
 
@@ -185,7 +205,7 @@
 <script>
 /* Keep open tabs current: if a newer version has been published, load it. */
 (function () {
-  var V = "40";
+  var V = "42";
   if (window.top !== window) return;
   function check() {
     fetch("version.txt?" + Date.now(), { cache: "no-store" })
@@ -201,8 +221,20 @@
   check();
 })();
 </script>
-<script src="data.js?v=40"></script>
-<script src="app.js?v=40"></script>
+<script src="data.js?v=42"></script>
+<script src="app.js?v=42"></script>
 <script>function mbToggle(){var r=document.documentElement,c=r.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),n=c==="dark"?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("iamapod-theme",n)}catch(e){}try{window.dispatchEvent(new Event("mbtheme"))}catch(e){}}</script>
+<script id="mb-feel-js">
+/* michaelbraden.ca tools: native feel */
+(function(){var d=document,r=d.documentElement,t;
+function clr(c){return c&&c!=="transparent"&&!/^rgba\(.*,\s*0\)$/.test(c)}
+function tc(){if(!d.body)return;var c=getComputedStyle(d.body).backgroundColor;if(!clr(c))c=getComputedStyle(r).backgroundColor;if(!clr(c))c=getComputedStyle(r).getPropertyValue("--bg").trim();if(!clr(c)||c.indexOf("(")<0&&c.charAt(0)!=="#")return;
+ d.querySelectorAll('meta[name="theme-color"]').forEach(function(x){x.remove()});var m=d.createElement("meta");m.name="theme-color";m.content=c;d.head.appendChild(m);}
+new MutationObserver(function(){r.classList.add("mb-theming");clearTimeout(t);t=setTimeout(function(){r.classList.remove("mb-theming");tc()},460);}).observe(r,{attributes:true,attributeFilter:["data-theme"]});
+try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(){setTimeout(tc,60)})}catch(e){}
+if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",tc);else tc();
+d.addEventListener("touchstart",function(){},{passive:true});
+})();
+</script>
 </body>
 </html>

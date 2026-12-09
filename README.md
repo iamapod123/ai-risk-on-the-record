@@ -34,7 +34,7 @@ The groups, one-line positions and tallies are a reading of the public record. N
 
 The page was compiled by Claude, an AI model made by Anthropic. Anthropic's chief executive is one of the people profiled.
 
-Statements checked 4 December 2026.
+Statements checked 8 December 2026.
 
 ## Publishing
 
